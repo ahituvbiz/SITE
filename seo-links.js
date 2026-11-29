@@ -122,7 +122,6 @@ const KEYWORD_MAP = {
   'רישיון יועץ פנסיוני':                '/about/license/',
   'יועץ פנסיוני מורשה':                  '/about/license/',
   'יועץ פנסיוני מול מתכנן פיננסי':      '/about/advisor-vs-planner-vs-agent/',
-  'סיפורי לקוחות':                       '/about/case-studies/',
   'המלצות לקוחות':                       '/about/testimonials/',
   // 'פגישה עם יועץ פנסיוני': דף טרם נבנה — /about/meeting/
 
