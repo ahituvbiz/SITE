@@ -891,7 +891,8 @@ var LECTURE = {
     }
 
     function totals(I, D, H, points, dons, L, dedFirst) {
-        const a = pensionAlloc(I, D, L, dedFirst);
+        /* בסיס ההכנסה לפנסיה הוא הרווח אחרי ניכוי קרן ההשתלמות ("דע זכויותיך" 2025, הסבר לסעיף 53) */
+        const a = pensionAlloc(I - H, D, L, dedFirst);
         const niObj = calcNI(I - a.ded - H);
         const taxable = Math.max(0, I - 0.52 * niObj.niOnly - a.ded - H);
         const it = calcIT(taxable, points, dons, a.lifeCredit, I, a.credit);

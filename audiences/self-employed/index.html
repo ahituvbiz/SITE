@@ -32,7 +32,7 @@
       },
       "publisher": { "@type": "Organization", "name": "אחיטוב | תכנון פיננסי" },
       "datePublished": "2026-01-01",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-11-29",
       "inLanguage": "he-IL",
       "about": ["פנסיה לעצמאים", "קרן השתלמות לעצמאי", "תכנון פיננסי לעצמאים"]
     },
@@ -953,7 +953,7 @@ textarea:focus-visible,
       <span class="dot">·</span>
       <span>14 דק' קריאה</span>
       <span class="dot">·</span>
-      <span>עודכן: 27 בנובמבר 2026</span>
+      <span>עודכן: 29 בנובמבר 2026</span>
       <span class="pill">מדריך מלא</span>
     </div>
     <h1>
@@ -1582,7 +1582,7 @@ textarea:focus-visible,
 
     <div class="callout">
       <strong>חשוב:</strong> ה"הכנסה" לצורך הטבות המס היא <strong>הרווח</strong> - ההכנסה החייבת
-      לאחר הוצאות עסקיות, לא המחזור. ההטבה לשנת המס ניתנת רק על כסף שנקלט בקופה <strong>עד 31.12</strong>.
+      לאחר הוצאות עסקיות, לא המחזור. מי שמנכה גם הפקדה לקרן השתלמות: ההכנסה לחישוב הטבות הפנסיה היא הרווח אחרי הניכוי הזה. ההטבה לשנת המס ניתנת רק על כסף שנקלט בקופה <strong>עד 31.12</strong>.
       מה עוד עצמאי צריך לסגור לפני סוף השנה, מההפקדה לקרן השתלמות ועד תקרת עוסק פטור? <a href="/tools/sof-shana/">משימות לפני סוף השנה</a>.
     </div>
 
@@ -1972,7 +1972,9 @@ function alloc(I,D,L,df){var motav=D>=MM,room5=Math.max(CF,0.05*Math.min(I,motav
   return{cr:c5+c05,credit:0.35*(c5+c05),life:0.25*Math.min(L,Math.max(0,room5-c5)),ded:ded,dA:dA,dB:dB,nb:Math.max(0,D-c5-c05-ded),motav:motav};}
 
 /* דמי הביטוח ומס ההכנסה לרווח I, הפקדה לפנסיה D והפקדה להשתלמות H */
-function parts(I,D,H,pts,dons,L,df){var a=alloc(I,D,L,df),n=calcNI(I-a.ded-H);
+/* בסיס ההכנסה לפנסיה (47 ו-45א) הוא הרווח אחרי ניכוי קרן ההשתלמות (17(5א)): "הכנסה מזכה" היא ההכנסה החייבת לפני
+   הניכוי לפי 47 ו-47א בלבד. כך גם בהסבר לסעיף 53 בדוח, "דע זכויותיך" 2025. לכן alloc מקבל I-H. */
+function parts(I,D,H,pts,dons,L,df){var a=alloc(I-H,D,L,df),n=calcNI(I-a.ded-H);
   var it=calcIT(Math.max(0,I-0.52*n.niOnly-a.ded-H),pts,dons,a.life,I,a.credit);
   return{ni:n.total,it:it,total:n.total+it};}
 function tot(I,D,H,pts,dons,L,df){return parts(I,D,H,pts,dons,L,df).total;}
@@ -1984,7 +1986,7 @@ function best(I,H,pts,dons,L){var base=tot(I,0,0,pts,dons,L,false);
   var sA=sv(MM-1),sB=sv(60000),bst=Math.max(sA,sB),lo,hi;
   if(sA>=bst-0.01){lo=0;hi=MM-1;}else{lo=MM;hi=60000;}
   while(lo<hi){var m=(lo+hi)>>1;if(sv(m)>=bst-0.01)hi=m;else lo=m+1;}
-  var D=lo,t0=tot(I,D,H,pts,dons,L,false),t1=tot(I,D,H,pts,dons,L,true),df=t1<t0-0.005,a=alloc(I,D,L,df);
+  var D=lo,t0=tot(I,D,H,pts,dons,L,false),t1=tot(I,D,H,pts,dons,L,true),df=t1<t0-0.005,a=alloc(I-H,D,L,df);
   return{D:D,s:sv(D),df:df,cr:a.cr,dA:a.dA,nb:a.nb,dB:a.dB,motav:a.motav};}
 
 function itOf(I,pts,dons,L){var n=calcNI(I),a=alloc(I,0,L,false);return calcIT(Math.max(0,I-0.52*n.niOnly),pts,dons,a.life,I,0);}
