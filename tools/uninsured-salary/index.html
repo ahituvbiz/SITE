@@ -116,7 +116,7 @@ a:hover{text-decoration:underline}
 .case-card p{font-size:14.5px;color:var(--text-2);margin:0}
 
 /* CALCULATOR */
-.calc-layout{display:grid;grid-template-columns:0.95fr 1.05fr;gap:36px;align-items:start}
+.calc-layout{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
 .calc-layout > *{min-width:0}
 @media(max-width:860px){.calc-layout{grid-template-columns:1fr}}
 .calc-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px;box-shadow:0 4px 16px rgba(0,0,0,0.06);min-width:0}
@@ -156,13 +156,37 @@ a:hover{text-decoration:underline}
 .tag-b.tag-m{background:#F3EBCB;color:#6B5600}
 .form-group .hint.hint-slip{color:var(--text-2);margin:0 0 8px;line-height:1.5}
 .in-grp .grp-note.grp-note-slip{color:var(--text-2);font-size:13.5px}
-.slip-h{font-size:14.5px;font-weight:700;color:var(--text-1);margin:6px 0 12px;padding-top:12px;border-top:1px solid #D5E3EA}
+.in-grp .slip-h{font-size:14.5px;font-weight:700;color:var(--text-1);margin:6px 0 12px;padding-top:12px;border-top:1px solid #D5E3EA;max-width:none}
+.in-grp .grp-note.grp-note-slip,.in-grp .emp-add-note,.in-grp .slip-note{max-width:none}
 .emp-card.is-multi{background:#fff;border:1px solid #C9DCE5;border-radius:10px;padding:12px 14px 2px;margin:0 0 14px}
 .emp-head{display:none;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
 .emp-card.is-multi .emp-head{display:flex}
 .emp-title{font-size:15px;font-weight:700;color:var(--primary)}
 button.emp-del{border:0;background:none;color:var(--negative);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:4px 6px;text-decoration:underline}
 .emp-card .chk{font-size:14px;margin-bottom:12px}
+.soft-help{margin:0 0 14px}
+.soft-help summary{cursor:pointer;color:var(--primary);font-size:14px;font-weight:600;line-height:1.4;padding:4px 0}
+.soft-help[open] summary{margin-bottom:8px}
+.soft-help .form-group{margin-bottom:6px}
+/* טופס קומפקטי: כמה שדות בשורה, וההסבר מתחת לשדה */
+.fg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;align-items:start}
+.fg-grid.fg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fg-grid > .form-group{display:flex;flex-direction:column}
+.fg-grid > .form-group > .hint,.fg-grid .soft-help .hint{order:5;margin:7px 0 0;font-size:12.5px;line-height:1.5}
+@media(max-width:860px){.fg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fg-grid,.fg-grid.fg-2{grid-template-columns:1fr}}
+.grp-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 20px;align-items:start}
+@media(max-width:860px){.grp-pair{grid-template-columns:1fr}}
+.emp-top{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
+.emp-top .form-group{flex:0 0 210px}
+.emp-chks{flex:0 1 auto;padding-top:2px}
+.emp-card .emp-chks .chk{margin-bottom:8px}
+@media(max-width:560px){.emp-top .form-group{flex:1 1 100%}}
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;align-items:start}
+.sum-grid .slip-note{margin-top:0}
+.sum-grid .flag:first-child{margin-top:0}
+@media(max-width:760px){.sum-grid{grid-template-columns:1fr}.sum-grid .slip-note{margin-top:8px}}
+@media(min-width:900px){.calc-layout .res-grid{grid-template-columns:repeat(4,1fr)}}
 button.emp-add{display:block;width:100%;padding:11px 14px;border:1.5px dashed var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 6px}
 button.emp-add:hover{background:var(--primary-soft)}
 .emp-add-note{font-size:13px;color:var(--text-2);margin:0 0 14px;line-height:1.5}
@@ -504,6 +528,7 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
         <div class="slip-sum" id="us-slip-total" aria-live="polite"></div>
         </fieldset>
 
+        <div class="grp-pair">
         <fieldset class="in-grp in-grp-biz">
         <legend><span class="grp-num">2</span> ההכנסה כעצמאי</legend>
         <p class="grp-note">רק אם יש לך גם עסק או משלח יד. אם לא - השאר 0</p>
@@ -524,6 +549,7 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
         <legend><span class="grp-num">3</span> נתונים אישיים ונוספים</legend>
         <p class="grp-note">חלים על ההכנסה כולה - מהשכר ומהעסק יחד</p>
 
+        <div class="fg-grid fg-2">
         <div class="form-group">
           <label for="us-points">נקודות זיכוי <span class="val-display" id="us-points-out">2.25</span></label>
           <span class="hint">2.25 לגבר תושב ישראל, 2.75 לאישה, ועוד לילדים ולזכאויות נוספות. מופיע בתלוש - וקובע כמה מס אתה משלם בפועל</span>
@@ -550,6 +576,8 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
           <input type="range" id="us-life" min="0" max="20000" step="100" value="0" aria-describedby="us-life-out">
         </div>
 
+        </div>
+
         <label class="chk" for="us-age50">
           <input type="checkbox" id="us-age50">
           <span>מלאו לי 50 לפני תחילת שנת המס - המחשבון יבדוק אם מגיע לך ניכוי מוגדל</span>
@@ -560,11 +588,12 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
           <span>אני מפקיד סכום אחר - הראה לי איך הכי כדאי לחלק אותו בין ניכוי לזיכוי</span>
         </label>
         <div class="form-group" id="us-already-wrap" style="display:none">
-          <label for="us-paid">הפקדה חודשית בפועל <span class="val-display" id="us-paid-out">0 ₪</span></label>
-          <span class="hint">הסכום שאתה מפקיד או מתכוון להפקיד במעמד עצמאי</span>
-          <input type="range" id="us-paid" min="0" max="4000" step="25" value="0" aria-describedby="us-paid-out">
+          <label for="us-paid"><span id="us-paid-lbl">הפקדה שנתית בפועל</span> <span class="val-display" id="us-paid-out">0 ₪</span></label>
+          <span class="hint">הסכום הכולל שאתה מפקיד או מתכוון להפקיד השנה במעמד עצמאי, עד 31 בדצמבר</span>
+          <input type="range" id="us-paid" min="0" max="48000" step="300" value="0" aria-describedby="us-paid-out">
         </div>
         </fieldset>
+        </div>
       </div>
 
       <!-- RESULTS -->
@@ -574,7 +603,7 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
 <div id="us-flags"></div>
 
           <div class="res-hero">
-            <div class="res-title">כדאי להפקיד באופן עצמאי</div>
+            <div class="res-title">כדאי להפקיד באופן עצמאי, עד סוף דצמבר</div>
             <div class="res-big" id="us-rec">-</div>
             <div class="res-sub" id="us-rec-sub">-</div>
           </div>
@@ -1233,7 +1262,7 @@ function usEngine(p){
   var SLIP_F = ['tax','empc','ins','empm','er'];
   var SLIP_NAME = { tax:'הכנסה חייבת במס', empc:'ניכוי העובד המצטבר', ins:'שכר מבוטח', empm:'ניכוי העובד של החודש', er:'הפקדות המעסיק' };
   var MONTH_NAME = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-  var CARD_HTML = '<div class="emp-head"><strong class="emp-title"></strong><button type="button" class="emp-del">הסר מעסיק</button></div><div class="form-group"><label for="us-@K@-soft">איזו תוכנת שכר הפיקה את התלוש?</label><span class="hint hint-slip">שם התוכנה מודפס בדרך כלל באותיות קטנות בתחתית התלוש או בצידו. לפי הבחירה נסביר ליד כל שדה איפה בדיוק הנתון נמצא</span><select id="us-@K@-soft" class="sel f-soft"><option value="">לא יודע / תוכנה אחרת</option><option value="hilan">חילן</option><option value="michpal">מיכפל</option><option value="oketz">עוקץ (משכרת טריו)</option><option value="shik">שיקלולית</option><option value="malam">מלם שכר</option><option value="synel">סינאל</option><option value="moe">משרד החינוך - עובדי הוראה</option><option value="onecity">OneCity - רשויות מקומיות</option></select></div><div class="form-group"><label for="us-@K@-month">התלוש הוא של חודש</label><select id="us-@K@-month" class="sel f-month"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div><label class="chk" for="us-@K@-mid"><input type="checkbox" class="f-mid" id="us-@K@-mid"><span>התחלתי לעבוד שם במהלך השנה</span></label><div class="form-group f-start-wrap" style="display:none"><label for="us-@K@-start">החודש הראשון שעבדתי שם השנה</label><select id="us-@K@-start" class="sel f-start"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div><label class="chk" for="us-@K@-end"><input type="checkbox" class="f-end" id="us-@K@-end"><span>כבר לא עובד שם, וזה התלוש האחרון שקיבלתי משם</span></label><p class="slip-h">א. מהנתונים המצטברים מתחילת השנה</p><div class="form-group"><div class="lbl-row"><label for="us-@K@-tax">הכנסה חייבת במס</label><span class="tag-b">מצטבר</span></div><span class="hint hint-slip h-tax" id="us-@K@-h-tax"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-tax" id="us-@K@-tax" data-ex="0" aria-describedby="us-@K@-h-tax"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empc">ניכוי העובד לפנסיה</label><span class="tag-b">מצטבר</span></div><span class="hint hint-slip h-empc" id="us-@K@-h-empc"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empc" id="us-@K@-empc" data-ex="0" aria-describedby="us-@K@-h-empc"></div></div><p class="slip-h">ב. מנתוני הפנסיה של החודש הזה</p><div class="form-group"><div class="lbl-row"><label for="us-@K@-ins">שכר מבוטח</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-ins" id="us-@K@-h-ins"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-ins" id="us-@K@-ins" data-ex="0" aria-describedby="us-@K@-h-ins"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empm">ניכוי העובד לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-empm" id="us-@K@-h-empm"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empm" id="us-@K@-empm" data-ex="0" aria-describedby="us-@K@-h-empm"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-er">הפקדות המעסיק לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-er" id="us-@K@-h-er"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-er" id="us-@K@-er" data-ex="0" aria-describedby="us-@K@-h-er"></div></div><div class="slip-sum f-sum" aria-live="polite"></div>';
+  var CARD_HTML = '<div class="emp-head"><strong class="emp-title"></strong><button type="button" class="emp-del">הסר מעסיק</button></div><div class="emp-top"><div class="form-group"><label for="us-@K@-month">התלוש הוא של חודש</label><select id="us-@K@-month" class="sel f-month"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div><div class="emp-chks"><label class="chk" for="us-@K@-mid"><input type="checkbox" class="f-mid" id="us-@K@-mid"><span>התחלתי לעבוד שם במהלך השנה</span></label><label class="chk" for="us-@K@-end"><input type="checkbox" class="f-end" id="us-@K@-end"><span>כבר לא עובד שם, וזה התלוש האחרון שקיבלתי משם</span></label></div><div class="form-group f-start-wrap" style="display:none"><label for="us-@K@-start">התחלתי שם בחודש</label><select id="us-@K@-start" class="sel f-start"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div></div><p class="slip-h">א. מהנתונים המצטברים מתחילת השנה</p><div class="fg-grid"><div class="form-group"><div class="lbl-row"><label for="us-@K@-tax">הכנסה חייבת במס</label><span class="tag-b">מצטבר</span></div><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-tax" id="us-@K@-tax" data-ex="0" aria-describedby="us-@K@-h-tax"></div><span class="hint hint-slip h-tax" id="us-@K@-h-tax"></span></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empc">ניכוי העובד לפנסיה</label><span class="tag-b">מצטבר</span></div><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empc" id="us-@K@-empc" data-ex="0" aria-describedby="us-@K@-h-empc"></div><span class="hint hint-slip h-empc" id="us-@K@-h-empc"></span></div><details class="soft-help"><summary>לא מוצא נתון בתלוש? הסבר מדויק לפי תוכנת השכר</summary><div class="form-group"><label for="us-@K@-soft">תוכנת השכר שהפיקה את התלוש</label><select id="us-@K@-soft" class="sel f-soft"><option value="">לא יודע / תוכנה אחרת</option><option value="hilan">חילן</option><option value="michpal">מיכפל</option><option value="oketz">עוקץ (משכרת טריו)</option><option value="shik">שיקלולית</option><option value="malam">מלם שכר</option><option value="synel">סינאל</option><option value="moe">משרד החינוך - עובדי הוראה</option><option value="onecity">OneCity - רשויות מקומיות</option></select><span class="hint hint-slip">שם התוכנה מודפס בדרך כלל באותיות קטנות בתחתית התלוש או בצידו. אחרי הבחירה, ההסבר שמתחת לכל שדה יראה איפה בדיוק הנתון נמצא</span></div></details></div><p class="slip-h">ב. מנתוני הפנסיה של החודש הזה</p><div class="fg-grid"><div class="form-group"><div class="lbl-row"><label for="us-@K@-ins">שכר מבוטח</label><span class="tag-b tag-m">של החודש</span></div><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-ins" id="us-@K@-ins" data-ex="0" aria-describedby="us-@K@-h-ins"></div><span class="hint hint-slip h-ins" id="us-@K@-h-ins"></span></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empm">ניכוי העובד לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empm" id="us-@K@-empm" data-ex="0" aria-describedby="us-@K@-h-empm"></div><span class="hint hint-slip h-empm" id="us-@K@-h-empm"></span></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-er">הפקדות המעסיק לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-er" id="us-@K@-er" data-ex="0" aria-describedby="us-@K@-h-er"></div><span class="hint hint-slip h-er" id="us-@K@-h-er"></span></div></div><div class="slip-sum f-sum" aria-live="polite"></div>';
   /* איפה כל נתון נמצא בתלוש, לפי תוכנת השכר. noCum: בתוכנה הזו אין בתלוש ניכוי פנסיה מצטבר */
   var SLIP = {
     '': {
@@ -1367,7 +1396,7 @@ function usEngine(p){
           : d.M === 12 ? 'התלוש של דצמבר, ולכן הסכום השנתי הוא הסכום בפועל.'
           : 'הצפי השנתי מניח ש' + (12 - d.M === 1 ? 'דצמבר ייראה' : '־' + (12 - d.M) + ' החודשים שנותרו עד דצמבר ייראו') + ' כמו הממוצע עד עכשיו.';
     if (!multi && (d.S > 1 || d.ended)) note += ' אם עבדת השנה גם אצל מעסיק אחר, הוסף אותו בכפתור שלמטה.';
-    x += '<p class="slip-note">' + note + '</p>';
+    x = '<div class="sum-grid"><div>' + x + '</div><div><p class="slip-note">' + note + '</p>';
     var f = [];
     var exLeft = SLIP_F.filter(function(k){ var e = q(card, '.f-' + k); return e.getAttribute('data-ex') === '1' && e.value !== ''; });
     var anyEx  = SLIP_F.some(function(k){ return q(card, '.f-' + k).getAttribute('data-ex') === '1'; });
@@ -1394,7 +1423,7 @@ function usEngine(p){
       f.push('<div class="flag flag-warn"><strong>הפקדות המעסיק יוצאות ' + fmtP(d.rErMo, 2) + ' מהשכר המבוטח.</strong> בדרך כלל הן בין 12.5% ל־15.83% (תגמולים ופיצויים יחד). בדוק שהעתקת את הסכום של החודש, בלי קרן השתלמות.</div>');
     if (d.erAssumed)
       f.push('<div class="flag flag-ok">לא הוזנו הפקדות מעסיק. המחשבון מניח 12.5% מהשכר המבוטח, המינימום לפי החוק.</div>');
-    out.innerHTML = x + f.join('');
+    out.innerHTML = x + f.join('') + '</div></div>';
   }
   function empHeads(){
     var list = cards(), multi = list.length > 1;
@@ -1457,7 +1486,7 @@ function usEngine(p){
     var salaryM = SD.taxY / 12, insuredM = Math.min(SD.insY, SD.taxY) / 12;
     var bizM     = v('us-biz');
     var points   = v('us-points');
-    var already  = on('us-already') ? v('us-paid') : 0;
+    var already  = on('us-already') ? v('us-paid') / 12 : 0;      /* המחוון שנתי; בהמשך already הוא החלק החודשי */
     var donation = v('us-donation');
     var lifePrem = v('us-life');
     var age50    = on('us-age50');
@@ -1469,7 +1498,7 @@ function usEngine(p){
     document.getElementById('us-points-out').textContent   = points.toFixed(2);
     document.getElementById('us-donation-out').textContent = usFmt(donation);
     document.getElementById('us-life-out').textContent     = usFmt(lifePrem);
-    document.getElementById('us-paid-out').textContent     = RAW(already);
+    document.getElementById('us-paid-out').textContent     = usFmt(already*12);
     document.getElementById('us-already-wrap').style.display = on('us-already') ? '' : 'none';
     document.getElementById('us-no-akw-wrap').style.display  = bizM > 0 ? '' : 'none';
 
@@ -1487,13 +1516,13 @@ function usEngine(p){
     var blRate = b.biz > 0 ? usBLvalue(b, Math.min(1000, b.biz), -1e12) / Math.min(1000, b.biz) : 0;   /* -1e12: בלי מגבלת זיכויים, השיעור השולי בלבד */
     var effDed = b.marginalEff + blRate;
     var yCut   = b.marginal - b.marginalEff;   /* כמה מהמס השולי "נבלע" בקיטון הטבת היישוב */
-    recEl.textContent = noTax ? 'אין הטבה' : RAW(s.deposit/12) + ' לחודש';
+    recEl.textContent = noTax ? 'אין הטבה' : MON ? RAW(s.deposit/12) + ' לחודש' : RAW(s.deposit);
     recEl.className = 'res-big' + ((noTax || s.deposit <= 0) ? ' zero' : '');
     document.getElementById('us-rec-sub').textContent =
       noTax ? 'אינך משלם מס הכנסה - אין מה להחזיר'
       : (s.deposit <= 0) ? 'לפי הנתונים האלה אין הטבה לא מנוצלת'
-      : MON ? 'הסכום החודשי שממצה את מלוא ההטבה'
-      : usFmt(s.deposit) + ' בשנה - הסכום שממצה את מלוא ההטבה';
+      : MON ? 'ממוצע חודשי. בפועל מדובר בסכום שנתי של ' + RAW(s.deposit) + ', להפקדה עד 31 בדצמבר'
+      : 'סכום שנתי, להפקדה עד 31 בדצמבר. זה הסכום שממצה את מלוא ההטבה';
 
     /* ---------- חלוקה מיטבית לסכום שהמשתמש בחר ---------- */
     var splitHtml = '';
@@ -1712,13 +1741,14 @@ f.push('<div class="flag flag-bad"><strong>לא נשאר לך מס לקזז</str
     perBtn.querySelector('.pt-tx').textContent = MON ? 'הצג במונחים שנתיים' : 'הצג במונחים חודשיים';
     document.getElementById('us-donation-lbl').textContent = MON ? 'תרומות למוסד מוכר, ממוצע חודשי' : 'תרומות שנתיות למוסד מוכר';
     document.getElementById('us-life-lbl').textContent = MON ? 'פרמיה חודשית לביטוח חיים' : 'פרמיה שנתית לביטוח חיים';
+    document.getElementById('us-paid-lbl').textContent = MON ? 'הפקדה בפועל, ממוצע חודשי' : 'הפקדה שנתית בפועל';
     document.getElementById('us-th-base').textContent = MON ? 'בסיס / סכום חודשי' : 'בסיס / סכום שנתי';
     render();
   });
 ['us-already','us-age50','us-no-akw'].forEach(function(id){ var e = document.getElementById(id); if (e) e.addEventListener('change', render); });
   /* הזנה מהתלוש: כרטיס ראשון עם נתוני דוגמה, וכפתור להוספת מעסיק */
   empAdd(true);
-  el('us-emp-add').addEventListener('click', function(){ var c = empAdd(false); render(); try { q(c, '.f-soft').focus(); } catch (err) {} });
+  el('us-emp-add').addEventListener('click', function(){ var c = empAdd(false); render(); try { q(c, '.f-month').focus(); } catch (err) {} });
   if (window.pensyaYishuvPicker)
     yPick = window.pensyaYishuvPicker(document.getElementById('us-yishuv'), null, function(y){
       document.getElementById('us-yishuv-hint').textContent = y
