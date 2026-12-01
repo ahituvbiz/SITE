@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"מחשבון שכר לא מבוטח","description":"מחשבון להפקדה עצמאית לקופת גמל לקצבה בשל הכנסה שאינה מבוטחת - מחשב את הניכוי לפי סעיף 47 ואת הזיכוי לפי סעיף 45א לשנת המס 2026.","url":"https://pensya.info/tools/uninsured-salary/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"he-IL","datePublished":"2026-08-31","dateModified":"2026-11-24","author":{"@type":"Person","name":"איתן אחיטוב","jobTitle":"יועץ פנסיוני בעל רישיון משרד האוצר","url":"https://pensya.info/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},
+{"@type":"WebApplication","name":"מחשבון שכר לא מבוטח","description":"מחשבון להפקדה עצמאית לקופת גמל לקצבה בשל הכנסה שאינה מבוטחת - מחשב את הניכוי לפי סעיף 47 ואת הזיכוי לפי סעיף 45א לשנת המס 2026.","url":"https://pensya.info/tools/uninsured-salary/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"he-IL","datePublished":"2026-08-31","dateModified":"2026-12-01","author":{"@type":"Person","name":"איתן אחיטוב","jobTitle":"יועץ פנסיוני בעל רישיון משרד האוצר","url":"https://pensya.info/about/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}},
 {"@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"בית","item":"https://pensya.info/"},
 {"@type":"ListItem","position":2,"name":"מחשבונים","item":"https://pensya.info/tools/"},
@@ -144,6 +144,40 @@ a:hover{text-decoration:underline}
 .in-grp-biz .grp-num{background:var(--warning)}
 .res-item.res-wide{grid-column:1/-1}
 @media(max-width:560px){.in-grp{padding:6px 12px 2px}}
+/* הזנה מהתלוש (נתונים מצטברים), כרטיס לכל מעסיק */
+.form-group select.sel,.form-group input.num{width:100%;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:16px;font-weight:600;background:#fff;color:var(--text-1);min-width:0}
+.num-wrap{position:relative}
+.num-wrap::after{content:'₪';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-2);font-weight:600;pointer-events:none}
+.num-wrap input.num{direction:ltr;text-align:right;padding-left:32px;font-variant-numeric:tabular-nums}
+.num-wrap input.num.is-ex{color:#767676;font-weight:400}
+.lbl-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.form-group .lbl-row > label{margin-bottom:0;display:block}
+.tag-b{flex:none;background:var(--primary-soft);color:#00607F;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.tag-b.tag-m{background:#F3EBCB;color:#6B5600}
+.form-group .hint.hint-slip{color:var(--text-2);margin:0 0 8px;line-height:1.5}
+.in-grp .grp-note.grp-note-slip{color:var(--text-2);font-size:13.5px}
+.slip-h{font-size:14.5px;font-weight:700;color:var(--text-1);margin:6px 0 12px;padding-top:12px;border-top:1px solid #D5E3EA}
+.emp-card.is-multi{background:#fff;border:1px solid #C9DCE5;border-radius:10px;padding:12px 14px 2px;margin:0 0 14px}
+.emp-head{display:none;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}
+.emp-card.is-multi .emp-head{display:flex}
+.emp-title{font-size:15px;font-weight:700;color:var(--primary)}
+button.emp-del{border:0;background:none;color:var(--negative);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;padding:4px 6px;text-decoration:underline}
+.emp-card .chk{font-size:14px;margin-bottom:12px}
+button.emp-add{display:block;width:100%;padding:11px 14px;border:1.5px dashed var(--primary);border-radius:10px;background:#fff;color:var(--primary);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 6px}
+button.emp-add:hover{background:var(--primary-soft)}
+.emp-add-note{font-size:13px;color:var(--text-2);margin:0 0 14px;line-height:1.5}
+.slip-sum{margin:4px 0 16px}
+.slip-sum table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.slip-sum caption{text-align:right;font-size:14.5px;font-weight:700;color:var(--text-1);padding:0 0 8px}
+.slip-sum th,.slip-sum td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:right}
+.slip-sum thead th{font-size:12.5px;font-weight:600;color:var(--text-2);background:#F1F7FA}
+.slip-sum tbody th{font-weight:600;color:var(--text-2)}
+.slip-sum td{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.slip-sum tr:last-child th,.slip-sum tr:last-child td{border-bottom:0}
+.slip-sum tr.hl th,.slip-sum tr.hl td{color:var(--primary);background:var(--primary-soft)}
+.slip-sum .pct{font-weight:400;color:var(--text-2);font-size:12.5px}
+.slip-note{font-size:13px;color:var(--text-2);margin:8px 0 0;line-height:1.55}
+.slip-sum .flag{font-size:13.5px;padding:10px 13px;margin:10px 0 0}
 
 /* RESULTS */
 .res-hero{background:var(--bg-cream);border-radius:12px;padding:22px;margin-bottom:18px}
@@ -392,7 +426,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="page-hero" id="main-content">
   <div class="container">
     <h1>יש לך <span class="accent">שכר לא מבוטח?</span> אתה יכול לחסוך במס</h1>
-    <p class="page-updated">עודכן: 24 בנובמבר 2026</p>
+    <p class="page-updated">עודכן: 1 בדצמבר 2026</p>
     <p class="lead">
       רוב השכירים בישראל בטוחים שהטבות המס על הפנסיה מסתדרות מעצמן בתלוש. ברוב המקרים זה נכון -
       אבל רק על החלק מהשכר שהמעסיק מפקיד עליו. כל שקל שנשאר מחוץ להפקדה, ויש כאלה כמעט בכל תלוש,
@@ -437,8 +471,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="container">
     <h2>המחשבון</h2>
     <p>
-      מלאו את הנתונים מהתלוש. שכר מבוטח הוא השכר שמופיע בתלוש כבסיס להפקדה לפנסיה - לא הברוטו,
-      אלא הסכום שההפרשות מחושבות ממנו.
+      מעתיקים את הנתונים מתלוש השכר האחרון. ההכנסה החייבת במס וניכוי הפנסיה מופיעים בו
+      כסכום מצטבר מתחילת השנה, והמחשבון גוזר מהם את התמונה החודשית והשנתית. שכר מבוטח הוא השכר
+      שמופיע בתלוש כבסיס להפקדה לפנסיה - לא הברוטו, אלא הסכום שההפרשות מחושבות ממנו.
     </p><style>
 /* כפתור תצוגה חודשית/שנתית */
 .per-toggle-row{display:flex;justify-content:center;margin:14px 0 18px}
@@ -459,29 +494,14 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
 
         <fieldset class="in-grp in-grp-emp">
         <legend><span class="grp-num">1</span> העבודה כשכיר</legend>
-        <p class="grp-note">הנתונים מהתלוש החודשי</p>
+        <p class="grp-note grp-note-slip">קח את תלוש השכר האחרון והעתק ממנו חמישה מספרים: שניים מצטברים מתחילת השנה, ושלושה של החודש עצמו. המחשבון יחשב מהם את הממוצע החודשי ואת הסכום השנתי.</p>
 
-        <div class="form-group">
-          <label for="us-salary">שכר ברוטו חודשי <span class="val-display" id="us-salary-out">20,000 ₪</span></label>
-          <input type="range" id="us-salary" min="6000" max="80000" step="250" value="20000" aria-describedby="us-salary-out">
-        </div>
+        <div id="us-emps"></div>
 
-        <div class="form-group">
-          <label for="us-insured">מתוכו שכר מבוטח <span class="val-display" id="us-insured-out">15,000 ₪</span></label>
-          <span class="hint">השכר שהמעסיק מפקיד בגינו לפנסיה</span>
-          <input type="range" id="us-insured" min="0" max="80000" step="250" value="15000" aria-describedby="us-insured-out">
-        </div>
+        <button type="button" class="emp-add" id="us-emp-add">+ עבדתי השנה אצל מעסיק נוסף</button>
+        <p class="emp-add-note" id="us-emp-add-note">במקביל, או לפני המעסיק הנוכחי. לכל מעסיק מעתיקים את התלוש האחרון שהתקבל ממנו, והמחשבון מחבר את כולם</p>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="us-emp">הפקדת עובד <span class="val-display" id="us-emp-out">6.0%</span></label>
-            <input type="range" id="us-emp" min="5" max="7" step="0.5" value="6" aria-describedby="us-emp-out">
-          </div>
-          <div class="form-group">
-            <label for="us-employer">מעסיק + פיצויים <span class="val-display" id="us-employer-out">14.83%</span></label>
-            <input type="range" id="us-employer" min="5" max="15.83" step="0.01" value="14.83" aria-describedby="us-employer-out">
-          </div>
-        </div>
+        <div class="slip-sum" id="us-slip-total" aria-live="polite"></div>
         </fieldset>
 
         <fieldset class="in-grp in-grp-biz">
@@ -600,8 +620,9 @@ button.per-toggle[aria-pressed="true"] .pt-ic{background:#fff;color:var(--primar
           </details>
 
           <p class="disclaimer">
-            החישוב לפי נתוני שנת המס 2026 ומבוסס על סעיפים 45א ו־47 לפקודת מס הכנסה. הוא מניח הכנסה
-            קבועה לאורך כל השנה. כשיש הכנסה מעסק הוא מחשב גם את החיסכון בדמי ביטוח לאומי ומס בריאות (בשיעורי 2026, בהנחה
+            החישוב לפי נתוני שנת המס 2026 ומבוסס על סעיפים 45א ו־47 לפקודת מס הכנסה. הוא מניח שהחודשים
+            שנותרו עד סוף השנה ייראו כמו הממוצע עד כה (אלא אם סימנת שהעבודה הסתיימה), וגוזר את השכר המבוטח הממוצע מניכוי הפנסיה המצטבר לפי שיעורי ההפקדה של החודש.
+            ההסברים איפה כל נתון נמצא בתלוש מבוססים על המבנה הנפוץ של כל תוכנת שכר, והמיקום עשוי להשתנות מעט בין מעסיקים. כשיש הכנסה מעסק הוא מחשב גם את החיסכון בדמי ביטוח לאומי ומס בריאות (בשיעורי 2026, בהנחה
             שאתה רשום בביטוח לאומי כעובד עצמאי), בניכוי המס הנוסף שנובע מכך שגם ניכוי 52% מדמי הביטוח הלאומי קטן. תרומות לפי סעיף 46 וביטוח
             חיים לפי סעיף 45א(א) נלקחים בחשבון רק אם הזנת אותם, והם מקטינים את המס שנותר לקזז; כך גם הטבת המס לתושבי יישוב מוטב לפי סעיף 11, אם בחרת יישוב
             (בהנחה של תושבות לאורך כל שנת המס ושכל ההכנסה היא מיגיעה אישית); זיכויים אחרים
@@ -1197,7 +1218,7 @@ function usEngine(p){
 }
 
 (function(){
-  var ids = ['us-salary','us-insured','us-emp','us-employer','us-biz','us-points','us-donation','us-life','us-paid'];
+  var ids = ['us-biz','us-points','us-donation','us-life','us-paid'];
   function v(id){ var e=document.getElementById(id); return e?parseFloat(e.value):0; }
   function on(id){ var e=document.getElementById(id); return !!(e && e.checked); }
   var US_YISHUV_HINT = document.getElementById('us-yishuv-hint').textContent;
@@ -1205,17 +1226,235 @@ function usEngine(p){
   /* תצוגה במונחים חודשיים: בתוך render כל סכום שנתי מוצג חלקי 12. RAW מציג סכום כמות שהוא
      (לסכומים שכבר חודשיים ולסף התרומה המזערי שבחוק). */
   var RAW = usFmt, MON = false;
+
+  /* ---------- הזנה מהתלוש: נתונים מצטברים, כרטיס לכל מעסיק ---------- */
+  function el(id){ return document.getElementById(id); }
+  var EMP_MAX = 3, empSeq = 0;
+  var SLIP_F = ['tax','empc','ins','empm','er'];
+  var SLIP_NAME = { tax:'הכנסה חייבת במס', empc:'ניכוי העובד המצטבר', ins:'שכר מבוטח', empm:'ניכוי העובד של החודש', er:'הפקדות המעסיק' };
+  var MONTH_NAME = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  var CARD_HTML = '<div class="emp-head"><strong class="emp-title"></strong><button type="button" class="emp-del">הסר מעסיק</button></div><div class="form-group"><label for="us-@K@-soft">איזו תוכנת שכר הפיקה את התלוש?</label><span class="hint hint-slip">שם התוכנה מודפס בדרך כלל באותיות קטנות בתחתית התלוש או בצידו. לפי הבחירה נסביר ליד כל שדה איפה בדיוק הנתון נמצא</span><select id="us-@K@-soft" class="sel f-soft"><option value="">לא יודע / תוכנה אחרת</option><option value="hilan">חילן</option><option value="michpal">מיכפל</option><option value="oketz">עוקץ (משכרת טריו)</option><option value="shik">שיקלולית</option><option value="malam">מלם שכר</option><option value="synel">סינאל</option><option value="moe">משרד החינוך - עובדי הוראה</option><option value="onecity">OneCity - רשויות מקומיות</option></select></div><div class="form-group"><label for="us-@K@-month">התלוש הוא של חודש</label><select id="us-@K@-month" class="sel f-month"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div><label class="chk" for="us-@K@-mid"><input type="checkbox" class="f-mid" id="us-@K@-mid"><span>התחלתי לעבוד שם במהלך השנה</span></label><div class="form-group f-start-wrap" style="display:none"><label for="us-@K@-start">החודש הראשון שעבדתי שם השנה</label><select id="us-@K@-start" class="sel f-start"><option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option><option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option><option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option><option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option></select></div><label class="chk" for="us-@K@-end"><input type="checkbox" class="f-end" id="us-@K@-end"><span>כבר לא עובד שם, וזה התלוש האחרון שקיבלתי משם</span></label><p class="slip-h">א. מהנתונים המצטברים מתחילת השנה</p><div class="form-group"><div class="lbl-row"><label for="us-@K@-tax">הכנסה חייבת במס</label><span class="tag-b">מצטבר</span></div><span class="hint hint-slip h-tax" id="us-@K@-h-tax"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-tax" id="us-@K@-tax" data-ex="0" aria-describedby="us-@K@-h-tax"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empc">ניכוי העובד לפנסיה</label><span class="tag-b">מצטבר</span></div><span class="hint hint-slip h-empc" id="us-@K@-h-empc"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empc" id="us-@K@-empc" data-ex="0" aria-describedby="us-@K@-h-empc"></div></div><p class="slip-h">ב. מנתוני הפנסיה של החודש הזה</p><div class="form-group"><div class="lbl-row"><label for="us-@K@-ins">שכר מבוטח</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-ins" id="us-@K@-h-ins"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-ins" id="us-@K@-ins" data-ex="0" aria-describedby="us-@K@-h-ins"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-empm">ניכוי העובד לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-empm" id="us-@K@-h-empm"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-empm" id="us-@K@-empm" data-ex="0" aria-describedby="us-@K@-h-empm"></div></div><div class="form-group"><div class="lbl-row"><label for="us-@K@-er">הפקדות המעסיק לפנסיה</label><span class="tag-b tag-m">של החודש</span></div><span class="hint hint-slip h-er" id="us-@K@-h-er"></span><div class="num-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="num f-num f-er" id="us-@K@-er" data-ex="0" aria-describedby="us-@K@-h-er"></div></div><div class="slip-sum f-sum" aria-live="polite"></div>';
+  /* איפה כל נתון נמצא בתלוש, לפי תוכנת השכר. noCum: בתוכנה הזו אין בתלוש ניכוי פנסיה מצטבר */
+  var SLIP = {
+    '': {
+      tax:'מופיע באזור הנתונים המצטברים של התלוש, בשם "הכנסה חייבת במס", "שכר חייב מס", "חייב מ.ה." או "ברוטו למס הכנסה". לא "ברוטו לביטוח לאומי" ולא "סך כל התשלומים"',
+      empc:'מה שנוכה משכרך מתחילת השנה לקרן פנסיה, לביטוח מנהלים או לקופת גמל, בלי קרן השתלמות. מופיע בנתונים המצטברים בשם "גמל 35%", "ניכוי לסעיף 45א" או "ניכוי לקצבה", ולפעמים בשורה שנושאת את שם הקופה. אין בתלוש סכום מצטבר? השאר ריק',
+      ins:'השכר שממנו חושבה החודש ההפקדה לפנסיה. מופיע בטבלת קופות הגמל בשם "שכר מבוטח", "שכר לגמל", "שכר לקופ"ג", "בסיס לפנסיה" או "סכום בסיס". אם יש כמה קופות פנסיה על רכיבי שכר שונים, חבר את הבסיסים שלהן',
+      empm:'מה שנוכה משכרך החודש לפנסיה, בלי קרן השתלמות. מופיע בין הניכויים, בדרך כלל בשורה שנושאת את שם הקופה',
+      er:'מה שהמעסיק הפקיד החודש לפנסיה שלך: תגמולי מעסיק ועוד פיצויים, בלי קרן השתלמות. לא מצאת? השאר ריק, והמחשבון יניח 12.5% מהשכר המבוטח, המינימום לפי החוק' },
+    hilan: {
+      tax:'בטבלה "סכומים מצטברים לשנת המס", השורה "הכנסה חייבת במס"',
+      empc:'בטבלה "סכומים מצטברים לשנת המס", השורה "ניכוי לסעיף 45א 35%"',
+      ins:'בטבלה "ניכויים והפרשות לקופות גמל", העמודה "סכום בסיס" בשורה של קרן הפנסיה',
+      empm:'בטבלה "ניכויים והפרשות לקופות גמל", העמודה "סכום הניכוי" בשורה של קרן הפנסיה',
+      er:'בטבלה "ניכויים והפרשות לקופות גמל", העמודה "הפרשת מעסיק": חבר את שורת הקצבה ואת שורת הפיצויים' },
+    michpal: {
+      tax:'בטבלה "נתונים מצטברים" בתחתית התלוש, השורה "שכר חייב מס"',
+      empc:'בטבלה "נתונים מצטברים", השורה שנושאת את שם קרן הפנסיה שלך - אותו שם שמופיע למעלה תחת "ניכויי חובה". אם מופיעות כמה קופות פנסיה, חבר אותן. בלי קרן ההשתלמות',
+      ins:'בטבלה "נתונים נוספים", השורה "שכר מבוטח"',
+      empm:'בעמודה "ניכויי חובה" שבראש התלוש, השורה שנושאת את שם קרן הפנסיה. בלי קרן ההשתלמות',
+      er:'בטבלה "נתונים נוספים", השורה "גמל מעסיק". בדרך כלל הסכום כבר כולל את הפיצויים' },
+    oketz: {
+      tax:'בטבלה שבתחתית התלוש עם העמודות "חודשי" ו"מצטבר": השורה "חייב מ"ה", בעמודה "מצטבר"',
+      empc:'בטבלת "ניכויים" שבתחתית התלוש, בעמודה "מצטבר": השורה "גמל 35%"',
+      ins:'בטבלה "הפקדות מעסיק לקופות גמל", העמודה "שכר לגמל" בשורה של קרן הפנסיה',
+      empm:'בטבלת הניכויים שבראש התלוש, השורה שנושאת את שם קרן הפנסיה',
+      er:'בטבלה "הפקדות מעסיק לקופות גמל", בשורה של קרן הפנסיה: חבר את "תגמולים" ואת "פיצויים"' },
+    shik: {
+      tax:'בטבלה "נתונים מצטברים" בתחתית התלוש, השורה "חייב מ.ה."',
+      empc:'בטבלה "נתונים מצטברים", השורה "גמל 35%"',
+      ins:'ברשימת הפרשות המעסיק שבצד התלוש, השורה "שכר לקופ"ג"',
+      empm:'בטבלה "ניכויי חובה", השורה שנושאת את שם קרן הפנסיה',
+      er:'ברשימת הפרשות המעסיק שבצד התלוש: חבר את "קופ"ג מעסיק-חודשי" ואת "פיצויים חודשי"' },
+    malam: { noCum:true,
+      tax:'בעמוד הפתיחה של התלוש, בטבלה "סכומים מצטברים", השורה "ברוטו למס הכנסה"',
+      empc:'בתלושי מלם אין בדרך כלל סכום מצטבר לפנסיה. השאר ריק',
+      ins:'בטבלה "קופות גמל", העמודה "ברוטו" בשורת הפנסיה. מופיע גם בשם "בסיס לפנסיה"',
+      empm:'בטבלה "קופות גמל", העמודה "ניכוי עובד" בשורת הפנסיה',
+      er:'בטבלה "קופות גמל", תחת "הפרשת מעסיק": חבר את הסכום שבשורת הפנסיה ואת הסכום שבשורת הפיצויים' },
+    synel: {
+      tax:'בטבלה "מצטברים" שבתחתית התלוש, השורה "ברוטו למס"',
+      empc:'בטבלה "ניכויי חובה", בשורה של קרן הפנסיה, העמודה "ניכוי מצטבר"',
+      ins:'בטבלה "ניכויי חובה", בשורה של קרן הפנסיה, העמודה "בסיס". לא השורה "שכר מבוטח" - היא מציגה סכום מצטבר',
+      empm:'בטבלה "ניכויי חובה", בשורה של קרן הפנסיה, העמודה "ניכוי חודשי"',
+      er:'בטבלה "ניכויי חובה", בשורה של קרן הפנסיה, העמודה "הפרשה". הסכום כבר כולל את הפיצויים' },
+    moe: {
+      tax:'בעמוד השני של התלוש, בטבלה "נתונים מצטברים", השורה "ברוטו למס מצטבר"',
+      empc:'בעמוד השני, בטבלה "מצטברי גמל", בשורה "קצבה", העמודה "ניכוי עובד"',
+      ins:'בעמוד הראשון, בטבלה "ניכויים/הפרשות גמל", העמודה "בסיס לגמל" בשורה של קרן הפנסיה',
+      empm:'בעמוד הראשון, בטבלה "ניכויים/הפרשות גמל", העמודה "ניכוי עובד" בשורה של קרן הפנסיה',
+      er:'בעמוד הראשון, בטבלה "ניכויים/הפרשות גמל", בשורה של קרן הפנסיה, תחת "הפרשות מעסיק": חבר את "גמל" ואת "פיצויים"' },
+    onecity: {
+      tax:'בעמוד השני של התלוש, בטבלה "סכומים מצטברים לשנת המס", השורה "סך הכנסות"',
+      empc:'בטבלה "סכומים מצטברים לשנת המס", השורה "ניכוי לקצבה"',
+      ins:'בטבלה "קרן פנסיה, קרן השתלמות וקופות גמל", העמודה "ברוטו לחישוב" בשורות של קופות הפנסיה. אם יש כמה, חבר אותן',
+      empm:'בטבלה "קרן פנסיה, קרן השתלמות וקופות גמל", תחת "תגמולי עובד": הסכום בשורות של קופות הפנסיה. אם יש כמה, חבר אותן',
+      er:'בטבלה "קרן פנסיה, קרן השתלמות וקופות גמל", תחת "תגמולי מעסיק": חבר את הסכומים של "גמל" ושל "פיצויים" בשורות של קופות הפנסיה' }
+  };
+  function fmtN(n){ return Math.round(n).toLocaleString('en-US') + ' ₪'; }
+  function fmtP(x, dig){ return (x*100).toFixed(dig).replace(/\.?0+$/, '') + '%'; }
+  function q(card, sel){ return card.querySelector(sel); }
+  function cards(){ return Array.prototype.slice.call(el('us-emps').querySelectorAll('.emp-card')); }
+  function cNum(card, f){ var x = parseFloat(String(q(card, '.f-' + f).value).replace(/[^0-9.]/g, '')); return (isFinite(x) && x > 0) ? x : 0; }
+  function cSoft(card){ return SLIP[q(card, '.f-soft').value] || SLIP['']; }
+  function cHints(card){ var S = cSoft(card); SLIP_F.forEach(function(f){ q(card, '.h-' + f).textContent = S[f]; }); }
+  /* חודשי העבודה אצל המעסיק: worked - החודשים שהסכום המצטבר מכסה; total - החודשים שייכנסו לחישוב השנתי */
+  function cMonths(card){
+    var M = parseInt(q(card, '.f-month').value, 10) || 12, sEl = q(card, '.f-start');
+    var mid = q(card, '.f-mid').checked, ended = q(card, '.f-end').checked;
+    q(card, '.f-start-wrap').style.display = mid ? '' : 'none';
+    var S = mid ? (parseInt(sEl.value, 10) || 1) : 1;
+    if (S > M){ S = M; sEl.value = String(M); }
+    for (var i = 0; i < sEl.options.length; i++) sEl.options[i].disabled = (i + 1 > M);
+    var worked = M - S + 1;
+    return { M:M, S:S, ended:ended, worked:worked, total: ended ? worked : 13 - S };
+  }
+  /* נתוני דוגמה (רק בכרטיס הראשון): מוצגים עד שמקלידים בשדה, ומתעדכנים עם חודש התלוש */
+  function cExamples(card){
+    var w = cMonths(card).worked, noCum = !!cSoft(card).noCum;
+    var ex = { tax:20000*w, empc:(noCum ? 0 : 900*w), ins:15000, empm:900, er:2225 };
+    SLIP_F.forEach(function(f){ var e = q(card, '.f-' + f); if (e.getAttribute('data-ex') === '1') e.value = ex[f] > 0 ? Math.round(ex[f]).toLocaleString('en-US') : ''; });
+  }
+  /* מהתלוש לנתונים שנתיים. הסכומים המצטברים קובעים את הגודל, ונתוני החודש קובעים את שיעורי ההפקדה:
+     שכר מבוטח ממוצע = ניכוי העובד המצטבר חלקי חודשי העבודה, חלקי שיעור הפקדת העובד של החודש.
+     כך חודש חריג (מחלה, חופשה, הפרשים) לא מעוות את התוצאה, כי השיעורים נשארים קבועים גם כשהסכומים זזים. */
+  function cData(card){
+    var d = cMonths(card);
+    var cumTax = cNum(card, 'tax'), cumEmp = cNum(card, 'empc'), insMo = cNum(card, 'ins'), empMo = cNum(card, 'empm'), erMo = cNum(card, 'er');
+    d.empty = !(cumTax > 0 || cumEmp > 0 || insMo > 0 || empMo > 0 || erMo > 0);
+    d.insMo = insMo; d.empMo = empMo;
+    d.taxM = cumTax / d.worked;
+    d.rEmpMo = (insMo > 0 && empMo > 0) ? empMo / insMo : 0;      /* שיעור הפקדת העובד של החודש */
+    d.rErMo  = (insMo > 0 && erMo  > 0) ? erMo  / insMo : 0;      /* שיעור הפקדת המעסיק של החודש */
+    d.hasCum = cumEmp > 0;
+    var insM;
+    d.insEst = false; d.byMonth = false;
+    if (d.hasCum){
+      d.empM = cumEmp / d.worked;
+      if (d.rEmpMo > 0) insM = d.empM / d.rEmpMo;
+      else if (insMo > 0){ insM = insMo; d.byMonth = true; }
+      else { insM = d.empM / 0.06; d.insEst = true; }                /* בלי נתוני החודש: הערכה לפי חלק עובד של 6% */
+    } else {
+      d.empM = empMo; insM = insMo; d.byMonth = (insMo > 0 || empMo > 0);   /* בלי ניכוי מצטבר: החודש הזה מייצג */
+    }
+    d.insOver = insM > d.taxM + 0.5;
+    d.insM = Math.min(insM, d.taxM);                                   /* השכר המבוטח לא יכול לעלות על ההכנסה החייבת */
+    d.erAssumed = !(d.rErMo > 0) && d.insM > 0;
+    d.erM = d.insM * (d.rErMo > 0 ? d.rErMo : 0.125);                  /* בלי נתון: המינימום לפי צו ההרחבה, 6.5% + 6% */
+    d.rEmp = d.insM > 0 ? d.empM / d.insM : 0;
+    d.rEr  = d.insM > 0 ? d.erM  / d.insM : 0;
+    d.taxY = d.taxM * d.total; d.insY = d.insM * d.total; d.empY = d.empM * d.total; d.erY = d.erM * d.total;
+    return d;
+  }
+  function cSummary(card, d, multi){
+    var out = q(card, '.f-sum');
+    if (d.empty){ out.innerHTML = '<div class="flag flag-ok">העתק לכאן את הנתונים מהתלוש האחרון שקיבלת מהמעסיק הזה.</div>'; return; }
+    function row(name, m, y, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + name + '</th><td>' + fmtN(m) + '</td><td>' + fmtN(y) + '</td></tr>'; }
+    var actual = d.ended || d.M === 12;
+    var x = '<table><caption>מה יוצא מהתלוש</caption><thead><tr><th scope="col">רכיב</th><th scope="col">ממוצע לחודש</th><th scope="col">' +
+            (actual ? 'שנתי' : 'שנתי, צפי') + '</th></tr></thead><tbody>' +
+      row('הכנסה חייבת במס', d.taxM, d.taxY) +
+      row('שכר מבוטח', d.insM, d.insY) +
+      row('שכר לא מבוטח', d.taxM - d.insM, d.taxY - d.insY, 'hl') +
+      row('הפקדת העובד' + (d.rEmp > 0 ? ' <span class="pct">' + fmtP(d.rEmp, 1) + '</span>' : ''), d.empM, d.empY) +
+      row('הפקדות המעסיק' + (d.rEr > 0 ? ' <span class="pct">' + fmtP(d.rEr, 2) + '</span>' : ''), d.erM, d.erY) +
+      '</tbody></table>';
+    var note = 'הממוצע החודשי: הסכום המצטבר חלקי ' + (d.worked === 1 ? 'חודש עבודה אחד' : d.worked + ' חודשי עבודה') +
+               (d.S > 1 ? ' (' + MONTH_NAME[d.S-1] + ' עד ' + MONTH_NAME[d.M-1] + ')' : '') + '. ';
+    if (d.hasCum && d.rEmpMo > 0)
+      note += 'השכר המבוטח הממוצע נגזר מניכוי הפנסיה המצטבר, לפי שיעור ההפקדה של החודש (' + fmtP(d.rEmpMo, 1) + '), כך שחודש חריג לא מעוות את התוצאה. ';
+    note += d.ended ? 'העבודה שם הסתיימה, ולכן הסכום השנתי הוא הסכום המצטבר עצמו.'
+          : d.M === 12 ? 'התלוש של דצמבר, ולכן הסכום השנתי הוא הסכום בפועל.'
+          : 'הצפי השנתי מניח ש' + (12 - d.M === 1 ? 'דצמבר ייראה' : '־' + (12 - d.M) + ' החודשים שנותרו עד דצמבר ייראו') + ' כמו הממוצע עד עכשיו.';
+    if (!multi && (d.S > 1 || d.ended)) note += ' אם עבדת השנה גם אצל מעסיק אחר, הוסף אותו בכפתור שלמטה.';
+    x += '<p class="slip-note">' + note + '</p>';
+    var f = [];
+    var exLeft = SLIP_F.filter(function(k){ var e = q(card, '.f-' + k); return e.getAttribute('data-ex') === '1' && e.value !== ''; });
+    var anyEx  = SLIP_F.some(function(k){ return q(card, '.f-' + k).getAttribute('data-ex') === '1'; });
+    var typed  = SLIP_F.some(function(k){ return q(card, '.f-' + k).getAttribute('data-ex') === '0' && q(card, '.f-' + k).value !== ''; });
+    if (anyEx && !typed)
+      f.push('<div class="flag flag-ok">המספרים שמופיעים עכשיו הם דוגמה. החלף אותם בנתונים מהתלוש שלך.</div>');
+    else if (exLeft.length)
+      f.push('<div class="flag flag-warn"><strong>עדיין מוצגים נתוני דוגמה</strong> בשדות: ' + exLeft.map(function(k){ return SLIP_NAME[k]; }).join(', ') + '. החלף אותם בנתונים מהתלוש כדי שהתוצאה תהיה שלך.</div>');
+    if (!(d.taxM > 0))
+      f.push('<div class="flag flag-warn">הזן את ההכנסה החייבת במס המצטברת מהתלוש.</div>');
+    if (d.insEst)
+      f.push('<div class="flag flag-warn"><strong>חסרים נתוני הפנסיה של החודש.</strong> המחשבון העריך את השכר המבוטח לפי הפקדת עובד של 6%. כדי לדייק, הזן את השכר המבוטח ואת ניכוי העובד של החודש.</div>');
+    if (d.byMonth && d.hasCum)
+      f.push('<div class="flag flag-warn"><strong>חסר ניכוי העובד של החודש.</strong> בלעדיו המחשבון מניח שהשכר המבוטח של החודש הזה מייצג את כל התקופה.</div>');
+    if (d.byMonth && !d.hasCum)
+      f.push('<div class="flag flag-ok">לא הוזן ניכוי פנסיה מצטבר, ולכן המחשבון מניח שנתוני הפנסיה של החודש הזה מייצגים את כל התקופה. אם החודש חריג (מחלה, חופשה, הפרשים), עדיף להעתיק מתלוש של חודש רגיל.</div>');
+    if (d.insOver)
+      f.push('<div class="flag flag-warn"><strong>השכר המבוטח יוצא גבוה מההכנסה החייבת במס</strong>, ולכן הוגבל אליה. בדוק את חודש התלוש ואת הסכומים המצטברים שהעתקת.</div>');
+    if (d.rEmpMo > 0 && (d.rEmpMo < 0.045 || d.rEmpMo > 0.076))
+      f.push('<div class="flag flag-warn"><strong>ניכוי העובד של החודש יוצא ' + fmtP(d.rEmpMo, 1) + ' מהשכר המבוטח.</strong> בדרך כלל הוא בין 5% ל־7%. בדוק שהניכוי לא כולל קרן השתלמות, ושהשכר המבוטח והניכוי לקוחים מאותן קופות.</div>');
+    if (d.hasCum && d.empMo > 0 && (d.empM / d.empMo > 1.6 || d.empM / d.empMo < 0.6))
+      f.push('<div class="flag flag-warn"><strong>הממוצע החודשי של ניכוי הפנסיה (' + fmtN(d.empM) + ') רחוק מהניכוי של החודש (' + fmtN(d.empMo) + ').</strong> זה תקין אם החודש חריג או אם השכר השתנה מאוד במהלך השנה. אחרת, בדוק את חודש התלוש, את חודש תחילת העבודה ואת הסכום המצטבר, ושהוא לא כולל קרן השתלמות.</div>');
+    if (d.rErMo > 0 && (d.rErMo < 0.11 || d.rErMo > 0.17))
+      f.push('<div class="flag flag-warn"><strong>הפקדות המעסיק יוצאות ' + fmtP(d.rErMo, 2) + ' מהשכר המבוטח.</strong> בדרך כלל הן בין 12.5% ל־15.83% (תגמולים ופיצויים יחד). בדוק שהעתקת את הסכום של החודש, בלי קרן השתלמות.</div>');
+    if (d.erAssumed)
+      f.push('<div class="flag flag-ok">לא הוזנו הפקדות מעסיק. המחשבון מניח 12.5% מהשכר המבוטח, המינימום לפי החוק.</div>');
+    out.innerHTML = x + f.join('');
+  }
+  function empHeads(){
+    var list = cards(), multi = list.length > 1;
+    list.forEach(function(c, i){
+      c.classList.toggle('is-multi', multi);
+      q(c, '.emp-title').textContent = 'מעסיק ' + (i + 1);
+      q(c, '.emp-del').style.display = i === 0 ? 'none' : '';
+    });
+    el('us-emp-add').style.display = list.length >= EMP_MAX ? 'none' : '';
+    el('us-emp-add-note').style.display = list.length >= EMP_MAX ? 'none' : '';
+  }
+  function empAdd(withExamples){
+    var k = ++empSeq, card = document.createElement('div');
+    card.className = 'emp-card';
+    card.innerHTML = CARD_HTML.replace(/@K@/g, String(k));
+    var m = new Date().getMonth();                       /* ברירת מחדל: התלוש האחרון הוא של החודש הקודם */
+    q(card, '.f-month').value = String(m === 0 ? 12 : m);
+    q(card, '.f-start').value = '1';
+    Array.prototype.forEach.call(card.querySelectorAll('.f-num'), function(e){
+      if (withExamples){ e.setAttribute('data-ex', '1'); e.classList.add('is-ex'); }
+      e.addEventListener('input', function(){ e.setAttribute('data-ex', '0'); e.classList.remove('is-ex'); render(); });
+      e.addEventListener('focus', function(){ try { e.select(); } catch (err) {} });
+      e.addEventListener('blur', function(){ var x = parseFloat(String(e.value).replace(/[^0-9.]/g, '')); e.value = (isFinite(x) && x > 0) ? (Math.round(x*100)/100).toLocaleString('en-US') : ''; });
+    });
+    ['.f-month','.f-start','.f-mid','.f-end'].forEach(function(s){ q(card, s).addEventListener('change', function(){ cExamples(card); render(); }); });
+    q(card, '.f-soft').addEventListener('change', function(){ cHints(card); cExamples(card); render(); });
+    q(card, '.emp-del').addEventListener('click', function(){ card.parentNode.removeChild(card); empHeads(); render(); });
+    el('us-emps').appendChild(card);
+    cHints(card); cExamples(card); empHeads();
+    return card;
+  }
+  /* סיכום כל המעסיקים לנתונים שנתיים עבור המנוע */
+  function slipAll(){
+    var list = cards(), multi = list.length > 1;
+    var T = { taxY:0, insY:0, empY:0, erY:0 };
+    list.forEach(function(c){ var d = cData(c); cSummary(c, d, multi); T.taxY += d.taxY; T.insY += d.insY; T.empY += d.empY; T.erY += d.erY; });
+    /* עיגול לשקל: מנקה שאריות חישוב, כדי ששכר שמבוטח במלואו לא ייראה כאילו נשאר בו חלק לא מבוטח */
+    T.taxY = Math.round(T.taxY); T.insY = Math.min(Math.round(T.insY), T.taxY); T.empY = Math.round(T.empY); T.erY = Math.round(T.erY);
+    T.rEmp = T.insY > 0 ? T.empY / T.insY : 0;
+    T.rEr  = T.insY > 0 ? T.erY  / T.insY : 0;
+    var x = '';
+    if (multi){
+      var row = function(name, y, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + name + '</th><td>' + fmtN(y) + '</td></tr>'; };
+      x = '<table><caption>סך הכול מכל המעסיקים</caption><thead><tr><th scope="col">רכיב</th><th scope="col">שנתי</th></tr></thead><tbody>' +
+          row('הכנסה חייבת במס', T.taxY) + row('שכר מבוטח', T.insY) + row('שכר לא מבוטח', T.taxY - T.insY, 'hl') +
+          row('הפקדות העובד' + (T.rEmp > 0 ? ' <span class="pct">' + fmtP(T.rEmp, 1) + '</span>' : ''), T.empY) +
+          row('הפקדות המעסיקים' + (T.rEr > 0 ? ' <span class="pct">' + fmtP(T.rEr, 2) + '</span>' : ''), T.erY) +
+          '</tbody></table><p class="slip-note">ההטבות מחושבות על סך ההכנסה והשכר המבוטח מכל המעסיקים יחד, כי התקרות בחוק הן לאדם ולא למשרה.</p>';
+    }
+    el('us-slip-total').innerHTML = x;
+    return T;
+  }
   /* יישוב מזכה בהטבת מס - הרשימה והבורר נטענים מ-/tools/yishuvim-data.js */
   var yPick = null;
   function render(){
     var usFmt = function(n){ return RAW(MON ? n/12 : n); };
     var PER = MON ? 'בחודש' : 'בשנה';
-    var salaryM  = v('us-salary');
-    /* השכר המבוטח לא יכול לעלות על הברוטו — המחוון מוגבל אליו ומתכווץ יחד איתו */
-    var insEl = document.getElementById('us-insured');
-    insEl.max = salaryM;
-    if (parseFloat(insEl.value) > salaryM) insEl.value = salaryM;
-    var insuredM = Math.min(v('us-insured'), salaryM);
+    /* נתוני השכר: מהתלושים. הסכומים המצטברים מתורגמים לשנתי, והמנוע מקבל אותם כשנתי חלקי 12 */
+    var SD = slipAll();
+    var salaryM = SD.taxY / 12, insuredM = Math.min(SD.insY, SD.taxY) / 12;
     var bizM     = v('us-biz');
     var points   = v('us-points');
     var already  = on('us-already') ? v('us-paid') : 0;
@@ -1226,10 +1465,6 @@ function usEngine(p){
     var yish     = yPick ? yPick.get() : null;
     document.getElementById('us-yishuv-out').textContent = yish ? yPick.describe(yish) : 'ללא';
 
-    document.getElementById('us-salary-out').textContent   = RAW(salaryM);
-    document.getElementById('us-insured-out').textContent  = RAW(insuredM);
-    document.getElementById('us-emp-out').textContent      = v('us-emp').toFixed(1)+'%';
-    document.getElementById('us-employer-out').textContent = v('us-employer').toFixed(2)+'%';
     document.getElementById('us-biz-out').textContent      = RAW(bizM);
     document.getElementById('us-points-out').textContent   = points.toFixed(2);
     document.getElementById('us-donation-out').textContent = usFmt(donation);
@@ -1239,7 +1474,7 @@ function usEngine(p){
     document.getElementById('us-no-akw-wrap').style.display  = bizM > 0 ? '' : 'none';
 
     var R = usEngine({ salary:salaryM*12, insured:insuredM*12, biz:bizM*12,
-                       rEmp:v('us-emp')/100, rEmployer:v('us-employer')/100, points:points,
+                       rEmp:SD.rEmp, rEmployer:SD.rEr, points:points,
                        age50:age50, noAkw:noAkw, donation:donation, lifePrem:lifePrem,
                        yRate: yish ? yish.rate : 0, yCap: yish ? yish.cap : 0, yName: yish ? yish.name : '' });
     var b = R.b, s = R.s, up = R.upgrade;
@@ -1302,7 +1537,7 @@ function usEngine(p){
     var f = [];
     if (b.uninsuredTotal <= 0 && s.credRoom <= 1){
       f.push('<div class="flag flag-warn"><strong>לפי הנתונים שהזנת אין לך הכנסה לא מבוטחת</strong> ' +
-             'והמעסיק כבר מפקיד את מלוא 7% חלק העובד (עד תקרת ההכנסה המזכה). הזז את מחוון "שכר מבוטח" מטה, או הוסף הכנסה מעסק.</div>');
+             'והמעסיק כבר מפקיד את מלוא 7% חלק העובד (עד תקרת ההכנסה המזכה). בדוק את ההכנסה החייבת במס ואת נתוני הפנסיה שהעתקת מהתלוש, או הוסף הכנסה מעסק.</div>');
     }
     if (s.taxBefore <= 0 && s.blValue > 0.5){
       f.push('<div class="flag flag-warn"><strong>לא נשאר לך מס הכנסה לקזז</strong> - ההטבה היחידה כאן היא החיסכון בביטוח לאומי ובריאות (' +
@@ -1481,6 +1716,9 @@ f.push('<div class="flag flag-bad"><strong>לא נשאר לך מס לקזז</str
     render();
   });
 ['us-already','us-age50','us-no-akw'].forEach(function(id){ var e = document.getElementById(id); if (e) e.addEventListener('change', render); });
+  /* הזנה מהתלוש: כרטיס ראשון עם נתוני דוגמה, וכפתור להוספת מעסיק */
+  empAdd(true);
+  el('us-emp-add').addEventListener('click', function(){ var c = empAdd(false); render(); try { q(c, '.f-soft').focus(); } catch (err) {} });
   if (window.pensyaYishuvPicker)
     yPick = window.pensyaYishuvPicker(document.getElementById('us-yishuv'), null, function(y){
       document.getElementById('us-yishuv-hint').textContent = y
