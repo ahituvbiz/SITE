@@ -571,6 +571,7 @@ section.tight { padding: var(--s-2xl) 0; }
 
 /* =========================================================
    FINANCIAL MIRROR QUIZ
+   חידון ידע: בנק השאלות נטען מ-/quiz-questions.js
    ========================================================= */
 .quiz-section {
   background: var(--primary);
@@ -589,68 +590,352 @@ section.tight { padding: var(--s-2xl) 0; }
   color: var(--text-1);
   box-shadow: 0 12px 40px rgba(0,0,0,0.2);
 }
-.quiz-progress {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--s-md);
-  font-size: 14px;
-  color: var(--text-meta);
-}
-.progress-bar {
-  flex: 1;
-  height: 6px;
-  background: var(--border);
-  border-radius: 3px;
-  margin-right: var(--s-sm);
-  overflow: hidden;
-}
-.progress-bar > div {
-  height: 100%;
-  background: var(--cta);
-  border-radius: 3px;
-  transition: width .3s ease;
-}
-.quiz-question {
+.quiz-card [hidden] { display: none !important; }
+
+/* ---- פתיחה: בחירת פרופיל ---- */
+.qz-intro { text-align: center; }
+.qz-intro-lead {
   font-size: 22px;
   font-weight: 600;
   margin-bottom: var(--s-md);
-  min-height: 60px;
+}
+.qz-profiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.qz-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 12px;
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-1);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.qz-profile:hover,
+.qz-profile:focus-visible {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-2px);
+}
+.qz-profile-ico { font-size: 30px; line-height: 1; }
+.qz-profile-name { font-size: 18px; font-weight: 600; }
+.qz-intro-note {
+  margin-top: var(--s-md);
+  font-size: 15px;
+  color: var(--text-2);
+}
+.qz-error { color: var(--negative); font-weight: 600; }
+
+/* ---- שאלה ---- */
+.qz-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: var(--s-md);
+}
+.qz-count {
+  font-size: 14px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.qz-segs {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+.qz-seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  transition: background .25s;
+}
+.qz-seg.is-now { background: var(--primary); }
+.qz-seg.is-ok { background: var(--positive); }
+.qz-seg.is-no { background: var(--cta); }
+
+.qz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  margin-bottom: 10px;
+}
+.qz-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+/* פלטת תגיות הנושא האחידה של האתר (CONTEXT סעיף 13) */
+.qz-tag.t-pension    { background: #E1F3FB; color: #007DA8; }
+.qz-tag.t-tax        { background: #FFF3E0; color: #B25C00; }
+.qz-tag.t-roi        { background: #FAF5FF; color: #553C9A; }
+.qz-tag.t-hishtalmut { background: #FDF2F8; color: #9D174D; }
+.qz-tag.t-insurance  { background: #F1F5F9; color: #475569; }
+.qz-tag.t-invest     { background: #EEF2FF; color: #3730A3; }
+.qz-tag.t-ira        { background: #FEF9C3; color: #854D0E; }
+.qz-tag.t-service    { background: #F7FEE7; color: #3F6212; }
+.qz-streak {
+  font-size: 14px;
+  font-weight: 600;
+  color: #B25C00;
+}
+
+.quiz-question {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: var(--s-md);
+  outline: none;
 }
 .quiz-answers {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 .quiz-answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
   background: var(--bg-cream);
   border: 1.5px solid var(--border);
-  padding: 14px 18px;
+  padding: 13px 16px;
   border-radius: var(--radius-btn);
   cursor: pointer;
-  transition: all .15s;
+  transition: border-color .15s, background .15s, opacity .2s;
   font-size: 16px;
+  line-height: 1.5;
   text-align: right;
   font-family: inherit;
   color: var(--text-1);
 }
-.quiz-answer:hover {
+.qz-letter {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 23px;
+  text-align: center;
+  color: var(--text-2);
+}
+.quiz-answer:not(:disabled):hover,
+.quiz-answer:not(:disabled):focus-visible {
   border-color: var(--primary);
   background: var(--primary-soft);
 }
-.quiz-result {
-  text-align: center;
-  display: none;
+.quiz-answer:disabled { cursor: default; }
+.quiz-answer.is-dim { opacity: .55; }
+.quiz-answer.is-correct {
+  border-color: var(--positive);
+  background: #EEF6ED;
+  opacity: 1;
 }
-.quiz-result.active { display: block; }
-.quiz-result .score {
-  font-size: 64px;
+.quiz-answer.is-correct .qz-letter {
+  background: var(--positive);
+  border-color: var(--positive);
+  color: #fff;
+}
+.quiz-answer.is-wrong {
+  border-color: var(--negative);
+  background: #FDF1F0;
+  opacity: 1;
+}
+.quiz-answer.is-wrong .qz-letter {
+  background: var(--negative);
+  border-color: var(--negative);
+  color: #fff;
+}
+
+/* ---- משוב והסבר ---- */
+.qz-feedback {
+  margin-top: var(--s-md);
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  border-right: 4px solid var(--primary);
+  animation: qz-rise .3s ease;
+}
+.qz-feedback.is-ok { background: #EEF6ED; border-right-color: var(--positive); }
+.qz-feedback.is-no { background: #FDF1F0; border-right-color: var(--negative); }
+.qz-verdict {
+  font-size: 17px;
   font-weight: 700;
-  color: var(--primary);
-  line-height: 1;
-  margin: var(--s-md) 0;
+  margin-bottom: 6px;
 }
-.quiz-result h3 { margin-bottom: var(--s-sm); }
-.quiz-result p { color: var(--text-2); margin-bottom: var(--s-lg); }
+.qz-feedback.is-ok .qz-verdict { color: #3F6B3D; }
+.qz-feedback.is-no .qz-verdict { color: var(--negative); }
+.qz-explain {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-1);
+}
+.qz-more {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.qz-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: var(--radius-btn);
+  background: #25D366;
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.qz-next-row {
+  margin-top: var(--s-md);
+  display: flex;
+  justify-content: flex-start;
+}
+.qz-next-row .btn { font-size: 17px; padding: 12px 26px; }
+
+/* ---- סיום ---- */
+.qz-end { text-align: center; }
+.qz-ring {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto var(--s-sm);
+}
+.qz-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.qz-ring circle { fill: none; stroke-width: 10; }
+.qz-ring .qz-ring-bg { stroke: var(--border); }
+.qz-ring .qz-ring-fg {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset .9s ease;
+}
+.qz-ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.qz-ring-num strong { font-size: 44px; font-weight: 700; color: var(--primary); }
+.qz-ring-num span { font-size: 14px; color: var(--text-2); }
+.qz-end h3 { font-size: 24px; margin-bottom: 8px; }
+.qz-end-text {
+  color: var(--text-2);
+  max-width: 520px;
+  margin: 0 auto var(--s-md);
+}
+.qz-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: var(--s-sm);
+}
+.qz-topics .qz-tag { font-size: 14px; padding: 5px 14px; }
+.qz-read {
+  font-size: 15px;
+  color: var(--text-2);
+  margin-bottom: var(--s-md);
+}
+.qz-read a { font-weight: 600; }
+
+.qz-board {
+  margin: 0 auto var(--s-md);
+  padding: 16px 18px;
+  max-width: 520px;
+  background: var(--bg-cream);
+  border-radius: 12px;
+}
+.qz-board-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.qz-cells {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+.qz-cell {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #DDD9D0;
+}
+.qz-cell.is-ok { background: var(--positive); }
+.qz-cell.is-no { background: var(--cta); }
+.qz-legend {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.qz-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-inline-start: 12px;
+  margin-inline-end: 4px;
+  vertical-align: -1px;
+}
+.qz-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.qz-actions .btn { font-size: 17px; padding: 12px 24px; }
+.qz-switch {
+  margin-top: var(--s-sm);
+  font-size: 14px;
+}
+.qz-switch button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--text-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes qz-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qz-feedback { animation: none; }
+  .qz-ring .qz-ring-fg, .qz-seg, .qz-profile, .quiz-answer { transition: none; }
+}
+@media (max-width: 600px) {
+  .quiz-card { padding: 22px 18px; }
+  .qz-profiles { grid-template-columns: 1fr; }
+  .qz-profile { flex-direction: row; justify-content: center; padding: 16px 12px; }
+  .qz-profile-ico { font-size: 24px; }
+  .qz-intro-lead, .quiz-question { font-size: 19px; }
+  .qz-next-row .btn, .qz-actions .btn { width: 100%; justify-content: center; }
+}
 
 /* =========================================================
    TOOLS / KIT
@@ -1532,37 +1817,88 @@ textarea:focus-visible,
 
 <!-- =========================================================
      FINANCIAL MIRROR QUIZ
+     חידון ידע. בנק השאלות: /quiz-questions.js (מקור: design-assets/quiz-questions.js)
      ========================================================= -->
 <section class="quiz-section" id="mirror">
   <div class="container">
     <div class="section-header">
       <span class="section-eyebrow">מראה פיננסית</span>
       <h2>בדוק כמה אתה <em>באמת</em> בעניינים</h2>
-      <p>3 שאלות. דקה. ובסוף - ציון, ניתוח, והמלצה אישית.</p>
+      <p>7 שאלות על הכסף שלך. אחרי כל תשובה מקבלים את ההסבר.</p>
     </div>
 
-    <div class="quiz-card">
-      <!-- Quiz state -->
-      <div id="quiz-step" class="quiz-step">
-        <div class="quiz-progress">
-          <span id="q-counter">שאלה 1 מתוך 3</span>
-          <div class="progress-bar"><div id="q-bar" style="width:33%"></div></div>
+    <div class="quiz-card" id="quiz-card">
+
+      <!-- פתיחה: בחירת פרופיל -->
+      <div class="qz-intro" id="qz-intro">
+        <p class="qz-intro-lead">כדי שהשאלות יתאימו לך: מי אתה?</p>
+        <div class="qz-profiles">
+          <button type="button" class="qz-profile" data-profile="emp">
+            <span class="qz-profile-ico" aria-hidden="true">💼</span>
+            <span class="qz-profile-name">שכיר</span>
+          </button>
+          <button type="button" class="qz-profile" data-profile="hitech">
+            <span class="qz-profile-ico" aria-hidden="true">💻</span>
+            <span class="qz-profile-name">עובד הייטק</span>
+          </button>
+          <button type="button" class="qz-profile" data-profile="self">
+            <span class="qz-profile-ico" aria-hidden="true">🧰</span>
+            <span class="qz-profile-name">עצמאי</span>
+          </button>
         </div>
-        <div class="quiz-question" id="q-text">איזה מסלול השקעה יש לך בקרן הפנסיה?</div>
-        <div class="quiz-answers" id="q-answers"></div>
+        <p class="qz-intro-note" id="qz-intro-note">בכל סבב 7 שאלות אחרות, מתוך בנק של עשרות שאלות.</p>
+        <noscript><p class="qz-intro-note">כדי לשחק בחידון צריך להפעיל JavaScript בדפדפן.</p></noscript>
       </div>
 
-      <!-- Result state -->
-      <div id="quiz-result" class="quiz-result">
-        <div style="font-size:14px; color:var(--text-meta); font-weight:700; letter-spacing:1px;">הציון שלך</div>
-        <div class="score" id="result-score">0</div>
-        <h3 id="result-title">עדיין יש לנו מה לתרום לך</h3>
-        <p id="result-text">כל ההמלצות שלי מבוססות על המבנה שלך, לא על תבנית.</p>
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <a href="#audiences" class="btn btn-secondary">ראה את מסלולי הייעוץ ↓</a>
-          <button class="btn btn-ghost" onclick="restartQuiz()">חזור לחידון →</button>
+      <!-- שאלה -->
+      <div id="qz-play" hidden>
+        <div class="qz-top">
+          <span class="qz-count" id="qz-count"></span>
+          <div class="qz-segs" id="qz-segs" aria-hidden="true"></div>
+        </div>
+        <div class="qz-meta">
+          <span class="qz-tag" id="qz-tag"></span>
+          <span class="qz-streak" id="qz-streak" hidden></span>
+        </div>
+        <h3 class="quiz-question" id="qz-q" tabindex="-1"></h3>
+        <div class="quiz-answers" id="qz-answers"></div>
+        <div class="qz-feedback" id="qz-feedback" role="status" aria-live="polite" hidden>
+          <div class="qz-verdict" id="qz-verdict"></div>
+          <div class="qz-explain" id="qz-explain"></div>
+          <a class="qz-more" id="qz-more" hidden></a>
+          <a class="qz-wa" id="qz-wa" target="_blank" rel="noopener" hidden>שלח לי הודעה בוואטסאפ</a>
+        </div>
+        <div class="qz-next-row" id="qz-next-row" hidden>
+          <button type="button" class="btn btn-secondary" id="qz-next"></button>
         </div>
       </div>
+
+      <!-- סיום הסבב -->
+      <div class="qz-end" id="qz-end" hidden>
+        <div class="qz-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="qz-ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="qz-ring-fg" id="qz-ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="qz-ring-num"><strong id="qz-score"></strong><span id="qz-score-of"></span></div>
+        </div>
+        <h3 id="qz-end-title" tabindex="-1"></h3>
+        <p class="qz-end-text" id="qz-end-text"></p>
+        <div class="qz-topics" id="qz-topics"></div>
+        <p class="qz-read" id="qz-read" hidden></p>
+        <div class="qz-board">
+          <div class="qz-board-title" id="qz-board-title"></div>
+          <div class="qz-cells" id="qz-cells" aria-hidden="true"></div>
+          <div class="qz-legend" aria-hidden="true"><i style="background:var(--positive)"></i>ידעת<i style="background:var(--cta)"></i>טעית<i style="background:#DDD9D0"></i>עוד לא ראית</div>
+        </div>
+        <div class="qz-actions">
+          <button type="button" class="btn btn-primary" id="qz-again"></button>
+          <a class="btn btn-ghost" id="qz-share" target="_blank" rel="noopener">אתגר חבר בוואטסאפ</a>
+          <a href="#audiences" class="btn btn-ghost">ראה את מסלולי הייעוץ ↓</a>
+        </div>
+        <p class="qz-switch"><button type="button" id="qz-switch">לשחק כפרופיל אחר</button></p>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1812,88 +2148,325 @@ textarea:focus-visible,
 
 <script>
 /* =========================================================
-   Quiz interaction
+   Quiz interaction - חידון ידע
+   בנק השאלות נטען רק כשמתקרבים לסקציה: /quiz-questions.js
+   כללי הסבב: 7 שאלות, קודם שאלות שעוד לא נראו, עד 2 מכל נושא,
+   שאלות עם fx נשארות בסדר קבוע, ושאלות עם x לא מופיעות יחד.
    ========================================================= */
-const questions = [
-  {
-    q: 'איזה מסלול השקעה יש לך בקרן הפנסיה שלך?',
-    answers: [
-      { text: 'בחרתי בעצמי לפי גיל ויחס סיכון/תשואה', score: 3 },
-      { text: 'יש לי מסלול אבל לא בטוח איזה - אני מנחש שזה מה שהמעסיק בחר', score: 1 },
-      { text: 'מה זה בכלל מסלול השקעה?', score: 0 }
-    ]
-  },
-  {
-    q: 'אתה יודע כמה דמי ניהול אתה משלם - באחוזים?',
-    answers: [
-      { text: 'כן, ברור - בדקתי מול בנצ׳מארק שוק', score: 3 },
-      { text: 'יודע פחות או יותר, לא בדקתי לאחרונה', score: 1 },
-      { text: 'לא ממש - אבל הסוכן אמר שזה "טוב"', score: 0 }
-    ]
-  },
-  {
-    q: 'האם בדקת לאחרונה (12 חודשים) את הביטוחים שיש לך?',
-    answers: [
-      { text: 'כן - עברתי שורה-שורה והתאמתי למצב המשפחתי', score: 3 },
-      { text: 'לא ממש - יש לי ביטוחים אבל לא בדוק שהם רלוונטיים היום', score: 1 },
-      { text: 'אני לא בטוח אילו ביטוחים יש לי בכלל', score: 0 }
-    ]
+(function () {
+  var DATA_SRC = '/quiz-questions.js?v=1';
+  var ROUND = 7, CAP = 2, KEY = 'pensyaQuiz.v1';
+  var WA = 'https://wa.me/972527700599';
+  var LETTERS = ['א', 'ב', 'ג', 'ד'];
+  var TOPICS = {
+    pension:    { name: 'פנסיה',        href: '/pension/',                           read: 'מרכז הידע על פנסיה' },
+    insurance:  { name: 'ביטוח',        href: '/pension/keren-pensya-mekifa/',       read: 'הביטוחים בקרן הפנסיה' },
+    tax:        { name: 'מיסוי',        href: '/tools/tax-savings/',                 read: 'מחשבון חיסכון במס לעצמאים' },
+    hishtalmut: { name: 'קרן השתלמות',  href: '/savings/keren-hishtalmut/',          read: 'המדריך לקרן השתלמות' },
+    ira:        { name: 'IRA',          href: '/investment/ira-explained/',          read: 'המדריך ל-IRA' },
+    invest:     { name: 'השקעות',       href: '/investment/stocks-vs-bonds/',        read: 'מניות מול אג"ח' },
+    service:    { name: 'יועץ או סוכן', href: '/about/advisor-vs-planner-vs-agent/', read: 'יועץ, מתכנן או סוכן' },
+    roi:        { name: 'חיסכון',       href: '/savings/',                           read: 'מדריכי החיסכון' }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var card = $('quiz-card');
+  if (!card) return;
+  var vIntro = $('qz-intro'), vPlay = $('qz-play'), vEnd = $('qz-end');
+
+  /* ---------- מצב שמור (לכל גולש בדפדפן שלו בלבד) ---------- */
+  var state = { p: null, a: {} };
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (raw && typeof raw.a === 'object' && raw.a) state = { p: raw.p || null, a: raw.a };
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function track(name, params) { try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {} }
+
+  /* ---------- טעינת בנק השאלות ---------- */
+  var loading = false, waiters = [];
+  function ensureData(cb) {
+    if (window.PENSYA_QUIZ) { if (cb) cb(true); return; }
+    if (cb) waiters.push(cb);
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = DATA_SRC;
+    s.onload = function () { loading = false; flush(!!window.PENSYA_QUIZ); };
+    s.onerror = function () { loading = false; flush(false); };
+    document.head.appendChild(s);
   }
-];
+  function flush(ok) { var w = waiters; waiters = []; w.forEach(function (f) { f(ok); }); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      if (en.some(function (x) { return x.isIntersecting; })) { ensureData(); io.disconnect(); }
+    }, { rootMargin: '800px' });
+    io.observe(card);
+  }
 
-let currentQ = 0;
-let totalScore = 0;
+  /* ---------- בחירת השאלות לסבב ---------- */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function pool(profile) {
+    return window.PENSYA_QUIZ.filter(function (q) {
+      return !q.au || q.au === profile || (q.au === 'emp' && profile === 'hitech');
+    });
+  }
+  function split(profile) {
+    var p = pool(profile), a = state.a;
+    return {
+      all: p,
+      unseen: p.filter(function (q) { return !(q.id in a); }),
+      wrong: p.filter(function (q) { return a[q.id] === 0; }),
+      right: p.filter(function (q) { return a[q.id] === 1; })
+    };
+  }
+  function buildRound(profile) {
+    var s = split(profile);
+    var unseen = shuffle(s.unseen);
+    var cands = unseen.concat(shuffle(s.wrong), shuffle(s.right));
+    var picked = [], count = {};
+    function clash(q) {
+      return picked.some(function (k) {
+        return k === q || (q.x && q.x.indexOf(k.id) >= 0) || (k.x && k.x.indexOf(q.id) >= 0);
+      });
+    }
+    function take(q, capped) {
+      if (picked.length >= ROUND || clash(q)) return;
+      if (capped && (count[q.t] || 0) >= CAP) return;
+      picked.push(q); count[q.t] = (count[q.t] || 0) + 1;
+    }
+    /* שאלות שמיועדות לפרופיל נכנסות ראשונות */
+    function takeMine(au, want) {
+      var before = picked.length;
+      unseen.forEach(function (q) { if (q.au === au && picked.length - before < want) take(q, true); });
+    }
+    if (profile === 'self') takeMine('self', 2);
+    else { if (profile === 'hitech') takeMine('hitech', 1); takeMine('emp', 1); }
+    cands.forEach(function (q) { take(q, true); });
+    cands.forEach(function (q) { take(q, false); });
+    picked = shuffle(picked);
+    if (picked.length > 1 && picked[0].t === 'service') {
+      for (var i = 1; i < picked.length; i++) {
+        if (picked[i].t !== 'service') { var t = picked[0]; picked[0] = picked[i]; picked[i] = t; break; }
+      }
+    }
+    return picked;
+  }
 
-function renderQuestion() {
-  const item = questions[currentQ];
-  document.getElementById('q-counter').textContent = `שאלה ${currentQ + 1} מתוך ${questions.length}`;
-  document.getElementById('q-bar').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
-  document.getElementById('q-text').textContent = item.q;
-  const ansContainer = document.getElementById('q-answers');
-  ansContainer.innerHTML = '';
-  item.answers.forEach((a, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'quiz-answer';
-    btn.textContent = a.text;
-    btn.onclick = () => answer(a.score);
-    ansContainer.appendChild(btn);
-  });
-}
+  /* ---------- תצוגה ---------- */
+  function show(view) {
+    [vIntro, vPlay, vEnd].forEach(function (v) { v.hidden = v !== view; });
+  }
+  function settle() {
+    var top = card.getBoundingClientRect().top;
+    if (top < 90 || top > window.innerHeight * 0.5) {
+      window.scrollBy({ top: top - 100, behavior: 'smooth' });
+    }
+  }
+  function focusQuiet(el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
 
-function answer(score) {
-  totalScore += score;
-  currentQ++;
-  if (currentQ < questions.length) {
+  var round = [], idx = 0, score = 0, streak = 0, results = [];
+
+  function start(profile) {
+    state.p = profile; save();
+    round = buildRound(profile); idx = 0; score = 0; streak = 0; results = [];
+    show(vPlay);
     renderQuestion();
-  } else {
-    showResult();
+    settle();
+    track('quiz_start', { profile: profile });
   }
-}
 
-function showResult() {
-  document.getElementById('quiz-step').style.display = 'none';
-  document.getElementById('quiz-result').classList.add('active');
+  function renderQuestion() {
+    var q = round[idx], n = round.length;
+    $('qz-count').textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + n;
+    var segs = $('qz-segs'); segs.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      var sg = document.createElement('span');
+      sg.className = 'qz-seg' + (i < idx ? (results[i] ? ' is-ok' : ' is-no') : i === idx ? ' is-now' : '');
+      segs.appendChild(sg);
+    }
+    var tag = $('qz-tag');
+    tag.className = 'qz-tag t-' + q.t;
+    tag.textContent = TOPICS[q.t].name;
+    var st = $('qz-streak');
+    st.hidden = streak < 2;
+    st.textContent = '🔥 ' + streak + ' ברצף';
+    $('qz-q').textContent = q.q;
 
-  const max = questions.length * 3;
-  const pct = Math.round((totalScore / max) * 100);
-  document.getElementById('result-score').textContent = pct;
-
-  let title, text;
-  if (pct >= 80) {
-    title = 'אתה ב-Top 10%';
-    text = 'מרשים - אתה כבר בעניינים. למרות זאת, לרובכם יש 1-2 נקודות עיוורון שהייעוץ יכול לחסוך עליהן עשרות אלפים. בוא נבדוק.';
-  } else if (pct >= 40) {
-    title = 'יש לנו על מה לעבוד';
-    text = 'כמו רוב הקהל. מספיק טוב כדי לא להיות "אבוד", אבל מספיק רחוק מהאופטימום כדי שהפער יעלה לך מאות אלפי שקלים לאורך הקריירה.';
-  } else {
-    title = 'אתה בנקודת ההתחלה - וזה דווקא חדשות טובות';
-    text = 'אתה לא לבד. רוב הציבור באותו מקום בדיוק. החדשות הטובות: ההשפעה של תיקון מוקדם היא הכי גדולה. ההפרש בין "להתחיל היום" ל"להתחיל בעוד 5 שנים" = מאות אלפי שקלים.';
+    var correct = q.c || 0;
+    var order = q.fx ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3]);
+    var box = $('qz-answers'); box.innerHTML = '';
+    order.forEach(function (ai, pos) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quiz-answer';
+      var l = document.createElement('span'); l.className = 'qz-letter'; l.textContent = LETTERS[pos]; l.setAttribute('aria-hidden', 'true');
+      var t = document.createElement('span'); t.textContent = q.a[ai];
+      b.appendChild(l); b.appendChild(t);
+      b.addEventListener('click', function () { answer(b, ai === correct); });
+      if (ai === correct) b.setAttribute('data-ok', '1');
+      box.appendChild(b);
+    });
+    $('qz-feedback').hidden = true;
+    $('qz-next-row').hidden = true;
+    focusQuiet($('qz-q'));
   }
-  document.getElementById('result-title').textContent = title;
-  document.getElementById('result-text').textContent = text;
-}
 
-renderQuestion();
+  function answer(btn, ok) {
+    var q = round[idx];
+    var all = $('qz-answers').querySelectorAll('.quiz-answer');
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i];
+      b.disabled = true;
+      if (b.getAttribute('data-ok')) b.classList.add('is-correct');
+      else if (b === btn) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
+    }
+    results[idx] = ok;
+    if (ok) { score++; streak++; } else { streak = 0; }
+    state.a[q.id] = ok ? 1 : 0; save();
+
+    var seg = $('qz-segs').children[idx];
+    if (seg) seg.className = 'qz-seg ' + (ok ? 'is-ok' : 'is-no');
+    var st = $('qz-streak');
+    st.hidden = streak < 2;
+    st.textContent = '🔥 ' + streak + ' ברצף';
+
+    var fb = $('qz-feedback');
+    fb.className = 'qz-feedback ' + (ok ? 'is-ok' : 'is-no');
+    $('qz-verdict').textContent = ok ? 'נכון!' : 'לא בדיוק. התשובה הנכונה מסומנת בירוק.';
+    $('qz-explain').textContent = q.e;
+    var more = $('qz-more');
+    if (q.l) { more.href = q.l[0]; more.textContent = 'להרחבה: ' + q.l[1] + ' ←'; more.hidden = false; }
+    else { more.hidden = true; more.removeAttribute('href'); }
+    var wa = $('qz-wa');
+    if (q.wa) { wa.href = WA + '?text=' + encodeURIComponent(q.wa); wa.hidden = false; }
+    else { wa.hidden = true; wa.removeAttribute('href'); }
+    fb.hidden = false;
+
+    var next = $('qz-next');
+    next.textContent = idx + 1 < round.length ? 'לשאלה הבאה ←' : 'לסיכום הסבב ←';
+    $('qz-next-row').hidden = false;
+    focusQuiet(next);
+    /* מגלגלים רק כמה שצריך כדי לראות את כפתור ההמשך, בלי להעלים את תחילת ההסבר מתחת ל-header */
+    var need = $('qz-next-row').getBoundingClientRect().bottom - window.innerHeight + (window.innerWidth <= 600 ? 96 : 24);
+    var room = fb.getBoundingClientRect().top - 100;
+    if (need > 0 && room > 0) window.scrollBy({ top: Math.min(need, room), behavior: 'smooth' });
+  }
+
+  $('qz-next').addEventListener('click', function () {
+    idx++;
+    if (idx < round.length) { renderQuestion(); settle(); }
+    else finish();
+  });
+
+  function finish() {
+    var n = round.length, ratio = n ? score / n : 0;
+    show(vEnd);
+    $('qz-score').textContent = score;
+    $('qz-score-of').textContent = 'מתוך ' + n;
+    var fg = $('qz-ring-fg'), C = 2 * Math.PI * 52;
+    fg.style.strokeDasharray = C;
+    fg.style.strokeDashoffset = C;
+    setTimeout(function () { fg.style.strokeDashoffset = C * (1 - ratio); }, 60);
+
+    var title, text;
+    if (ratio === 1) {
+      title = 'מושלם. אתה באמת בעניינים';
+      text = 'ענית נכון על כל השאלות בסבב. אלה נושאים שמשפיעים על הכסף שלך במשך עשרות שנים, ונראה שאתה מכיר אותם.';
+    } else if (ratio >= 0.7) {
+      title = 'יפה מאוד';
+      text = 'יש לך בסיס טוב. בשאלות שפספסת מסתתרים בדרך כלל הדברים ששווה לבדוק גם בתיק שלך.';
+    } else if (ratio >= 0.4) {
+      title = 'יש על מה לעבוד';
+      text = 'חלק מהדברים אתה מכיר, וחלק היו חדשים לך. שווה לקרוא שוב את ההסברים לשאלות שפספסת ולבדוק מה מהם נוגע אליך.';
+    } else {
+      title = 'נקודת התחלה טובה';
+      text = 'את רוב מה שנשאל כאן לא מלמדים בשום מקום, אז אין סיבה שתדע. עכשיו אתה יודע יותר ממה שידעת לפני כמה דקות.';
+    }
+    $('qz-end-title').textContent = title;
+    $('qz-end-text').textContent = text;
+
+    /* פירוט לפי נושא */
+    var by = {}, orderT = [];
+    round.forEach(function (q, i) {
+      if (!by[q.t]) { by[q.t] = { ok: 0, n: 0 }; orderT.push(q.t); }
+      by[q.t].n++; if (results[i]) by[q.t].ok++;
+    });
+    var tp = $('qz-topics'); tp.innerHTML = '';
+    orderT.forEach(function (t) {
+      var c = document.createElement('span');
+      c.className = 'qz-tag t-' + t;
+      c.textContent = TOPICS[t].name + ' ' + by[t].ok + '/' + by[t].n;
+      tp.appendChild(c);
+    });
+    var weak = orderT.filter(function (t) { return by[t].ok < by[t].n; })
+                     .sort(function (a, b) { return (by[a].ok / by[a].n) - (by[b].ok / by[b].n); })
+                     .slice(0, 2);
+    var read = $('qz-read'); read.innerHTML = '';
+    if (weak.length) {
+      read.appendChild(document.createTextNode('כדאי לקרוא: '));
+      weak.forEach(function (t, i) {
+        if (i) read.appendChild(document.createTextNode(' · '));
+        var a = document.createElement('a'); a.href = TOPICS[t].href; a.textContent = TOPICS[t].read;
+        read.appendChild(a);
+      });
+      read.hidden = false;
+    } else read.hidden = true;
+
+    /* לוח ההתקדמות בכל הבנק */
+    var s = split(state.p), seen = s.all.length - s.unseen.length;
+    $('qz-board-title').textContent = 'עד עכשיו ענית על ' + seen + ' מתוך ' + s.all.length + ' השאלות בבנק, ' + s.right.length + ' מהן נכון';
+    var cells = $('qz-cells'); cells.innerHTML = '';
+    s.all.forEach(function (q) {
+      var c = document.createElement('span');
+      c.className = 'qz-cell' + (state.a[q.id] === 1 ? ' is-ok' : state.a[q.id] === 0 ? ' is-no' : '');
+      cells.appendChild(c);
+    });
+    var again = $('qz-again');
+    if (s.unseen.length) again.textContent = 'סבב נוסף: ' + Math.min(ROUND, s.unseen.length) + ' שאלות חדשות';
+    else if (s.wrong.length) again.textContent = 'סבב תיקון: השאלות שטעית בהן';
+    else again.textContent = 'לשחק שוב';
+
+    $('qz-share').href = 'https://wa.me/?text=' + encodeURIComponent(
+      'קיבלתי ' + score + ' מתוך ' + n + ' בחידון הפנסיה של איתן אחיטוב. כמה תקבל אתה? https://pensya.info/#mirror');
+
+    settle();
+    focusQuiet($('qz-end-title'));
+    track('quiz_complete', { profile: state.p, score: score, questions: n, answered_total: seen });
+  }
+
+  /* ---------- אירועים ---------- */
+  function begin(profile) {
+    var note = $('qz-intro-note');
+    note.classList.remove('qz-error');
+    ensureData(function (ok) {
+      if (!ok) {
+        note.textContent = 'השאלות לא נטענו. בדוק את החיבור לאינטרנט ונסה שוב.';
+        note.classList.add('qz-error');
+        return;
+      }
+      start(profile);
+    });
+  }
+  var profs = card.querySelectorAll('.qz-profile');
+  for (var i = 0; i < profs.length; i++) {
+    profs[i].addEventListener('click', function () { begin(this.getAttribute('data-profile')); });
+  }
+  $('qz-again').addEventListener('click', function () { begin(state.p || 'emp'); });
+  $('qz-switch').addEventListener('click', function () { show(vIntro); settle(); });
+
+  var answered = Object.keys(state.a).length;
+  if (answered) {
+    $('qz-intro-note').textContent = 'ענית כבר על ' + answered + ' שאלות. בסבב הבא מחכות לך שאלות שעוד לא ראית.';
+  }
+})();
 </script>
 
 <script>
