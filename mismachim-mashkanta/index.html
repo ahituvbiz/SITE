@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>מרכז המסמכים למשכנתא: איפה מוציאים כל מסמך | אחיטוב</title>
+<meta name="description" content="ריכוז קישורים והנחיות להוצאת המסמכים שהבנק מבקש בתהליך משכנתא: ספח, מסמכי זכאות, נסח טאבו ורישום זכויות, משכונות, דוח ריכוז נתונים ודוח יתרות לסילוק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #007DA8;
+  --primary-soft: #E1F3FB;
+  --cta: #D74E3C;
+  --cta-hover: #B83E2E;
+  --text-1: #1A1A1A;
+  --text-2: #555555;
+  --text-meta: #999999;
+  --bg-white: #FFFFFF;
+  --bg-cream: #F8F6F2;
+  --border: #E5E7EB;
+  --positive: #5C8D5A;
+  --positive-soft: #D5E8D4;
+  --warning: #E8B450;
+  --warning-soft: #FFF2CC;
+  --wa: #25D366;
+  --s-xs: 8px;
+  --s-sm: 16px;
+  --s-md: 24px;
+  --s-lg: 32px;
+  --s-xl: 48px;
+  --radius-btn: 8px;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+  --max-width: 1200px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Heebo', system-ui, sans-serif; font-size: 17px; overflow-x: hidden; line-height: 1.6; color: var(--text-1); background: var(--bg-white); }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { max-width: 100%; display: block; }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--s-md); }
+h1, h2, h3 { line-height: 1.3; color: var(--text-1); }
+/* ── Header (זהה לשאר דפי האתר) ── */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: var(--s-md); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--primary); text-decoration: none !important; }
+.logo svg { width: 36px; height: 36px; }
+.logo .logo-sub { display: block; font-size: 12px; font-weight: 400; color: var(--text-2); }
+.nav { display: flex; align-items: center; gap: var(--s-md); }
+.nav a { color: var(--text-1); font-weight: 600; font-size: 15px; padding: 8px 4px; transition: color .15s; }
+.nav a:hover { color: var(--primary); text-decoration: none; }
+.nav a.active { color: var(--primary); border-bottom: 2px solid var(--cta); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--primary, #007DA8); border-radius: 2px; transition: all .25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+  .nav { display: none; position: fixed; top: 0; right: 0; width: min(280px, 85vw); height: 100vh; background: #fff; flex-direction: column; padding: 5rem 1.5rem 2rem; gap: 0; box-shadow: -4px 0 20px rgba(0,0,0,.15); z-index: 150; overflow-y: auto; }
+  .nav.open { display: flex; }
+  .nav a { padding: 1rem 0; border-bottom: 1px solid #E1F3FB; font-size: 1.05rem; }
+  .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 140; }
+  .nav-overlay.open { display: block; }
+}
+.header-search { position: relative; display: flex; align-items: center; }
+.header-search input { width: 220px; height: 40px; padding: 0 40px 0 16px; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; font-size: 14px; color: var(--text-1); background: var(--bg-cream); transition: all .15s; }
+.header-search input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,125,168,0.1); width: 260px; }
+.header-search input::placeholder { color: var(--text-meta); }
+.header-search-icon { position: absolute; left: 12px; pointer-events: none; color: var(--text-meta); display: flex; }
+.header-search-icon svg { width: 18px; height: 18px; }
+.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.12); max-height: 320px; overflow-y: auto; z-index: 10; display: none; }
+.search-results.open { display: block; }
+.search-results a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-1); font-size: 14px; text-decoration: none; }
+.search-results a:last-child { border-bottom: none; }
+.search-results a:hover { background: var(--bg-cream); text-decoration: none; }
+.search-results .no-results { padding: 16px; color: var(--text-meta); font-size: 14px; text-align: center; }
+@media (max-width: 900px) { .header-search { display: none; } }
+.skip-link { position: absolute; top: -48px; right: 0; left: 0; background: #007DA8; color: #fff !important; padding: 12px 20px; text-align: center; z-index: 99999; text-decoration: none; font-size: 16px; font-weight: 600; transition: top 0.2s ease; border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; outline: 3px solid #D74E3C; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; border-radius: 2px; }
+
+
+/* ── Page ── */
+.md { background: var(--bg-cream); padding: var(--s-lg) 0 var(--s-xl); }
+.md .wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--s-md); }
+.md h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 10px; }
+.md .lede { font-size: 18px; color: var(--text-2); max-width: 720px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-btn); font-size: 15.5px; font-weight: 600; border: none; cursor: pointer; transition: background .15s, transform .15s; text-decoration: none !important; font-family: inherit; }
+.btn svg { width: 18px; height: 18px; }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: #1EB955; transform: translateY(-1px); }
+.btn-ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn-ghost:hover { background: var(--primary-soft); }
+.btn-link { background: var(--primary); color: #fff; }
+.btn-link:hover { background: #006487; transform: translateY(-1px); }
+.btn-small { padding: 7px 13px; font-size: 14.5px; }
+
+/* toolbar */
+.toolbar { position: sticky; top: 72px; z-index: 20; background: var(--bg-cream); padding: 14px 0 10px; margin-top: var(--s-md); border-bottom: 1px solid var(--border); }
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search-box { position: relative; flex: 1; }
+.search-box input { width: 100%; height: 44px; padding: 0 16px 0 40px; border: 1px solid var(--border); border-radius: 999px; font: inherit; font-size: 16px; background: #fff; color: var(--text-1); }
+.search-box input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
+.search-box button { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--border); color: var(--text-2); cursor: pointer; font-size: 15px; line-height: 1; display: none; }
+.search-box.has-q button { display: block; }
+.progress { font-size: 14px; color: var(--text-2); white-space: nowrap; }
+.progress b { color: var(--positive); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { border: 1px solid var(--border); background: #fff; color: var(--text-1); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 14.5px; cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: var(--primary); }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip .n { opacity: .7; font-size: 12.5px; margin-inline-start: 4px; }
+
+/* doc cards */
+.docs { display: grid; gap: 14px; margin-top: var(--s-md); }
+.doc { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); scroll-margin-top: 190px; transition: border-color .2s, box-shadow .2s; }
+.doc:target, .doc.flash { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.doc.done { border-color: var(--positive); }
+.doc-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; cursor: pointer; }
+.doc-head .ttl { flex: 1; }
+.doc-head h2 { font-size: 19px; }
+.doc-head .sub { font-size: 14.5px; color: var(--text-2); margin-top: 2px; }
+.cat { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
+.have { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer; user-select: none; white-space: nowrap; background: #fff; }
+.have input { width: 16px; height: 16px; accent-color: var(--positive); cursor: pointer; }
+.doc.done .have { border-color: var(--positive); color: var(--positive); background: var(--positive-soft); font-weight: 600; }
+.toggle { flex: none; width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg-cream); color: var(--primary); cursor: pointer; font-size: 15px; transition: transform .2s; }
+.doc.open .toggle { transform: rotate(180deg); }
+.doc-body { display: none; padding: 0 20px 18px; border-top: 1px solid var(--border); }
+.doc.open .doc-body { display: block; }
+.doc-body p, .doc-body li { font-size: 16px; }
+.doc-body p { margin-top: 12px; }
+.doc-body ol, .doc-body ul { padding-inline-start: 22px; margin-top: 8px; }
+.doc-body li { margin: 4px 0; }
+.tip { margin-top: 12px; background: var(--warning-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: #6B5210; }
+.tip b { color: #5A440B; }
+.note { margin-top: 12px; background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.copy-link { margin-inline-start: auto; background: none; border: none; color: var(--text-meta); font: inherit; font-size: 13.5px; cursor: pointer; padding: 4px 6px; }
+.copy-link:hover { color: var(--primary); }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* registry tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tab { border: 1px solid var(--border); background: var(--bg-cream); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 14.5px; cursor: pointer; color: var(--text-1); }
+.tab[aria-selected="true"] { background: #fff; border-color: var(--primary); color: var(--primary); font-weight: 600; box-shadow: inset 0 -2px 0 var(--cta); }
+.panel { margin-top: 10px; }
+.panel[hidden] { display: none; }
+.panel h3 { font-size: 16.5px; margin-top: 12px; }
+
+/* banks */
+.banks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 14px; margin-top: 12px; }
+.banks button { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 28px; background: var(--bg-cream); border: 1px solid transparent; border-radius: 8px; font: inherit; font-size: 14.5px; color: var(--text-1); text-align: right; cursor: pointer; position: relative; transition: border-color .15s, background .15s; }
+.banks button::after { content: '▾'; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--primary); font-size: 14px; }
+.banks button:hover { border-color: var(--primary); }
+.banks button.on { background: #fff; border-color: var(--primary); }
+.banks button.on::after { content: '▴'; }
+.banks img { width: 60px; height: 30px; object-fit: contain; flex: none; }
+.banks b { display: block; font-size: 14.5px; color: var(--primary); }
+.bank-how { grid-column: 1 / -1; background: var(--primary-soft); border: 1px solid var(--primary); border-radius: 12px; padding: 12px 16px; font-size: 15.5px; }
+.bank-how .bh-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.bank-how .bh-head a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.bank-how[hidden] { display: none; }
+
+.empty { display: none; text-align: center; padding: 30px 10px; color: var(--text-2); }
+.empty.show { display: block; }
+.empty button { margin-top: 10px; }
+
+/* bottom help */
+.help { margin-top: var(--s-lg); background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.help h2 { font-size: 20px; }
+.help p { color: var(--text-2); font-size: 15.5px; margin-top: 4px; max-width: 520px; }
+.small-print { margin-top: 18px; font-size: 13.5px; color: var(--text-meta); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text-1); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14.5px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 300; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 640px) {
+  .md { padding-top: var(--s-md); }
+  .toolbar { top: 64px; }
+  .search-row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .progress { text-align: center; }
+  .doc-head { padding: 14px 14px; flex-wrap: wrap; }
+  .doc-head .ttl { min-width: 0; flex-basis: calc(100% - 44px); }
+  .doc-head .have { order: 3; }
+  .doc-body { padding: 0 14px 16px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chip { flex: none; }
+}
+@media print {
+  .toolbar, .hero-actions, .help, .copy-link, .toggle, .have { display: none !important; }
+  .doc-body { display: block !important; }
+  .md { background: #fff; }
+}
+    .page-updated { font-size: 13px; color: #999999; margin-top: -8px; margin-bottom: 24px; }
+</style>
+<link rel="stylesheet" href="/site-chrome.css?v=3">
+<!--@CHROME:HEAD@-->
+<!-- זיהוי בעל האתר — חייב לרוץ לפני GA4 -->
+<script>
+(function(){
+  window.__pensyaOwner = false;
+  try{
+    var p = new URLSearchParams(location.search);
+    var d = p.get('draft'), n = p.get('notrack');
+    if(d==='1') localStorage.setItem('pensyaDraftMode','1');
+    if(d==='0') localStorage.removeItem('pensyaDraftMode');
+    if(n==='1') localStorage.setItem('pensyaNoTrack','1');
+    if(n==='0') localStorage.removeItem('pensyaNoTrack');
+    window.__pensyaOwner = localStorage.getItem('pensyaDraftMode')==='1'
+                        || localStorage.getItem('pensyaNoTrack')==='1';
+  }catch(e){}
+})();
+</script>
+<!-- Google Analytics 4 — לא נטען כלל עבור בעל האתר -->
+<script>
+(function(){
+  if(window.__pensyaOwner) return;
+  var s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-E3PV7TKMLP';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){dataLayer.push(arguments);};
+  gtag('js', new Date());
+  gtag('config', 'G-E3PV7TKMLP');
+})();
+</script>
+<!-- שלט טיוטא — מקור האמת הוא גיליון Google דרך Apps Script.
+     מוצג רק לבעל האתר (?draft=1), ורק אם הדף אינו מסומן כמוגה בגיליון. -->
+<script>
+(function(){
+  try{ if(localStorage.getItem('pensyaDraftMode')!=='1') return; }catch(e){ return; }
+
+  var API = 'https://script.google.com/macros/s/AKfycbyDN7sz74mDKmnvcL9dWH5NK2tpTH-99iwjlX8xt_18I9ME70xL9D2yIDpuayP3VS8/exec';
+  var TOKEN = 'pensya-proof-df67a53f804b7528';
+
+  function pathKey(){
+    var p = location.pathname.replace(/index\.html$/,'');
+    if(p.charAt(p.length-1) !== '/') p += '/';
+    return p;
+  }
+
+  function post(url, done){
+    // text/plain במכוון — מונע preflight של CORS, ש-Apps Script אינו מטפל בו
+    return fetch(API, {
+      method:'POST', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({token:TOKEN, url:url, done:done})
+    });
+  }
+
+  function render(){
+    var h = document.querySelector('header.header'); if(!h) return;
+    var key = pathKey();
+    var d = document.createElement('div');
+    d.id = 'pensya-draft-sign';
+    d.setAttribute('data-nosnippet','');
+    d.style.cssText = 'text-align:center;padding:12px 16px;background:#FFF8E6;border-bottom:2px solid #E8B450';
+    d.innerHTML =
+      '<img src="/design-assets/draft-sign.png" alt="" width="360" height="240"'+
+      ' style="max-width:min(360px,70vw);height:auto;display:block;margin:0 auto">'+
+      '<button type="button" id="pensya-mark-done" style="margin-top:10px;font:600 15px Heebo,sans-serif;'+
+      'background:#5C8D5A;color:#fff;border:0;border-radius:8px;padding:9px 20px;cursor:pointer">'+
+      '✓ סמן כמוגה</button>'+
+      '<div style="font:600 13px/1.5 Heebo,sans-serif;color:#7A5B00;margin-top:8px">'+
+      'סימון פנימי — לא גלוי לגולשים · הביקור הזה לא נספר ב-Analytics<br>'+
+      'כיבוי בכל הדפים: <code>?draft=0</code> · '+
+      '<a href="/proof/" style="color:#7A5B00">מעקב הגהה</a></div>';
+    h.insertAdjacentElement('afterend', d);
+
+    d.querySelector('#pensya-mark-done').addEventListener('click', function(){
+      var b = this;
+      b.disabled = true; b.textContent = 'שומר בגיליון…'; b.style.background = '#999';
+      function fail(msg){
+        b.disabled = false; b.style.background = '#C53030';
+        b.textContent = '✗ ' + msg;
+      }
+      post(key, true)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          // חובה לוודא שהשרת אישר — אחרת השלט ייעלם בלי שנשמר כלום
+          if(!j || !j.ok){
+            fail((j && /not found/.test(j.error||'')) ? 'הדף לא נמצא בגיליון — הרץ sync()' : 'השמירה נכשלה');
+            return;
+          }
+          d.style.transition = 'opacity .25s'; d.style.opacity = '0';
+          setTimeout(function(){ d.remove(); }, 250);
+        })
+        .catch(function(){ fail('השמירה נכשלה — נסה שוב'); });
+    });
+  }
+
+  fetch(API + '?token=' + encodeURIComponent(TOKEN), {redirect:'follow'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok) return;
+      var e = j.pages[pathKey()];
+      if(e && e.done) return;                  // כבר מוגה — אין שלט
+      if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', render);
+      } else { render(); }
+    })
+    .catch(function(){ /* אין רשת / ה-API נפל — לא מציגים שלט */ });
+})();
+</script>
+<!-- התנהגות ה-header המשותף (תפריט נייד) - מקור: site-chrome/site-chrome.js -->
+<script src="/site-chrome.js?v=1" defer></script>
+<!--@/CHROME:HEAD@-->
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header class="header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+      <img src="/design-assets/logo.svg" alt="אחיטוב תכנון פיננסי" width="63" height="44" class="logo-img">
+    </a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="/">בית</a>
+      <a href="/robyectivi/">🤖 רובייקטיבי</a>
+      <a href="/investment/ira/">IRA</a>
+      <a href="/services/">שירותים</a>
+      <a href="/tools/">מחשבונים</a>
+      <a href="/articles/">כדאי לדעת</a>
+      <a href="/about/">אודות</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-overlay" id="nav-overlay"></div>
+    <div class="header-search">
+      <input type="search" id="site-search" placeholder="חיפוש באתר..." aria-label="חיפוש באתר" autocomplete="off">
+      <span class="header-search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="md">
+<div class="wrap">
+
+  <h1>מרכז המסמכים למשכנתא</h1>
+  <p class="page-updated">עודכן: 6 בדצמבר 2026</p>
+  <p class="lede">כל המסמכים שהבנק מבקש בתהליך משכנתא, ואיך מוציאים כל אחד מהם: קישור ישיר למקום הנכון והנחיות קצרות. את רובם אפשר להוציא באינטרנט בתוך כמה דקות.</p>
+  <div class="hero-actions">
+    <a class="btn btn-wa" href="https://wa.me/972527700599?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9E%D7%9A%20%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm4.5 11.95c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28z"/></svg>נתקעתם עם מסמך? כתבו לי</a>
+    <button type="button" class="btn btn-ghost" id="share-page">שליחת הדף בווצאפ</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-row">
+      <div class="search-box" id="search-box">
+        <input type="search" id="q" placeholder="חיפוש: טאבו, ספח, יתרה לסילוק" aria-label="חיפוש מסמך" autocomplete="off">
+        <button type="button" id="q-clear" aria-label="ניקוי החיפוש">✕</button>
+      </div>
+      <div class="progress" id="progress" aria-live="polite"></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא">
+      <button type="button" class="chip" data-cat="all" aria-pressed="true">הכל</button>
+      <button type="button" class="chip" data-cat="id" aria-pressed="false">זיהוי</button>
+      <button type="button" class="chip" data-cat="elig" aria-pressed="false">זכאות</button>
+      <button type="button" class="chip" data-cat="prop" aria-pressed="false">רישום הנכס</button>
+      <button type="button" class="chip" data-cat="check" aria-pressed="false">דוחות ובדיקות</button>
+      <button type="button" class="chip" data-cat="refi" aria-pressed="false">מיחזור</button>
+    </div>
+  </div>
+
+  <div class="docs" id="docs">
+
+    <!-- 1. ספח -->
+    <article class="doc" id="sefach" data-cat="id" data-k="ספח תעודת זהות תז ת&quot;ז דיגיטלי מצב משפחתי ילדים">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">זיהוי</span><h2>ספח תעודת זהות דיגיטלי</h2><div class="sub">מיידי וללא עלות, מהאזור האישי הממשלתי</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <ol>
+          <li>נכנסים לאזור האישי הממשלתי. צריך להיות רשומים למערכת ההזדהות הלאומית (רישום חד-פעמי).</li>
+          <li>תחת "פרטים אישיים" נמצא הספח הדיגיטלי של תעודת הזהות.</li>
+          <li>מורידים אותו כ-PDF לטלפון או למחשב.</li>
+        </ol>
+        <div class="tip"><b>💡 טיפ:</b> הבנק מבקש ספח מכל אחד מהלווים, כי הספח מציג את המצב המשפחתי ואת הילדים. ודאו שהספח מעודכן אחרי חתונה או לידה.</div>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.gov.il/he/service/renew_id_appendix" target="_blank" rel="noopener">לדף השירות ב-gov.il ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. תעודת זכאות -->
+    <article class="doc" id="zakaut" data-cat="elig" data-k="תעודת זכאות משרד הבינוי והשיכון חסרי דירה משכנתא מועדפת">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">זכאות</span><h2>תעודת זכאות של משרד הבינוי והשיכון</h2><div class="sub">לחסרי דירה. מוציאים בסניף הבנק למשכנתאות</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>תעודת הזכאות מפרטת את הסיוע שמגיע לכם ממשרד הבינוי והשיכון. מגישים את הבקשה באחד מסניפי הבנקים למשכנתאות, וההרשמה כרוכה בתשלום. התעודה בתוקף לשנה.</p>
+        <p>כדי להוציא אותה צריך את המסמכים שבסעיפים הבאים: תצהיר אחים, ואישור על שירות צבאי או לאומי.</p>
+        <div class="tip"><b>💡 טיפ:</b> אם הוצאתם את התעודה בבנק אחד ובסוף לוקחים את המשכנתא בבנק אחר, צריך להעביר אותה. לכן עדיף להוציא אותה בבנק שבו תיקחו את המשכנתא.</div>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.kolzchut.org.il/he/%D7%94%D7%95%D7%A6%D7%90%D7%AA_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90" target="_blank" rel="noopener">ההסבר המלא בכל-זכות ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. תצהיר אחים -->
+    <article class="doc" id="achim" data-cat="elig" data-k="תצהיר אחים אחיות זכאות ניקוד טופס">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">זכאות</span><h2>תצהיר אחים</h2><div class="sub">טופס להורדה, ממלאים וחותמים</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <ul>
+          <li>כל אחד מהלווים ממלא וחותם על טופס נפרד.</li>
+          <li>רושמים רק אחים ואחיות שגרים בישראל.</li>
+          <li>אח או אחות שנפטרו נספרים, ורושמים גם אותם.</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.gov.il/BlobFolder/guide/mortgage_guide/he/sb012_1.pdf" target="_blank" rel="noopener">הורדת הטופס (PDF) ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. צבא -->
+    <article class="doc" id="tzava" data-cat="elig" data-k="שירות צבאי צהל צה&quot;ל טופס 830 היסטוריית שירות שחרור">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">זכאות</span><h2>אישור שירות צבאי (טופס 830)</h2><div class="sub">מאתר האישורים של צה"ל</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>נכנסים לאתר האישורים של צה"ל ומזמינים את "אישור היסטוריית שירות", טופס 830.</p>
+        <div class="tip"><b>💡 שימו לב:</b> צריך את טופס 830, לא תעודת שחרור רגילה. תעודת שחרור לא מספיקה לחישוב הזכאות.</div>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://ishurim.prat.idf.il/ords/r/hr/ishurim/%D7%91%D7%99%D7%AA" target="_blank" rel="noopener">לאתר האישורים של צה"ל ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. שירות לאומי -->
+    <article class="doc" id="leumi" data-cat="elig" data-k="שירות לאומי אזרחי אישור סיום שירות">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">זכאות</span><h2>אישור סיום שירות לאומי</h2><div class="sub">במקום אישור שירות צבאי, למי ששירת בשירות לאומי</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>מוציאים דרך דף השירות הממשלתי, או דרך העמותה שבה עשיתם את השירות.</p>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.gov.il/he/pages/sium_sherut_leumi" target="_blank" rel="noopener">לדף השירות ב-gov.il ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. רישום זכויות -->
+    <article class="doc" id="zchuyot" data-cat="prop" data-k="נסח טאבו רישום מקרקעין רמי רמ&quot;י מינהל אישור זכויות חברה משכנת התיישבות הסתדרות ציונית טופס 7 7א מנהל אזרחי יהודה ושומרון טאבו ירדני אריאל גוש חלקה">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">רישום הנכס</span><h2>נסח טאבו או אישור זכויות בנכס</h2><div class="sub">תלוי איפה הנכס רשום: טאבו, רמ"י, התיישבות, מנהל אזרחי או אריאל</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>בחרו איפה הנכס רשום. אם אתם לא בטוחים, זה כתוב בחוזה הרכישה, ועורך הדין בעסקה יודע.</p>
+        <div class="tabs" role="tablist" aria-label="מרשם הנכס">
+          <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="p-tabu" id="t-tabu">טאבו</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-rami" id="t-rami">רשות מקרקעי ישראל</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-hit" id="t-hit">חטיבת ההתיישבות</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-yosh" id="t-yosh">מנהל אזרחי</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="p-ariel" id="t-ariel">טאבו ירדני (אריאל)</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-tabu" aria-labelledby="t-tabu">
+          <p>מזמינים <b>נסח רישום מרוכז, בלי אפוסטיל</b>, לפי גוש וחלקה (ותת-חלקה בבית משותף). ההזמנה כרוכה בתשלום אגרה.</p>
+          <div class="links"><a class="btn btn-link btn-small" href="https://www.gov.il/he/service/land_registration_extract" target="_blank" rel="noopener">הזמנת נסח טאבו ↗</a></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-rami" aria-labelledby="t-rami" hidden>
+          <p>מזמינים <b>אישור זכויות</b> דרך "רמ"י שלי" באזור האישי. האישור נשלח לאזור האישי או למייל.</p>
+          <div class="links"><a class="btn btn-link btn-small" href="https://www.gov.il/he/service/rights-approval-request" target="_blank" rel="noopener">בקשה לאישור זכויות ↗</a></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-hit" aria-labelledby="t-hit" hidden>
+          <p>נכסים ביישובים שזכויותיהם רשומות בחטיבת ההתיישבות של ההסתדרות הציונית. יש שני מסלולים:</p>
+          <h3>דירה קיימת או רכישה מקבלן (טופס 7)</h3>
+          <ul>
+            <li>צריך טופס 7 חתום על ידי היישוב, ואת בקשת הבנק להתחייבות לרישום משכנתא.</li>
+            <li>משלמים את האגרה באתר התשלומים הממשלתי, ושולחים מייל לפקיד המטפל עם פרטי הנכס.</li>
+          </ul>
+          <h3>רכישת דירה יד שנייה (טופס 7א)</h3>
+          <ul>
+            <li>צריך טופס 7א חתום על ידי המוכרים ועל ידי היישוב, ואת בקשת הבנק להתחייבות לרישום משכנתא.</li>
+            <li>שולחים מייל לפקיד המטפל. אחרי הרישום אוספים את המסמכים המקוריים מתיבת הדואר ומעבירים לבנק את המקור.</li>
+          </ul>
+          <div class="links">
+            <a class="btn btn-link btn-small" href="https://www.hityashvut.org.il/%D7%97%D7%95%D7%96%D7%99%D7%9D-%D7%95%D7%91%D7%98%D7%97%D7%95%D7%A0%D7%95%D7%AA-2-3-2/" target="_blank" rel="noopener">טפסים ↗</a>
+            <a class="btn btn-ghost btn-small" href="https://www.hityashvut.org.il/%d7%97%d7%95%d7%96%d7%99%d7%9d-%d7%95%d7%91%d7%98%d7%97%d7%95%d7%a0%d7%95%d7%aa-2-2/" target="_blank" rel="noopener">רשימת הפקידים ↗</a>
+            <a class="btn btn-ghost btn-small" href="https://ecom.gov.il/counterspa/home/30/0?language=he" target="_blank" rel="noopener">תשלום האגרה ↗</a>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-yosh" aria-labelledby="t-yosh" hidden>
+          <p>נכסים ביהודה ושומרון שבאחריות המנהל האזרחי: מזמינים <b>אישור זכויות</b> דרך "רמ"י שלי", בבחירת מרחב יהודה ושומרון.</p>
+          <div class="links"><a class="btn btn-link btn-small" href="https://www.gov.il/he/service/rights-approval-request" target="_blank" rel="noopener">בקשה לאישור זכויות ↗</a></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-ariel" aria-labelledby="t-ariel" hidden>
+          <p>נסח ורישום משכנתא בלשכת רישום המקרקעין באריאל אפשר להזמין ידנית או באינטרנט. רק מי שקשור ישירות לנכס רשאי לבקש נסח: הבעלים הרשום, בעל משכנתא על הנכס, קונה פוטנציאלי, או מי שמחזיק ייפוי כוח.</p>
+          <h3>מה צריך להכין</h3>
+          <ul>
+            <li>פרטי הנכס: ספר, דף וכפר, או גוש, חלקה ויישוב.</li>
+            <li>טופס בקשה חתום.</li>
+            <li>צילום תעודת זהות.</li>
+            <li>מי שאינו הבעלים: מסמך שמוכיח את הקשר לנכס, כמו ייפוי כוח או צו ירושה.</li>
+          </ul>
+          <div class="links">
+            <a class="btn btn-link btn-small" href="https://www.gov.il/he/service/land_registration_extract_samaria" target="_blank" rel="noopener">דף השירות ↗</a>
+            <a class="btn btn-ghost btn-small" href="https://www.gov.il/BlobFolder/service/land_registration_extract_samaria/he/LandRegistrationExtractAriel.docx" target="_blank" rel="noopener">טופס הבקשה (Word) ↗</a>
+          </div>
+        </div>
+        <div class="links"><button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button></div>
+      </div>
+    </article>
+
+    <!-- 7. תשריט -->
+    <article class="doc" id="tashrit" data-cat="prop" data-k="תשריט בית משותף שמאי שמאות מפה תת חלקה">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">רישום הנכס</span><h2>תשריט בית משותף</h2><div class="sub">בדרך כלל השמאי מבקש אותו</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>מוציאים ממאגר הבתים המשותפים לפי גוש, חלקה ותת-חלקה.</p>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://fileextractor.justice.gov.il/tabu" target="_blank" rel="noopener">למאגר התשריטים ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 8. משכונות -->
+    <article class="doc" id="mashkonot" data-cat="check" data-k="רשם המשכונות עיון משכון שעבוד דוח עיון">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>עיון ברשם המשכונות</h2><div class="sub">בדיקה שאין שעבודים פעילים על שם הלווים</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <ol>
+          <li>מזמינים עיון לפי <b>החייב</b>, עם מספר תעודת זהות ישראלית.</li>
+          <li>מסמנים "משכונות פעילים".</li>
+        </ol>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.gov.il/he/service/pawn_perusal" target="_blank" rel="noopener">הזמנת עיון ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 9. ריכוז נתונים -->
+    <article class="doc" id="ashrai" data-cat="check" data-k="דוח ריכוז נתונים אשראי מאגר נתוני אשראי בנק ישראל דוח אשראי מלא BDI">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>דוח ריכוז נתונים (מאגר נתוני האשראי)</h2><div class="sub">חינם, מגיע למייל תוך כמה דקות</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <ol>
+          <li>נכנסים לאתר מאגר נתוני האשראי ומתחברים (הכפתור הכתום למעלה משמאל).</li>
+          <li>בסרגל העליון בוחרים "פעולות", ואז "הזמנת דוח" ו"המשך".</li>
+          <li>בוחרים "דוח ריכוז נתונים", גוללים לתחתית ולוחצים "המשך".</li>
+          <li>בוחרים: עברית, 3 שנים, משלוח במייל, קובץ PDF. העלות מוצגת 0 ₪.</li>
+          <li>הדוח מגיע למייל בתוך כמה דקות.</li>
+        </ol>
+        <div class="note">נתקעתם באתר? מוקד מאגר נתוני האשראי: <a href="tel:*6194" class="ltr">*6194</a></div>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="https://www.creditdata.org.il/" target="_blank" rel="noopener">לאתר מאגר נתוני האשראי ↗</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10. יתרות לסילוק -->
+    <article class="doc" id="yitrot" data-cat="refi" data-k="דוח יתרות לסילוק יתרה לסילוק מיחזור משכנתא אישור יתרות פירעון מוקדם בנק לאומי פועלים מזרחי טפחות דיסקונט בינלאומי מסד פאגי אוצר החייל ירושלים">
+      <div class="doc-head">
+        <div class="ttl"><span class="cat">מיחזור</span><h2>דוח יתרות לסילוק</h2><div class="sub">למיחזור משכנתא. מורידים מאתר הבנק שבו המשכנתא הנוכחית</div></div>
+        <label class="have"><input type="checkbox"> יש לי</label>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <p>בכל בנק קוראים לו קצת אחרת: אישור יתרות לסילוק, פירוט יתרות ועמלות פירעון מוקדם, פרטי משכנתא כולל יתרה לסילוק. לחצו על הבנק שלכם:</p>
+        <div class="banks" id="banks">
+          <button type="button" data-bank="leumi" aria-expanded="false"><img src="/bedikat-michzur/logos/leumi.png?v=1" alt="" width="60" height="30"><span><b>לאומי</b>אישור יתרות לסילוק</span></button>
+          <button type="button" data-bank="poalim" aria-expanded="false"><img src="/bedikat-michzur/logos/poalim.png?v=1" alt="" width="60" height="30"><span><b>הפועלים</b>דוח פרטי משכנתאות</span></button>
+          <button type="button" data-bank="mizrahi" aria-expanded="false"><img src="/bedikat-michzur/logos/mizrahi.png?v=1" alt="" width="60" height="30"><span><b>מזרחי-טפחות</b>הפקת יתרות לסילוק</span></button>
+          <button type="button" data-bank="discount" aria-expanded="false"><img src="/bedikat-michzur/logos/discount.png?v=1" alt="" width="60" height="30"><span><b>דיסקונט</b>פירוט המשכנתא כולל יתרה לסילוק</span></button>
+          <button type="button" data-bank="fibi" aria-expanded="false"><img src="/bedikat-michzur/logos/fibi.png?v=1" alt="" width="60" height="30"><span><b>הבינלאומי, מסד, פאג"י</b>אישור פרטי הלוואה</span></button>
+          <button type="button" data-bank="otsar" aria-expanded="false"><img src="/bedikat-michzur/logos/otsar.png?v=1" alt="" width="60" height="30"><span><b>אוצר החייל</b>אישור פרטי הלוואה</span></button>
+          <button type="button" data-bank="jerusalem" aria-expanded="false"><img src="/bedikat-michzur/logos/jerusalem.png?v=1" alt="" width="60" height="30"><span><b>בנק ירושלים</b>פירוט סילוקית בתיק</span></button>
+          <div class="bank-how" id="bank-how" aria-live="polite" hidden></div>
+        </div>
+        <div class="tip"><b>💡 טיפ:</b> שמרו את הקובץ כמו שהוא, כ-PDF מקורי מאתר הבנק. צילום מסך או סריקה פחות טובים לבדיקה. ויש לכם כבר את הדוח? אפשר להעלות אותו ל<a href="/bedikat-michzur/">בדיקת מיחזור אוטומטית</a>.</div>
+        <div class="links"><button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button></div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty" id="empty">
+    <p>לא נמצא מסמך שמתאים לחיפוש.</p>
+    <button type="button" class="btn btn-ghost btn-small" id="show-all">הצגת כל המסמכים</button>
+  </div>
+
+  <section class="help" aria-labelledby="help-h">
+    <div>
+      <h2 id="help-h">חסר מסמך ברשימה, או שמשהו לא עובד?</h2>
+      <p>כתבו לי בווצאפ מה ניסיתם ואיפה נתקעתם, ואכוון אתכם.</p>
+    </div>
+    <a class="btn btn-wa" href="https://wa.me/972527700599?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9E%D7%9A%20%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90" target="_blank" rel="noopener">לשיחה בווצאפ</a>
+  </section>
+  <p class="small-print">הקישורים מובילים לאתרים של הגופים עצמם. אתרי הממשלה והבנקים משנים מדי פעם את המסכים, ולכן ייתכן שהניסוח באתר יהיה קצת שונה מהכתוב כאן. הסימונים "יש לי" נשמרים רק בדפדפן שלכם.</p>
+
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="logo-footer" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+          <img src="/design-assets/logo-footer.svg" alt="אחיטוב תכנון פיננסי" width="60" height="42" class="logo-footer-img">
+          <span class="logo-obj">אובייקטיבי</span>
+        </a>
+        <p>איתן אחיטוב - יועץ פנסיוני בעל רישיון משרד האוצר. אסור לי לקבל עמלות מחברות הביטוח או הקרנות - ההכנסה היחידה היא שכר טרחה ישיר ושקוף מהלקוח.</p>
+      </div>
+      <div>
+        <h4>מוצרי השקעה</h4>
+        <ul>
+          <li><a href="/savings/">חיסכון והשקעות - כל המדריכים</a></li>
+          <li><a href="/investment/ira/">דף שירות IRA</a></li>
+          <li><a href="/investment/why-not-sp500/">למה לא רק S&amp;P 500</a></li>
+          <li><a href="/savings/keren-kaspit/">קרן כספית</a></li>
+          <li><a href="/savings/hisachon-layeled/">חיסכון לכל ילד</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>כדאי לדעת</h4>
+        <ul>
+          <li><a href="/savings/keren-hishtalmut/">קרן השתלמות</a></li>
+          <li><a href="/articles/lectures/">הרצאות מומלצות</a></li>
+          <li><a href="/about/license/">רישיון יועץ פנסיוני</a></li>
+          <li><a href="/about/advisor-vs-planner-vs-agent/">יועץ מול סוכן מול מתכנן</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>אודות</h4>
+        <ul>
+          <li><a href="/about/">אודות איתן אחיטוב</a></li>
+          <li><a href="/#contact">יצירת קשר</a></li>
+          <li><a href="https://wa.me/972527700599">וואטסאפ: 052-770-0599</a></li>
+          <li><a href="/clients/">אזור הלקוחות 🔒</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bottom">
+      <span>© 2026 אחיטוב תכנון פיננסי. כל הזכויות שמורות.</span>
+      <ul class="sf-social" aria-label="רשתות חברתיות">
+        <li class="sf-fb"><a href="https://www.facebook.com/profile.php?id=100002497065818" target="_blank" rel="noopener" aria-label="פייסבוק" title="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg></a></li>
+        <li class="sf-li"><a href="https://www.linkedin.com/in/eitan-ahituv/" target="_blank" rel="noopener" aria-label="לינקדאין" title="לינקדאין"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 22 11.1 22 14.24V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4V9z"/></svg></a></li>
+        <li class="sf-ig"><a href="https://www.instagram.com/ahituv.pensya/" target="_blank" rel="noopener" aria-label="אינסטגרם" title="אינסטגרם"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a></li>
+        <li class="sf-wa"><a href="https://whatsapp.com/channel/0029Vb7rZwECcW4iWMbmRn1D" target="_blank" rel="noopener" aria-label="ערוץ וואטסאפ" title="ערוץ וואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.82c2.16 0 4.19.84 5.72 2.37a8.03 8.03 0 0 1 2.37 5.72c0 4.46-3.63 8.09-8.09 8.09a8.2 8.2 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.19-.31a8.03 8.03 0 0 1-1.24-4.3c0-4.46 3.63-8.09 8.15-8.09zm4.5 10.13c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28z"/></svg></a></li>
+      </ul>
+      <span class="license-badge">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0L2 4v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V4l-8-4z"/></svg>
+        <a href="/about/license/">רישיון יועץ פנסיוני</a> · משרד האוצר
+      </span>
+    </div>
+    <div class="sf-disclaimer">המידע באתר זה הוא כללי בלבד ואינו מהווה ייעוץ פנסיוני אישי.</div>
+    <div class="sf-access"><a href="/accessibility/">הצהרת נגישות</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var docs = Array.prototype.slice.call(document.querySelectorAll('.doc'));
+  var KEY = 'pensyaMashkantaDocs';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+  function copy(text){
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text).then(function(){ toast('הקישור הועתק'); }, function(){ fallback(text); }); }
+    fallback(text);
+  }
+  function fallback(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('הקישור הועתק'); } catch(e) { toast('לא הצלחתי להעתיק'); }
+    document.body.removeChild(ta);
+  }
+  function pageUrl(){ return location.origin + location.pathname; }
+
+  /* open / close */
+  function setOpen(doc, on){
+    doc.classList.toggle('open', on);
+    doc.querySelector('.toggle').setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  docs.forEach(function(doc){
+    var head = doc.querySelector('.doc-head');
+    head.addEventListener('click', function(e){
+      if (e.target.closest('.have')) return;
+      setOpen(doc, !doc.classList.contains('open'));
+    });
+    var cb = doc.querySelector('.have input');
+    cb.checked = !!state[doc.id];
+    doc.classList.toggle('done', cb.checked);
+    cb.addEventListener('change', function(){
+      if (cb.checked) state[doc.id] = 1; else delete state[doc.id];
+      doc.classList.toggle('done', cb.checked);
+      save(); progress();
+    });
+    doc.querySelectorAll('.copy-link').forEach(function(b){
+      b.addEventListener('click', function(){ copy(pageUrl() + '#' + doc.id); });
+    });
+  });
+
+  function progress(){
+    var n = docs.filter(function(d){ return d.classList.contains('done'); }).length;
+    $('progress').innerHTML = n ? 'סימנתם <b>' + n + '</b> מתוך ' + docs.length + ' מסמכים' : docs.length + ' מסמכים · סמנו "יש לי" על מה שכבר הוצאתם';
+  }
+  progress();
+
+  /* filter + search */
+  var cat = 'all';
+  function norm(s){ return (s || '').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function apply(){
+    var q = norm($('q').value);
+    $('search-box').classList.toggle('has-q', !!q);
+    var words = q ? q.split(' ') : [];
+    var shown = 0;
+    docs.forEach(function(d){
+      var hay = norm(d.dataset.k + ' ' + d.textContent);
+      var ok = (cat === 'all' || d.dataset.cat === cat) && words.every(function(w){ return hay.indexOf(w) >= 0; });
+      d.hidden = !ok; if (ok) shown++;
+      if (q && ok) setOpen(d, true);
+    });
+    $('empty').classList.toggle('show', shown === 0);
+  }
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(c){
+    var cnt = c.dataset.cat === 'all' ? docs.length : docs.filter(function(d){ return d.dataset.cat === c.dataset.cat; }).length;
+    c.insertAdjacentHTML('beforeend', '<span class="n">' + cnt + '</span>');
+    c.addEventListener('click', function(){
+      cat = c.dataset.cat;
+      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  $('q').addEventListener('input', apply);
+  $('q-clear').addEventListener('click', function(){ $('q').value = ''; apply(); $('q').focus(); });
+  $('show-all').addEventListener('click', function(){ $('q').value = ''; cat = 'all'; chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat === 'all' ? 'true' : 'false'); }); apply(); });
+
+  /* registry tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        $(x.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  /* banks */
+  var BANKS = {
+    leumi: {name: 'לאומי', site: 'https://www.leumi.co.il', steps: [
+      'היכנסו לאתר הבנק, לאזור האישי.',
+      'היכנסו ל"הלוואות ומשכנתאות" ובחרו את המשכנתא שלכם.',
+      'בחרו "הזמנת מסמכי משכנתא".',
+      'במסך שנפתח הזמינו את המסמך "אישור יתרות לסילוק".',
+      'המסמך יגיע ביום שלמחרת לתא הדואר באתר הבנק.',
+      'לחלופין, אפשר להזמין במוקד לאומי, *6062.']},
+    poalim: {name: 'הפועלים', site: 'https://www.bankhapoalim.co.il', steps: [
+      'היכנסו לאתר בנק הפועלים.',
+      'לחצו על הלשונית "הלוואות ומשכנתא".',
+      'לחצו על "ההלוואות והמשכנתא שלי".',
+      'בתחתית העמוד לחצו על "דוח פרטי משכנתאות".',
+      'הדוח מתקבל מיד.',
+      'לחלופין, אפשר להזמין במוקד הפועלים, *2401.']},
+    mizrahi: {name: 'מזרחי-טפחות', site: 'https://www.mizrahi-tefahot.co.il', steps: [
+      'היכנסו לאתר הבנק והתחברו לחשבון.',
+      'אם יש לכם בבנק רק משכנתא: לחצו "כניסה ללקוחות טפחות", והכניסה היא עם קוד חד-פעמי.',
+      'לחצו על "הלוואות ומשכנתאות".',
+      'בחרו "בקשות וטפסים" או "טפסים ואישורים", ובדף שנפתח בחרו "הפקת יתרות לסילוק".',
+      'לחלופין, אפשר לפנות למוקד, *8860.']},
+    discount: {name: 'דיסקונט', site: 'https://www.discountbank.co.il', steps: [
+      'היכנסו לאתר בנק דיסקונט.',
+      'בתפריט שבצד ימין בחרו "משכנתאות".',
+      'לחצו על "פירוט המשכנתא המלא כולל יתרה לסילוק".',
+      'הדוח מתקבל מיד.',
+      'לחלופין, אפשר להזמין במוקד דיסקונט, *2009.']},
+    fibi: {name: 'הבינלאומי, מסד, פאג"י', site: 'https://www.fibi.co.il', steps: [
+      'היכנסו לאתר הבנק, לאזור המשכנתאות.',
+      'לחצו על כפתור ההדפסה.',
+      'בחרו "שמירה כ-PDF".',
+      'לחלופין, אפשר להזמין במוקד הבינלאומי, *3533 (א׳ עד ה׳, 08:00 עד 15:30).']},
+    otsar: {name: 'אוצר החייל', site: 'https://www.bankotsar.co.il/private', steps: [
+      'היכנסו לאתר בנק אוצר החייל, לאזור המשכנתאות.',
+      'לחצו על כפתור ההדפסה.',
+      'בחרו "שמירה כ-PDF".',
+      'לחלופין, אפשר להזמין במוקד הבנק, 1700-700-185 (א׳ עד ה׳, 08:00 עד 18:00).']},
+    jerusalem: {name: 'בנק ירושלים', site: 'https://www.bankjerusalem.co.il', steps: [
+      'היכנסו לאתר בנק ירושלים.',
+      'הורידו את דוח יתרת המשכנתא ("פירוט סילוקית בתיק").',
+      'לחלופין, אפשר להזמין במוקד הבנק, 076-8095115.']}
+  };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  $('banks').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-bank]'); if (!btn) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('#banks button').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); b.classList.remove('on'); });
+    var box = $('bank-how');
+    if (open) { box.hidden = true; return; }
+    var B = BANKS[btn.dataset.bank];
+    btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
+    box.innerHTML = '<div class="bh-head"><b>איך מוציאים את הדוח ב' + esc(B.name) + '</b><a href="' + B.site + '" target="_blank" rel="noopener">לאתר הבנק ↗</a></div>'
+      + '<ol>' + B.steps.map(function(x){ return '<li>' + esc(x).replace(/\*(\d{4})/g, '<span class="ltr">*$1</span>').replace(/(\d[\d-]{8,}\d)/g, '<span class="ltr">$1</span>') + '</li>'; }).join('') + '</ol>';
+    btn.insertAdjacentElement('afterend', box);
+    box.hidden = false;
+  });
+
+  /* share */
+  $('share-page').addEventListener('click', function(){
+    var text = 'כל המסמכים למשכנתא ואיך מוציאים אותם: ' + pageUrl();
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+
+  /* deep link: open + highlight */
+  function openHash(){
+    var id = location.hash.slice(1); if (!id) return;
+    var d = document.getElementById(id);
+    if (d && d.classList.contains('doc')) { setOpen(d, true); d.classList.add('flash'); setTimeout(function(){ d.classList.remove('flash'); }, 2500); }
+  }
+  window.addEventListener('hashchange', openHash);
+  openHash();
+})();
+</script>
+</body>
+</html>
