@@ -333,7 +333,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
     <section class="card" aria-labelledby="h-banks">
       <h2 id="h-banks"><span class="num">1</span>לאילו בנקים?</h2>
-      <p class="hint">סמנו את הבנקים שאיתם נבדוק משכנתא. אפשר לפתוח את הנוסח המלא של כל כתב הסמכה לפני החתימה.</p>
+      <p class="hint">כל הבנקים מסומנים. אפשר לפתוח את הנוסח המלא של כל כתב הסמכה לפני החתימה.</p>
       <div class="banks" id="banks"></div>
       <div class="banks-tools"><button type="button" class="linkbtn" id="all-banks">סימון כל הבנקים</button></div>
       <div class="f" id="banks-f"><div class="err">צריך לסמן לפחות בנק אחד.</div></div>
@@ -460,11 +460,10 @@ window.HASMACHA_ENDPOINT = 'https://script.google.com/macros/s/AKfycby7g8FQA8IxN
   banksEl.addEventListener('change', refreshBanks);
   banksEl.addEventListener('click', function(e){ if (e.target.closest('a.view')) e.stopPropagation(); });
   $('all-banks').addEventListener('click', function(){ banksEl.querySelectorAll('input').forEach(function(i){ i.checked = true; }); refreshBanks(); });
-  // preset from the link: ?banks=leumi,poalim
-  try {
-    var pre = (new URLSearchParams(location.search).get('banks') || '').split(',');
-    banksEl.querySelectorAll('input').forEach(function(i){ if (pre.indexOf(i.value) >= 0) i.checked = true; });
-  } catch(e) {}
+  // all banks are checked by default; a link can preset a subset: ?banks=leumi,poalim
+  var pre = null;
+  try { var q = new URLSearchParams(location.search).get('banks'); if (q) pre = q.split(','); } catch(e) {}
+  banksEl.querySelectorAll('input').forEach(function(i){ i.checked = pre ? pre.indexOf(i.value) >= 0 : true; });
 
   /* ---------- borrowers ---------- */
   function borrowerHTML(n){
