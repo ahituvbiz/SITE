@@ -38,8 +38,8 @@ function tabDateFor(s) {
   }
   return s.updated || TAB_DATES[s.tagName] || DEFAULT_TAB_UPDATED;
 }
-function refreshCalcTabDates(headerBar, sections) {
-  headerBar.querySelectorAll('.tab-btn').forEach(function(btn) {
+function refreshCalcTabDates(navEl, sections) {
+  navEl.querySelectorAll('.tab-btn').forEach(function(btn) {
     var s = sections[+btn.dataset.idx];
     if (!s || !CALC_SAVE_KEYS[s.tagName]) return;
     var upd = tabDateFor(s);
@@ -170,16 +170,22 @@ function buildUI(sections, name) {
 
   const headerBar = document.getElementById('content-header-bar');
   const panelsDiv = document.getElementById('tab-panels');
+  const sideNav   = document.getElementById('side-nav');
+  const layout    = document.getElementById('client-layout');
+
+  headerBar.innerHTML = buildWelcomeBar(name);
 
   if (!sections || sections.length === 0) {
-    headerBar.innerHTML = buildWelcomeBar(name);
+    layout.classList.add('no-nav');
+    sideNav.innerHTML = '';
     panelsDiv.innerHTML = '<div style="padding:60px 20px;text-align:center;color:#666;">אין תוכן זמין כרגע. לשאלות — פנה לאיתן ישירות.</div>';
     wireLogout();
     return;
   }
 
   if (sections.length === 1) {
-    headerBar.innerHTML = buildWelcomeBar(name);
+    layout.classList.add('no-nav');
+    sideNav.innerHTML = '';
     panelsDiv.innerHTML = '';
     var only = document.createElement('div');
     only.className = 'tab-panel tab-panel-active';
@@ -190,16 +196,18 @@ function buildUI(sections, name) {
     return;
   }
 
-  var tabBtns = sections.map(function(s, i) {
+  layout.classList.remove('no-nav');
+
+  var navBtns = sections.map(function(s, i) {
     var upd = tabDateFor(s);
-    return '<button class="tab-btn' + (i === 0 ? ' tab-active' : '') + '" data-idx="' + i + '">' +
+    return '<button type="button" class="tab-btn' + (i === 0 ? ' tab-active' : '') + '" data-idx="' + i + '"' +
+      (i === 0 ? ' aria-current="page"' : '') + '>' +
       '<span class="tab-btn-name">' + s.tagName + '</span>' +
       (upd ? '<span class="tab-btn-date">עודכן ' + upd + '</span>' : '') +
       '</button>';
   }).join('');
 
-  headerBar.innerHTML = buildWelcomeBar(name) +
-    '<nav class="tab-bar"><div class="container tab-bar-inner">' + tabBtns + '</div></nav>';
+  sideNav.innerHTML = '<div class="side-nav-title">התיק שלי</div><div class="side-nav-list">' + navBtns + '</div>';
 
   panelsDiv.innerHTML = '';
   sections.forEach(function(s, i) {
@@ -210,19 +218,33 @@ function buildUI(sections, name) {
     panelsDiv.appendChild(panel);
   });
 
-  headerBar.querySelectorAll('.tab-btn').forEach(function(btn) {
+  sideNav.querySelectorAll('.tab-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var idx = btn.dataset.idx;
-      headerBar.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('tab-active'); });
+      sideNav.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('tab-active'); b.removeAttribute('aria-current'); });
       panelsDiv.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('tab-panel-active'); });
       btn.classList.add('tab-active');
+      btn.setAttribute('aria-current', 'page');
       panelsDiv.querySelector('.tab-panel[data-idx="' + idx + '"]').classList.add('tab-panel-active');
-      refreshCalcTabDates(headerBar, sections);
+      refreshCalcTabDates(sideNav, sections);
       pingActiveFrame(panelsDiv);
+      scrollToPanelTop(panelsDiv);
     });
   });
 
   wireLogout();
+}
+
+// אחרי בחירת נושא: אם הגולש גלל מתחת לראש התוכן — מחזירים אותו לראש הנושא החדש.
+// במסך צר הסרגל יושב מעל התוכן, ולכן גוללים תמיד אל התוכן עצמו.
+function scrollToPanelTop(panelsDiv) {
+  var header = document.querySelector('.header');
+  var offset = (header ? header.offsetHeight : 0) + 14;
+  var target = panelsDiv.getBoundingClientRect().top + window.pageYOffset - offset;
+  var narrow = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+  if (narrow || window.pageYOffset > target) {
+    window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+  }
 }
 
 function buildWelcomeBar(name) {
