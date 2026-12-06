@@ -1,6 +1,6 @@
 // gate.js — v19 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
 // v18 (6.10.26): כניסה עמידה מול Apps Script — בקשות מקבילות (hedging), ניסיונות חוזרים והודעת "השרת איטי" (ראו fetchAuth)
-// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION)
+// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDTXhB6W_xNLW644t7hdzjGmMtU_7rsLoVNTxD9B_9No5OJ-QW3hXdzkutSxuYSI46/exec';
 const AUTH_TOKEN      = 'pensya-ira-2024';
@@ -642,6 +642,14 @@ var GEMEL_TIP_HTML =
     '<div class="portfolio-card gt-benefit">' +
     '<div class="gt-num">2</div>' +
     '<p>ייתכן שזה יאפשר לכם לפתוח תיק השקעות עם <strong>פטור מלא ממס רווחי הון, ללא מגבלת סכום!</strong></p>' +
+    '</div>' +
+
+    '<div class="portfolio-card gt-card">' +
+    '<div class="portfolio-name" style="font-size:18px;margin-bottom:12px;">איך פותחים את הקופה?</div>' +
+    '<p>מספיקה הפקדה של <strong>100 ₪</strong>, ולכן מסלול ההשקעה ודמי הניהול ממש לא חשובים. ' +
+    'מה שחשוב זה <strong>לזכור את הייעוד של הקופה</strong>, ולא לאחד אותה בעתיד אל תוך המוצר הפנסיוני העיקרי.</p>' +
+    '<a href="https://lpsplatformp.migdal.co.il/LPS_SiteWeb/#/index/176c?formid=176c" target="_blank" rel="noopener" ' +
+    'style="display:inline-block;margin-top:16px;background:var(--primary,#007DA8);color:#fff;padding:12px 26px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;">לפתיחת קופת גמל במגדל</a>' +
     '</div>' +
 
     '<div class="portfolio-card gt-card">' +
