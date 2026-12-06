@@ -112,8 +112,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .search-box input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
 .search-box button { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--border); color: var(--text-2); cursor: pointer; font-size: 15px; line-height: 1; display: none; }
 .search-box.has-q button { display: block; }
-.progress { font-size: 14px; color: var(--text-2); white-space: nowrap; }
-.progress b { color: var(--positive); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .chip { border: 1px solid var(--border); background: #fff; color: var(--text-1); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 14.5px; cursor: pointer; transition: all .15s; }
 .chip:hover { border-color: var(--primary); }
@@ -124,15 +122,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .docs { display: grid; gap: 14px; margin-top: var(--s-md); }
 .doc { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); scroll-margin-top: 190px; transition: border-color .2s, box-shadow .2s; }
 .doc:target, .doc.flash { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-.doc.done { border-color: var(--positive); }
 .doc-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; cursor: pointer; }
 .doc-head .ttl { flex: 1; }
 .doc-head h2 { font-size: 19px; }
 .doc-head .sub { font-size: 14.5px; color: var(--text-2); margin-top: 2px; }
 .cat { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
-.have { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer; user-select: none; white-space: nowrap; background: #fff; }
-.have input { width: 16px; height: 16px; accent-color: var(--positive); cursor: pointer; }
-.doc.done .have { border-color: var(--positive); color: var(--positive); background: var(--positive-soft); font-weight: 600; }
 .toggle { flex: none; width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg-cream); color: var(--primary); cursor: pointer; font-size: 15px; transition: transform .2s; }
 .doc.open .toggle { transform: rotate(180deg); }
 .doc-body { display: none; padding: 0 20px 18px; border-top: 1px solid var(--border); }
@@ -187,16 +181,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .md { padding-top: var(--s-md); }
   .toolbar { top: 64px; }
   .search-row { flex-direction: column; align-items: stretch; gap: 6px; }
-  .progress { text-align: center; }
   .doc-head { padding: 14px 14px; flex-wrap: wrap; }
   .doc-head .ttl { min-width: 0; flex-basis: calc(100% - 44px); }
-  .doc-head .have { order: 3; }
   .doc-body { padding: 0 14px 16px; }
   .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .chip { flex: none; }
 }
 @media print {
-  .toolbar, .hero-actions, .help, .copy-link, .toggle, .have { display: none !important; }
+  .toolbar, .hero-actions, .help, .copy-link, .toggle { display: none !important; }
   .doc-body { display: block !important; }
   .md { background: #fff; }
 }
@@ -366,7 +358,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <input type="search" id="q" placeholder="חיפוש: טאבו, ספח, יתרה לסילוק" aria-label="חיפוש מסמך" autocomplete="off">
         <button type="button" id="q-clear" aria-label="ניקוי החיפוש">✕</button>
       </div>
-      <div class="progress" id="progress" aria-live="polite"></div>
     </div>
     <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא">
       <button type="button" class="chip" data-cat="all" aria-pressed="true">הכל</button>
@@ -384,7 +375,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="sefach" data-cat="id" data-k="ספח תעודת זהות תז ת&quot;ז דיגיטלי מצב משפחתי ילדים">
       <div class="doc-head">
         <div class="ttl"><span class="cat">זיהוי</span><h2>ספח תעודת זהות דיגיטלי</h2><div class="sub">מיידי וללא עלות, מהאזור האישי הממשלתי</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -405,7 +395,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="zakaut" data-cat="elig" data-k="תעודת זכאות משרד הבינוי והשיכון חסרי דירה משכנתא מועדפת">
       <div class="doc-head">
         <div class="ttl"><span class="cat">זכאות</span><h2>תעודת זכאות של משרד הבינוי והשיכון</h2><div class="sub">לחסרי דירה. מוציאים בסניף הבנק למשכנתאות</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -423,7 +412,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="achim" data-cat="elig" data-k="תצהיר אחים אחיות זכאות ניקוד טופס">
       <div class="doc-head">
         <div class="ttl"><span class="cat">זכאות</span><h2>תצהיר אחים</h2><div class="sub">טופס להורדה, ממלאים וחותמים</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -443,7 +431,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="tzava" data-cat="elig" data-k="שירות צבאי צהל צה&quot;ל טופס 830 היסטוריית שירות שחרור">
       <div class="doc-head">
         <div class="ttl"><span class="cat">זכאות</span><h2>אישור שירות צבאי (טופס 830)</h2><div class="sub">מאתר האישורים של צה"ל</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -460,7 +447,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="leumi" data-cat="elig" data-k="שירות לאומי אזרחי אישור סיום שירות">
       <div class="doc-head">
         <div class="ttl"><span class="cat">זכאות</span><h2>אישור סיום שירות לאומי</h2><div class="sub">במקום אישור שירות צבאי, למי ששירת בשירות לאומי</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -476,7 +462,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="zchuyot" data-cat="prop" data-k="נסח טאבו רישום מקרקעין רמי רמ&quot;י מינהל אישור זכויות חברה משכנת התיישבות הסתדרות ציונית טופס 7 7א מנהל אזרחי יהודה ושומרון טאבו ירדני אריאל גוש חלקה">
       <div class="doc-head">
         <div class="ttl"><span class="cat">רישום הנכס</span><h2>נסח טאבו או אישור זכויות בנכס</h2><div class="sub">תלוי איפה הנכס רשום: טאבו, רמ"י, התיישבות, מנהל אזרחי או אריאל</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -545,7 +530,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="tashrit" data-cat="prop" data-k="תשריט בית משותף שמאי שמאות מפה תת חלקה">
       <div class="doc-head">
         <div class="ttl"><span class="cat">רישום הנכס</span><h2>תשריט בית משותף</h2><div class="sub">בדרך כלל השמאי מבקש אותו</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -561,7 +545,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="mashkonot" data-cat="check" data-k="רשם המשכונות עיון משכון שעבוד דוח עיון">
       <div class="doc-head">
         <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>עיון ברשם המשכונות</h2><div class="sub">בדיקה שאין שעבודים פעילים על שם הלווים</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -580,7 +563,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="ashrai" data-cat="check" data-k="דוח ריכוז נתונים אשראי מאגר נתוני אשראי בנק ישראל דוח אשראי מלא BDI">
       <div class="doc-head">
         <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>דוח ריכוז נתונים (מאגר נתוני האשראי)</h2><div class="sub">חינם, מגיע למייל תוך כמה דקות</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -603,7 +585,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <article class="doc" id="yitrot" data-cat="refi" data-k="דוח יתרות לסילוק יתרה לסילוק מיחזור משכנתא אישור יתרות פירעון מוקדם בנק לאומי פועלים מזרחי טפחות דיסקונט בינלאומי מסד פאגי אוצר החייל ירושלים">
       <div class="doc-head">
         <div class="ttl"><span class="cat">מיחזור</span><h2>דוח יתרות לסילוק</h2><div class="sub">למיחזור משכנתא. מורידים מאתר הבנק שבו המשכנתא הנוכחית</div></div>
-        <label class="have"><input type="checkbox"> יש לי</label>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -637,7 +618,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     </div>
     <a class="btn btn-wa" href="https://wa.me/972527700599?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9E%D7%9A%20%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90" target="_blank" rel="noopener">לשיחה בווצאפ</a>
   </section>
-  <p class="small-print">הקישורים מובילים לאתרים של הגופים עצמם. אתרי הממשלה והבנקים משנים מדי פעם את המסכים, ולכן ייתכן שהניסוח באתר יהיה קצת שונה מהכתוב כאן. הסימונים "יש לי" נשמרים רק בדפדפן שלכם.</p>
+  <p class="small-print">הקישורים מובילים לאתרים של הגופים עצמם. אתרי הממשלה והבנקים משנים מדי פעם את המסכים, ולכן ייתכן שהניסוח באתר יהיה קצת שונה מהכתוב כאן.</p>
 
 </div>
 </main>
@@ -705,11 +686,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var docs = Array.prototype.slice.call(document.querySelectorAll('.doc'));
-  var KEY = 'pensyaMashkantaDocs';
-  var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { state = {}; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
-
   function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2000); }
   function copy(text){
     if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text).then(function(){ toast('הקישור הועתק'); }, function(){ fallback(text); }); }
@@ -731,27 +707,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   docs.forEach(function(doc){
     var head = doc.querySelector('.doc-head');
     head.addEventListener('click', function(e){
-      if (e.target.closest('.have')) return;
       setOpen(doc, !doc.classList.contains('open'));
-    });
-    var cb = doc.querySelector('.have input');
-    cb.checked = !!state[doc.id];
-    doc.classList.toggle('done', cb.checked);
-    cb.addEventListener('change', function(){
-      if (cb.checked) state[doc.id] = 1; else delete state[doc.id];
-      doc.classList.toggle('done', cb.checked);
-      save(); progress();
     });
     doc.querySelectorAll('.copy-link').forEach(function(b){
       b.addEventListener('click', function(){ copy(pageUrl() + '#' + doc.id); });
     });
   });
-
-  function progress(){
-    var n = docs.filter(function(d){ return d.classList.contains('done'); }).length;
-    $('progress').innerHTML = n ? 'סימנתם <b>' + n + '</b> מתוך ' + docs.length + ' מסמכים' : docs.length + ' מסמכים · סמנו "יש לי" על מה שכבר הוצאתם';
-  }
-  progress();
 
   /* filter + search */
   var cat = 'all';

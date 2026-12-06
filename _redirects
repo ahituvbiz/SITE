@@ -103,3 +103,7 @@
 # מרכז הביטוחים עדיין לא קיים; הקישור "לכל מאמרי הביטוחים" במרכז הידע מופנה למאמר הביטוח היחיד (13.11.26)
 /insurance     /insurance/cancel-siudi/   302
 /insurance/    /insurance/cancel-siudi/   302
+
+# קישור מקוצר לדף היתום "מרכז המסמכים למשכנתא" (6.12.26)
+/docs     /mismachim-mashkanta/   301
+/docs/    /mismachim-mashkanta/   301
