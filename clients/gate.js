@@ -1,5 +1,6 @@
-// gate.js — v18 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
+// gate.js — v19 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
 // v18 (6.10.26): כניסה עמידה מול Apps Script — בקשות מקבילות (hedging), ניסיונות חוזרים והודעת "השרת איטי" (ראו fetchAuth)
+// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION)
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDTXhB6W_xNLW644t7hdzjGmMtU_7rsLoVNTxD9B_9No5OJ-QW3hXdzkutSxuYSI46/exec';
 const AUTH_TOKEN      = 'pensya-ira-2024';
@@ -22,7 +23,8 @@ var TAB_DATES = {
   'ביטוחים':         '12.7.2026',
   'תיק השקעות':      '12.7.2026',
   'זיכוי על תרומות': '12.7.2026',
-  'חיסכון לכל ילד':  '21.7.2026'
+  'חיסכון לכל ילד':  '21.7.2026',
+  'טיפ ששווה המון כסף': '7.12.2026'
 };
 // ברירת מחדל ללשונית שלא מופיעה במפה למעלה
 var DEFAULT_TAB_UPDATED = '12.7.2026';
@@ -592,6 +594,100 @@ var CHILD_SAVINGS_HTML =
 
 var CHILD_SAVINGS_SECTION = { tagName: 'חיסכון לכל ילד', html: CHILD_SAVINGS_HTML };
 
+// ====== טיפ ששווה המון כסף: קופת גמל פנסיונית במעמד עצמאי ======
+// פריט תפריט לבעלי תגית תכנון פיננסי (#11) בלבד. התוכן מתוך המסמך "טיפ שיכול להיות שווה לכם המון כסף" (7.12.26).
+// התרשים המשפחתי בנוי ב-HTML (אותו תרשים שהיה בדף הנכות שהוסר), לא כתמונה.
+var GEMEL_TIP_HTML =
+  '<div class="content-hero"><div class="container">' +
+  '<div class="eyebrow">אזור לקוחות · טיפ ללקוחות תכנון פיננסי</div>' +
+  '<h1>טיפ שיכול להיות שווה לכם המון כסף</h1>' +
+  '</div></div>' +
+  '<div style="background:var(--bg-cream,#F8F6F3);padding:40px 0 60px;">' +
+  '<div class="container">' +
+  '<style>' +
+  '.gt-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px;}' +
+  '.gt-action{background:#E5F2F7;border:1px solid #c9e2ee;border-right:6px solid var(--primary,#007DA8);border-radius:10px;padding:22px 26px;font-size:19px;line-height:1.8;color:var(--text,#1A1A2E);}' +
+  '.gt-action strong{color:var(--primary,#007DA8);}' +
+  '.gt-lead{font-size:17px;font-weight:700;margin-top:12px;}' +
+  '.gt-benefit{display:flex;gap:18px;align-items:flex-start;padding:24px 28px;}' +
+  '.gt-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--primary,#007DA8);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;}' +
+  '.gt-benefit p{margin:0;font-size:16px;line-height:1.8;color:var(--text,#1A1A2E);}' +
+  '.gt-card{padding:28px 32px;}' +
+  '.gt-card p{margin:0 0 14px;font-size:15px;line-height:1.85;color:var(--text-secondary,#4A4A6A);}' +
+  '.gt-card p:last-of-type{margin-bottom:0;}' +
+  '.gt-fd{background:var(--bg-cream,#F8F6F3);border:1px solid var(--border,#E4E1DC);border-radius:12px;padding:24px 16px;margin:22px 0 0;text-align:center;}' +
+  '.gt-fd-title{font-weight:700;font-size:16px;color:var(--primary,#007DA8);margin-bottom:22px;}' +
+  '.gt-fd-tree{display:flex;flex-direction:column;align-items:center;}' +
+  '.gt-fd-gen{display:flex;align-items:center;justify-content:center;gap:10px;}' +
+  '.gt-fd-main{background:#fff;border:1.5px solid var(--primary,#007DA8);color:var(--primary,#007DA8);border-radius:8px;padding:10px 20px;font-weight:700;font-size:16px;min-width:132px;text-align:center;box-shadow:var(--shadow-sm,0 1px 3px rgba(0,0,0,.08));}' +
+  '.gt-fd-main.you{background:var(--accent,#D74E3C);border-color:var(--accent,#D74E3C);color:#fff;}' +
+  '.gt-fd-plus{color:var(--text-meta,#6B6B8A);font-weight:700;font-size:15px;}' +
+  '.gt-fd-spouse{background:#E5F2F7;border:1px solid var(--border,#E4E1DC);color:var(--text-secondary,#4A4A6A);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;white-space:nowrap;}' +
+  '.gt-fd-link{width:2px;height:20px;background:var(--primary,#007DA8);opacity:.35;}' +
+  '@media(max-width:520px){.gt-fd-main{min-width:104px;font-size:14px;padding:8px 12px;}.gt-fd-spouse{font-size:12px;padding:6px 10px;}.gt-fd-gen{gap:6px;}.gt-benefit{padding:20px 18px;gap:12px;}.gt-card{padding:22px 20px;}}' +
+  '</style>' +
+  '<div class="gt-wrap">' +
+
+    '<div class="gt-action">' +
+    'פתחו <strong>עוד היום</strong> קופת גמל פנסיונית במעמד עצמאי, והפקידו אליה סכום סמלי. <strong>אפילו 100 ₪.</strong>' +
+    '<div class="gt-lead">בעתיד זה יוכל לאפשר לכם:</div>' +
+    '</div>' +
+
+    '<div class="portfolio-card gt-benefit">' +
+    '<div class="gt-num">1</div>' +
+    '<p>להפקיד סכום גדול, שניתן יהיה לנייד אותו לתוך קרן פנסיה מקיפה, בכדי לקבל: ' +
+    '<strong>(א)</strong> פנסיה גבוהה יותר, <strong>(ב)</strong> פטורה ממס הכנסה.</p>' +
+    '</div>' +
+
+    '<div class="portfolio-card gt-benefit">' +
+    '<div class="gt-num">2</div>' +
+    '<p>ייתכן שזה יאפשר לכם לפתוח תיק השקעות עם <strong>פטור מלא ממס רווחי הון, ללא מגבלת סכום!</strong></p>' +
+    '</div>' +
+
+    '<div class="portfolio-card gt-card">' +
+    '<div class="portfolio-name" style="font-size:18px;margin-bottom:14px;">הרחבה על 1: פנסיה גבוהה יותר, ופטורה ממס הכנסה</div>' +
+    '<p>קרן פנסיה מקיפה היא המוצר הפנסיוני שממנו נרצה לקבל את הפנסיה, מכיוון שלפנסיונרים של קרן הפנסיה המקיפה מובטחת תשואה של ' +
+    '<strong>5.15% + מדד על 60% מהכסף</strong>. הבטחת התשואה הזו מאפשרת לקרן לתת קצבה גבוהה יותר על כל סכום שהאדם צבר, ' +
+    'והקצבה ממנה גם תהיה יציבה יותר (הפנסיה מושפעת מהתשואות שמושגות על הכסף).</p>' +
+    '<p>בגלל שהבטחת התשואה היא סוג של סבסוד, המדינה מגבילה את הסכום שניתן להכניס בכל חודש או בכל שנה אל קרן הפנסיה המקיפה. ' +
+    'המגבלה לניוד ממוצר פנסיוני אחר היא המגבלה החודשית כפול 12 כפול מספר השנים מאז נפתחה הקופה שאותה רוצים לנייד. ' +
+    'כך למשל, מי שפתח קופת גמל עצמאית בגיל 30 והפקיד בה 100 ₪, יוכל להפקיד אליה בגיל 60 <strong>כ-2,000,000 ₪</strong> ' +
+    'ולנייד את הכסף לתוך קרן פנסיה מקיפה.</p>' +
+    '<p>לאחר מכן הוא יוכל לקבל מקרן הפנסיה קצבה (כאמור, גבוהה ויציבה יותר מזו שמשולמת ממוצרים פנסיוניים אחרים). ' +
+    'אבל מכיוון שבמועד הפקדת הכספים אל קופת הגמל הוא כמעט ולא יקבל על ההפקדה הטבות מס, הקצבה שתשולם מקרן הפנסיה תהיה ' +
+    '<strong>פטורה ממס הכנסה</strong> (כן, גם על קצבת פנסיה משלמים מס הכנסה). כן, כבר בגיל 60.</p>' +
+    '</div>' +
+
+    '<div class="portfolio-card gt-card">' +
+    '<div class="portfolio-name" style="font-size:18px;margin-bottom:14px;">הרחבה על 2: תיק השקעות פטור ממס רווחי הון</div>' +
+    '<p>לאדם שפתח קופת גמל, ולאחר מכן נקבעה נכות של 75% לו או לאחד מקרוביו שבתרשים, יש את הזכות למשוך כספי תגמולים ללא מס, בלי תקרה. ' +
+    'אם תפתחו היום קופה כזו, ואם בעתיד (לאחר פתיחת הקופה) תוכר נכות לאחד מאלו המופיעים בתרשים, ' +
+    'תוכלו להפקיד כל סכום לקופה ולמשוך אותו <strong>ללא מס רווחי הון, בכל עת!</strong></p>' +
+    '<div class="gt-fd">' +
+    '<div class="gt-fd-title">נכות צמיתה או מצב סיעודי אצל אחד מאלה עשויים לזכות אותך</div>' +
+    '<div class="gt-fd-tree">' +
+    '<div class="gt-fd-gen"><span class="gt-fd-main">סב / סבתא</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
+    '<div class="gt-fd-link"></div>' +
+    '<div class="gt-fd-gen"><span class="gt-fd-main">הורה</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
+    '<div class="gt-fd-link"></div>' +
+    '<div class="gt-fd-gen"><span class="gt-fd-main you">אתה (החוסך/ת)</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
+    '<div class="gt-fd-link"></div>' +
+    '<div class="gt-fd-gen"><span class="gt-fd-main">בן / בת</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
+    '<div class="gt-fd-link"></div>' +
+    '<div class="gt-fd-gen"><span class="gt-fd-main">נכד / נכדה</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
+    '</div>' +
+    '</div>' +
+    '</div>' +
+
+    '<div class="intro-note" style="margin:0;font-size:15px;">לשאלות על הטיפ: ' +
+    '<a href="https://wa.me/972527700599?text=' + encodeURIComponent('איתן שלום, יש לי שאלה על הטיפ של קופת הגמל במעמד עצמאי') + '" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">וואטסאפ</a> ' +
+    'או <a href="tel:+972527700599" style="color:var(--primary);font-weight:600;">052-770-0599</a>.</div>' +
+
+  '</div>' +
+  '</div></div>';
+
+var GEMEL_TIP_SECTION = { tagName: 'טיפ ששווה המון כסף', html: GEMEL_TIP_HTML };
+
 // כשעוברים ללשונית — מבקשים מהדף המוטמע לדווח גובה מחדש (ה-iframe מודד נכון רק כשהוא גלוי)
 function pingActiveFrame(panelsDiv) {
   var frame = panelsDiv.querySelector('.tab-panel-active iframe');
@@ -651,7 +747,7 @@ function buildSections(data) {
   var hasTag11 = has(11);
 
   if (data.sections && data.sections.length > 0) {
-    var lead = hasTag11 ? [PENSION_CALC_SECTION, SAVINGS_CALC_SECTION] : [];
+    var lead = hasTag11 ? [PENSION_CALC_SECTION, SAVINGS_CALC_SECTION, GEMEL_TIP_SECTION] : [];
     var extra = [buildInsuranceSection(hasTag11), DONATIONS_SECTION, CHILD_SAVINGS_SECTION];
     return Promise.resolve(lead.concat(data.sections).concat(extra));
   }
@@ -667,6 +763,9 @@ function buildSections(data) {
 
     // 1. הפנסיה שלי + החסכונות שלי — לבעלי תכנון פיננסי, הלשוניות הימניות ביותר
     if (hasTag11) { sections.push(PENSION_CALC_SECTION); sections.push(SAVINGS_CALC_SECTION); }
+
+    // 1א. טיפ ששווה המון כסף (קופת גמל פנסיונית במעמד עצמאי): לבעלי תכנון פיננסי בלבד, מיד אחרי המחשבונים
+    if (hasTag11) sections.push(GEMEL_TIP_SECTION);
 
     // 2. פנסיה והשתלמות — לכולם
     sections.push({
