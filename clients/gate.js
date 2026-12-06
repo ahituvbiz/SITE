@@ -1,6 +1,6 @@
 // gate.js — v19 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
 // v18 (6.10.26): כניסה עמידה מול Apps Script — בקשות מקבילות (hedging), ניסיונות חוזרים והודעת "השרת איטי" (ראו fetchAuth)
-// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל
+// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל, והודגש "במעמד עצמאי" עם הערה שאין צורך בתיק עצמאי ברשויות המס
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDTXhB6W_xNLW644t7hdzjGmMtU_7rsLoVNTxD9B_9No5OJ-QW3hXdzkutSxuYSI46/exec';
 const AUTH_TOKEN      = 'pensya-ira-2024';
@@ -608,6 +608,7 @@ var GEMEL_TIP_HTML =
   '.gt-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px;}' +
   '.gt-action{background:#E5F2F7;border:1px solid #c9e2ee;border-right:6px solid var(--primary,#007DA8);border-radius:10px;padding:22px 26px;font-size:19px;line-height:1.8;color:var(--text,#1A1A2E);}' +
   '.gt-action strong{color:var(--primary,#007DA8);}' +
+  '.gt-emph{font-weight:800;font-size:1.3em;color:var(--primary,#007DA8);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}' +
   '.gt-lead{font-size:17px;font-weight:700;margin-top:12px;}' +
   '.gt-benefit{display:flex;gap:18px;align-items:flex-start;padding:24px 28px;}' +
   '.gt-num{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--primary,#007DA8);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;}' +
@@ -629,7 +630,8 @@ var GEMEL_TIP_HTML =
   '<div class="gt-wrap">' +
 
     '<div class="gt-action">' +
-    'פתחו <strong>עוד היום</strong> קופת גמל פנסיונית במעמד עצמאי, והפקידו אליה סכום סמלי. <strong>אפילו 100 ₪.</strong>' +
+    'פתחו <strong>עוד היום</strong> קופת גמל פנסיונית <span class="gt-emph">במעמד עצמאי</span> ' +
+    '(אין צורך שיהיה לכם תיק עצמאי ברשויות המס!), והפקידו אליה סכום סמלי. <strong>אפילו 100 ₪.</strong>' +
     '<div class="gt-lead">בעתיד זה יוכל לאפשר לכם:</div>' +
     '</div>' +
 
