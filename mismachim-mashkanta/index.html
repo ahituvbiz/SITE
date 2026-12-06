@@ -112,21 +112,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .search-box input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: transparent; }
 .search-box button { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--border); color: var(--text-2); cursor: pointer; font-size: 15px; line-height: 1; display: none; }
 .search-box.has-q button { display: block; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.chip { border: 1px solid var(--border); background: #fff; color: var(--text-1); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 14.5px; cursor: pointer; transition: all .15s; }
-.chip:hover { border-color: var(--primary); }
-.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
-.chip .n { opacity: .7; font-size: 12.5px; margin-inline-start: 4px; }
 
 /* doc cards */
-.docs { display: grid; gap: 14px; margin-top: var(--s-md); }
+.docs { margin-top: 0; }
 .doc { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); scroll-margin-top: 190px; transition: border-color .2s, box-shadow .2s; }
 .doc:target, .doc.flash { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 .doc-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 20px; cursor: pointer; }
 .doc-head .ttl { flex: 1; }
-.doc-head h2 { font-size: 19px; }
+.doc-head h3 { font-size: 19px; }
 .doc-head .sub { font-size: 14.5px; color: var(--text-2); margin-top: 2px; }
-.cat { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 1px 10px; margin-bottom: 4px; }
 .toggle { flex: none; width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--bg-cream); color: var(--primary); cursor: pointer; font-size: 15px; transition: transform .2s; }
 .doc.open .toggle { transform: rotate(180deg); }
 .doc-body { display: none; padding: 0 20px 18px; border-top: 1px solid var(--border); }
@@ -165,9 +159,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .bank-how .bh-head a { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .bank-how[hidden] { display: none; }
 
-.sign-cta { margin-top: 18px; background: #fff; border: 1px solid var(--primary); border-radius: var(--radius-card); padding: 16px 20px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.sign-cta { margin-top: 0; background: #fff; border: 1px solid var(--primary); border-radius: var(--radius-card); padding: 16px 20px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .sign-cta b { font-size: 17px; }
 .sign-cta p { font-size: 15px; color: var(--text-2); margin-top: 2px; }
+.grp { margin-top: var(--s-lg); }
+.grp:first-child { margin-top: var(--s-md); }
+.grp[hidden] { display: none; }
+.grp-h { font-size: 22px; margin-bottom: 10px; padding-inline-start: 12px; border-inline-start: 4px solid var(--cta); line-height: 1.2; }
+.grp .doc + .doc { margin-top: 12px; }
 .empty { display: none; text-align: center; padding: 30px 10px; color: var(--text-2); }
 .empty.show { display: block; }
 .empty button { margin-top: 10px; }
@@ -187,8 +186,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .doc-head { padding: 14px 14px; flex-wrap: wrap; }
   .doc-head .ttl { min-width: 0; flex-basis: calc(100% - 44px); }
   .doc-body { padding: 0 14px 16px; }
-  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-  .chip { flex: none; }
 }
 @media print {
   .toolbar, .hero-actions, .help, .copy-link, .toggle { display: none !important; }
@@ -355,11 +352,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     <button type="button" class="btn btn-ghost" id="share-page">שליחת הדף בווצאפ</button>
   </div>
 
-  <div class="sign-cta">
-    <div><b>✍️ כתב הסמכה ליועץ משכנתאות</b><p>חתימה דיגיטלית על כתבי ההסמכה לבנקים, בלי להדפיס ולסרוק.</p></div>
-    <a class="btn btn-link" href="/hasmacha/">לחתימה דיגיטלית ←</a>
-  </div>
-
   <div class="toolbar">
     <div class="search-row">
       <div class="search-box" id="search-box">
@@ -367,23 +359,48 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <button type="button" id="q-clear" aria-label="ניקוי החיפוש">✕</button>
       </div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="סינון לפי נושא">
-      <button type="button" class="chip" data-cat="all" aria-pressed="true">הכל</button>
-      <button type="button" class="chip" data-cat="id" aria-pressed="false">זיהוי</button>
-      <button type="button" class="chip" data-cat="elig" aria-pressed="false">זכאות</button>
-      <button type="button" class="chip" data-cat="prop" aria-pressed="false">רישום הנכס</button>
-      <button type="button" class="chip" data-cat="check" aria-pressed="false">דוחות ובדיקות</button>
-      <button type="button" class="chip" data-cat="income" aria-pressed="false">הכנסות</button>
-      <button type="button" class="chip" data-cat="refi" aria-pressed="false">מיחזור</button>
-    </div>
   </div>
 
   <div class="docs" id="docs">
 
-    <!-- 1. ספח -->
-    <article class="doc" id="sefach" data-cat="id" data-k="ספח תעודת זהות תז ת&quot;ז דיגיטלי מצב משפחתי ילדים">
+  <section class="grp">
+    <h2 class="grp-h">כתבי הסמכה</h2>
+    <div class="sign-cta">
+      <div><b>✍️ כתב הסמכה ליועץ משכנתאות</b><p>חתימה דיגיטלית על כתבי ההסמכה לכל הבנקים, בלי להדפיס ולסרוק.</p></div>
+      <a class="btn btn-link" href="/hasmacha/">לחתימה דיגיטלית ←</a>
+    </div>
+  </section>
+
+  <section class="grp">
+    <h2 class="grp-h">אישורי רו"ח</h2>
+    <!-- 11. אישור רו"ח -->
+    <article class="doc" id="roch" data-k="אישור רואה חשבון רו&quot;ח רוח עצמאי עוסק מורשה עוסק פטור שכיר בעל שליטה חברה בעמ נוסח אחיד הכנסות">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">זיהוי</span><h2>ספח תעודת זהות דיגיטלי</h2><div class="sub">מיידי וללא עלות, מהאזור האישי הממשלתי</div></div>
+        <div class="ttl"><h3>אישור רו"ח לעצמאי או לשכיר בעל שליטה</h3><div class="sub">נוסח אחיד שרואה החשבון ממלא וחותם</div></div>
+        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
+      </div>
+      <div class="doc-body">
+        <ol>
+          <li>הורידו את הנוסח שמתאים לכם: לעצמאי (עוסק מורשה או פטור), או לשכיר בעל שליטה בחברה בע"מ.</li>
+          <li>העבירו את הקובץ לרואה החשבון שלכם.</li>
+          <li>רואה החשבון ממלא את הנתונים, מדפיס על נייר המשרד וחותם.</li>
+        </ol>
+        <div class="tip"><b>💡 טיפ:</b> בכל קובץ יש שתי גרסאות: אחת לשנה שהדוח עליה כבר הוגש (או בוקר), ואחת לשנה שעדיין לא. רואה החשבון ימלא את הגרסה המתאימה.</div>
+        <div class="links">
+          <a class="btn btn-link btn-small" href="/mismachim-mashkanta/files/ishur-roch-atzmai.docx" download="אישור רו&quot;ח לעצמאי.docx">⬇ אישור רו"ח לעצמאי</a>
+          <a class="btn btn-link btn-small" href="/mismachim-mashkanta/files/ishur-roch-baal-shlita.docx" download="אישור רו&quot;ח לשכיר בעל שליטה.docx">⬇ אישור רו"ח לשכיר בעל שליטה</a>
+          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="grp">
+    <h2 class="grp-h">זיהוי</h2>
+    <!-- 1. ספח -->
+    <article class="doc" id="sefach" data-k="ספח תעודת זהות תז ת&quot;ז דיגיטלי מצב משפחתי ילדים">
+      <div class="doc-head">
+        <div class="ttl"><h3>ספח תעודת זהות דיגיטלי</h3><div class="sub">מיידי וללא עלות, מהאזור האישי הממשלתי</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -399,11 +416,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
+  </section>
 
+  <section class="grp">
+    <h2 class="grp-h">זכאות</h2>
     <!-- 2. תעודת זכאות -->
-    <article class="doc" id="zakaut" data-cat="elig" data-k="תעודת זכאות משרד הבינוי והשיכון חסרי דירה משכנתא מועדפת">
+    <article class="doc" id="zakaut" data-k="תעודת זכאות משרד הבינוי והשיכון חסרי דירה משכנתא מועדפת">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">זכאות</span><h2>תעודת זכאות של משרד הבינוי והשיכון</h2><div class="sub">לחסרי דירה. מוציאים בסניף הבנק למשכנתאות</div></div>
+        <div class="ttl"><h3>תעודת זכאות של משרד הבינוי והשיכון</h3><div class="sub">לחסרי דירה. מוציאים בסניף הבנק למשכנתאות</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -416,11 +436,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
-
     <!-- 3. תצהיר אחים -->
-    <article class="doc" id="achim" data-cat="elig" data-k="תצהיר אחים אחיות זכאות ניקוד טופס">
+    <article class="doc" id="achim" data-k="תצהיר אחים אחיות זכאות ניקוד טופס">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">זכאות</span><h2>תצהיר אחים</h2><div class="sub">טופס להורדה, ממלאים וחותמים</div></div>
+        <div class="ttl"><h3>תצהיר אחים</h3><div class="sub">טופס להורדה, ממלאים וחותמים</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -435,11 +454,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
-
     <!-- 4. צבא -->
-    <article class="doc" id="tzava" data-cat="elig" data-k="שירות צבאי צהל צה&quot;ל טופס 830 היסטוריית שירות שחרור">
+    <article class="doc" id="tzava" data-k="שירות צבאי צהל צה&quot;ל טופס 830 היסטוריית שירות שחרור">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">זכאות</span><h2>אישור שירות צבאי (טופס 830)</h2><div class="sub">מאתר האישורים של צה"ל</div></div>
+        <div class="ttl"><h3>אישור שירות צבאי (טופס 830)</h3><div class="sub">מאתר האישורים של צה"ל</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -451,11 +469,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
-
     <!-- 5. שירות לאומי -->
-    <article class="doc" id="leumi" data-cat="elig" data-k="שירות לאומי אזרחי אישור סיום שירות">
+    <article class="doc" id="leumi" data-k="שירות לאומי אזרחי אישור סיום שירות">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">זכאות</span><h2>אישור סיום שירות לאומי</h2><div class="sub">במקום אישור שירות צבאי, למי ששירת בשירות לאומי</div></div>
+        <div class="ttl"><h3>אישור סיום שירות לאומי</h3><div class="sub">במקום אישור שירות צבאי, למי ששירת בשירות לאומי</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -466,11 +483,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
+  </section>
 
+  <section class="grp">
+    <h2 class="grp-h">רישום הנכס</h2>
     <!-- 6. רישום זכויות -->
-    <article class="doc" id="zchuyot" data-cat="prop" data-k="נסח טאבו רישום מקרקעין רמי רמ&quot;י מינהל אישור זכויות חברה משכנת התיישבות הסתדרות ציונית טופס 7 7א מנהל אזרחי יהודה ושומרון טאבו ירדני אריאל גוש חלקה">
+    <article class="doc" id="zchuyot" data-k="נסח טאבו רישום מקרקעין רמי רמ&quot;י מינהל אישור זכויות חברה משכנת התיישבות הסתדרות ציונית טופס 7 7א מנהל אזרחי יהודה ושומרון טאבו ירדני אריאל גוש חלקה">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">רישום הנכס</span><h2>נסח טאבו או אישור זכויות בנכס</h2><div class="sub">תלוי איפה הנכס רשום: טאבו, רמ"י, התיישבות, מנהל אזרחי או אריאל</div></div>
+        <div class="ttl"><h3>נסח טאבו או אישור זכויות בנכס</h3><div class="sub">תלוי איפה הנכס רשום: טאבו, רמ"י, התיישבות, מנהל אזרחי או אריאל</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -534,11 +554,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         <div class="links"><button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button></div>
       </div>
     </article>
-
     <!-- 7. תשריט -->
-    <article class="doc" id="tashrit" data-cat="prop" data-k="תשריט בית משותף שמאי שמאות מפה תת חלקה">
+    <article class="doc" id="tashrit" data-k="תשריט בית משותף שמאי שמאות מפה תת חלקה">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">רישום הנכס</span><h2>תשריט בית משותף</h2><div class="sub">בדרך כלל השמאי מבקש אותו</div></div>
+        <div class="ttl"><h3>תשריט בית משותף</h3><div class="sub">בדרך כלל השמאי מבקש אותו</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -549,11 +568,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
+  </section>
 
+  <section class="grp">
+    <h2 class="grp-h">דוחות ובדיקות</h2>
     <!-- 8. משכונות -->
-    <article class="doc" id="mashkonot" data-cat="check" data-k="רשם המשכונות עיון משכון שעבוד דוח עיון">
+    <article class="doc" id="mashkonot" data-k="רשם המשכונות עיון משכון שעבוד דוח עיון">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>עיון ברשם המשכונות</h2><div class="sub">בדיקה שאין שעבודים פעילים על שם הלווים</div></div>
+        <div class="ttl"><h3>עיון ברשם המשכונות</h3><div class="sub">בדיקה שאין שעבודים פעילים על שם הלווים</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -567,11 +589,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
-
     <!-- 9. ריכוז נתונים -->
-    <article class="doc" id="ashrai" data-cat="check" data-k="דוח ריכוז נתונים אשראי מאגר נתוני אשראי בנק ישראל דוח אשראי מלא BDI">
+    <article class="doc" id="ashrai" data-k="דוח ריכוז נתונים אשראי מאגר נתוני אשראי בנק ישראל דוח אשראי מלא BDI">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">דוחות ובדיקות</span><h2>דוח ריכוז נתונים (מאגר נתוני האשראי)</h2><div class="sub">חינם, מגיע למייל תוך כמה דקות</div></div>
+        <div class="ttl"><h3>דוח ריכוז נתונים (מאגר נתוני האשראי)</h3><div class="sub">חינם, מגיע למייל תוך כמה דקות</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -589,11 +610,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         </div>
       </div>
     </article>
+  </section>
 
+  <section class="grp">
+    <h2 class="grp-h">דוחות יתרות לסילוק משכנתא</h2>
     <!-- 10. יתרות לסילוק -->
-    <article class="doc" id="yitrot" data-cat="refi" data-k="דוח יתרות לסילוק יתרה לסילוק מיחזור משכנתא אישור יתרות פירעון מוקדם בנק לאומי פועלים מזרחי טפחות דיסקונט בינלאומי מסד פאגי אוצר החייל ירושלים">
+    <article class="doc" id="yitrot" data-k="דוח יתרות לסילוק יתרה לסילוק מיחזור משכנתא אישור יתרות פירעון מוקדם בנק לאומי פועלים מזרחי טפחות דיסקונט בינלאומי מסד פאגי אוצר החייל ירושלים">
       <div class="doc-head">
-        <div class="ttl"><span class="cat">מיחזור</span><h2>דוח יתרות לסילוק</h2><div class="sub">למיחזור משכנתא. מורידים מאתר הבנק שבו המשכנתא הנוכחית</div></div>
+        <div class="ttl"><h3>דוח יתרות לסילוק</h3><div class="sub">למיחזור משכנתא. מורידים מאתר הבנק שבו המשכנתא הנוכחית</div></div>
         <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
       </div>
       <div class="doc-body">
@@ -608,31 +632,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
           <button type="button" data-bank="jerusalem" aria-expanded="false"><img src="/bedikat-michzur/logos/jerusalem.png?v=1" alt="" width="60" height="30"><span><b>בנק ירושלים</b>פירוט סילוקית בתיק</span></button>
           <div class="bank-how" id="bank-how" aria-live="polite" hidden></div>
         </div>
-        <div class="tip"><b>💡 טיפ:</b> שמרו את הקובץ כמו שהוא, כ-PDF מקורי מאתר הבנק. צילום מסך או סריקה פחות טובים לבדיקה. ויש לכם כבר את הדוח? אפשר להעלות אותו ל<a href="/bedikat-michzur/">בדיקת מיחזור אוטומטית</a>.</div>
         <div class="links"><button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button></div>
       </div>
     </article>
-
-    <!-- 11. אישור רו"ח -->
-    <article class="doc" id="roch" data-cat="income" data-k="אישור רואה חשבון רו&quot;ח רוח עצמאי עוסק מורשה עוסק פטור שכיר בעל שליטה חברה בעמ נוסח אחיד הכנסות">
-      <div class="doc-head">
-        <div class="ttl"><span class="cat">הכנסות</span><h2>אישור רו"ח לעצמאי או לשכיר בעל שליטה</h2><div class="sub">נוסח אחיד שרואה החשבון ממלא וחותם</div></div>
-        <button type="button" class="toggle" aria-expanded="false" aria-label="פתיחת ההנחיות">▾</button>
-      </div>
-      <div class="doc-body">
-        <ol>
-          <li>הורידו את הנוסח שמתאים לכם: לעצמאי (עוסק מורשה או פטור), או לשכיר בעל שליטה בחברה בע"מ.</li>
-          <li>העבירו את הקובץ לרואה החשבון שלכם.</li>
-          <li>רואה החשבון ממלא את הנתונים, מדפיס על נייר המשרד וחותם.</li>
-        </ol>
-        <div class="tip"><b>💡 טיפ:</b> בכל קובץ יש שתי גרסאות: אחת לשנה שהדוח עליה כבר הוגש (או בוקר), ואחת לשנה שעדיין לא. רואה החשבון ימלא את הגרסה המתאימה.</div>
-        <div class="links">
-          <a class="btn btn-link btn-small" href="/mismachim-mashkanta/files/ishur-roch-atzmai.docx" download="אישור רו&quot;ח לעצמאי.docx">⬇ אישור רו"ח לעצמאי</a>
-          <a class="btn btn-link btn-small" href="/mismachim-mashkanta/files/ishur-roch-baal-shlita.docx" download="אישור רו&quot;ח לשכיר בעל שליטה.docx">⬇ אישור רו"ח לשכיר בעל שליטה</a>
-          <button type="button" class="copy-link">🔗 העתקת קישור לסעיף</button>
-        </div>
-      </div>
-    </article>
+  </section>
 
   </div>
 
@@ -745,7 +748,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   });
 
   /* filter + search */
-  var cat = 'all';
   function norm(s){ return (s || '').replace(/["'״׳]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function apply(){
     var q = norm($('q').value);
@@ -754,25 +756,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     var shown = 0;
     docs.forEach(function(d){
       var hay = norm(d.dataset.k + ' ' + d.textContent);
-      var ok = (cat === 'all' || d.dataset.cat === cat) && words.every(function(w){ return hay.indexOf(w) >= 0; });
+      var ok = words.every(function(w){ return hay.indexOf(w) >= 0; });
       d.hidden = !ok; if (ok) shown++;
       if (q && ok) setOpen(d, true);
     });
+    document.querySelectorAll('.grp').forEach(function(g){
+      var ds = g.querySelectorAll('.doc');
+      g.hidden = !!q && (!ds.length || Array.prototype.every.call(ds, function(d){ return d.hidden; }));
+    });
     $('empty').classList.toggle('show', shown === 0);
   }
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  chips.forEach(function(c){
-    var cnt = c.dataset.cat === 'all' ? docs.length : docs.filter(function(d){ return d.dataset.cat === c.dataset.cat; }).length;
-    c.insertAdjacentHTML('beforeend', '<span class="n">' + cnt + '</span>');
-    c.addEventListener('click', function(){
-      cat = c.dataset.cat;
-      chips.forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
-      apply();
-    });
-  });
   $('q').addEventListener('input', apply);
   $('q-clear').addEventListener('click', function(){ $('q').value = ''; apply(); $('q').focus(); });
-  $('show-all').addEventListener('click', function(){ $('q').value = ''; cat = 'all'; chips.forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat === 'all' ? 'true' : 'false'); }); apply(); });
+  $('show-all').addEventListener('click', function(){ $('q').value = ''; apply(); });
 
   /* registry tabs */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
