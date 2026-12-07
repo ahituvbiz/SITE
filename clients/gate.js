@@ -1,6 +1,6 @@
 // gate.js — v19 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
 // v18 (6.10.26): כניסה עמידה מול Apps Script — בקשות מקבילות (hedging), ניסיונות חוזרים והודעת "השרת איטי" (ראו fetchAuth)
-// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל, והודגש "במעמד עצמאי" עם הערה שאין צורך בתיק עצמאי ברשויות המס
+// v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל, והודגש "במעמד עצמאי" עם הערה שאין צורך בתיק עצמאי ברשויות המס; הכותרת שונתה ל"שלח לחמך על פני המים" עם כותרת משנה (שם הפריט בתפריט נשאר)
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDTXhB6W_xNLW644t7hdzjGmMtU_7rsLoVNTxD9B_9No5OJ-QW3hXdzkutSxuYSI46/exec';
 const AUTH_TOKEN      = 'pensya-ira-2024';
@@ -600,7 +600,8 @@ var CHILD_SAVINGS_SECTION = { tagName: 'חיסכון לכל ילד', html: CHILD
 var GEMEL_TIP_HTML =
   '<div class="content-hero"><div class="container">' +
   '<div class="eyebrow">אזור לקוחות · טיפ ללקוחות תכנון פיננסי</div>' +
-  '<h1>טיפ שיכול להיות שווה לכם המון כסף</h1>' +
+  '<h1>שלח לחמך על פני המים</h1>' +
+  '<p style="font-size:17px;font-weight:500;opacity:.9;margin:6px 0 2px;line-height:1.6;">פעולה קטנה היום, שעשויה להיות שווה לכם הרבה מאוד כסף בעתיד</p>' +
   '</div></div>' +
   '<div style="background:var(--bg-cream,#F8F6F3);padding:40px 0 60px;">' +
   '<div class="container">' +
