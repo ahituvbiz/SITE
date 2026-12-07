@@ -675,7 +675,7 @@ var GEMEL_TIP_HTML =
     'אם תפתחו היום קופה כזו, ואם בעתיד (לאחר פתיחת הקופה) תוכר נכות לאחד מאלו המופיעים בתרשים, ' +
     'תוכלו להפקיד כל סכום לקופה ולמשוך אותו <strong>ללא מס רווחי הון, בכל עת!</strong></p>' +
     '<div class="gt-fd">' +
-    '<div class="gt-fd-title">נכות צמיתה או מצב סיעודי אצל אחד מאלה עשויים לזכות אותך</div>' +
+    '<div class="gt-fd-title">נכות צמיתה בשיעור של 75% ומעלה אצל אחד מאלה עשויה לזכות אותך בפטור ממס במשיכת כספי תגמולים</div>' +
     '<div class="gt-fd-tree">' +
     '<div class="gt-fd-gen"><span class="gt-fd-main">סב / סבתא</span><span class="gt-fd-plus">+</span><span class="gt-fd-spouse">בן/ת זוג</span></div>' +
     '<div class="gt-fd-link"></div>' +
