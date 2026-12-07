@@ -1,6 +1,7 @@
-// gate.js — v19 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
+// gate.js — v20 | tag-based personalized content + insurance / donations / child-savings tabs + pension & savings calculators (#11)
 // v18 (6.10.26): כניסה עמידה מול Apps Script — בקשות מקבילות (hedging), ניסיונות חוזרים והודעת "השרת איטי" (ראו fetchAuth)
 // v19 (7.12.26): פריט תפריט "טיפ ששווה המון כסף" (קופת גמל פנסיונית במעמד עצמאי) לבעלי תגית תכנון פיננסי (#11) בלבד (ראו GEMEL_TIP_SECTION); באותו יום נוסף כרטיס "איך פותחים את הקופה?" עם קישור לפתיחת קופה במגדל, והודגש "במעמד עצמאי" עם הערה שאין צורך בתיק עצמאי ברשויות המס; הכותרת שונתה ל"שלח לחמך על פני המים" עם כותרת משנה, ומאוחר יותר באותו יום גם שם הפריט בתפריט
+// v20 (7.12.26): פריט "זהירות הונאת ביטוח" (FRAUD_SECTION), ו"שלח לחמך על פני המים" נפתח לכל הלקוחות (לא רק #11)
 
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDTXhB6W_xNLW644t7hdzjGmMtU_7rsLoVNTxD9B_9No5OJ-QW3hXdzkutSxuYSI46/exec';
 const AUTH_TOKEN      = 'pensya-ira-2024';
@@ -24,7 +25,8 @@ var TAB_DATES = {
   'תיק השקעות':      '12.7.2026',
   'זיכוי על תרומות': '12.7.2026',
   'חיסכון לכל ילד':  '21.7.2026',
-  'שלח לחמך על פני המים': '7.12.2026'
+  'שלח לחמך על פני המים': '7.12.2026',
+  'זהירות הונאת ביטוח': '7.12.2026'
 };
 // ברירת מחדל ללשונית שלא מופיעה במפה למעלה
 var DEFAULT_TAB_UPDATED = '12.7.2026';
@@ -599,7 +601,7 @@ var CHILD_SAVINGS_SECTION = { tagName: 'חיסכון לכל ילד', html: CHILD
 // התרשים המשפחתי בנוי ב-HTML (אותו תרשים שהיה בדף הנכות שהוסר), לא כתמונה.
 var GEMEL_TIP_HTML =
   '<div class="content-hero"><div class="container">' +
-  '<div class="eyebrow">אזור לקוחות · טיפ ללקוחות תכנון פיננסי</div>' +
+  '<div class="eyebrow">אזור לקוחות · טיפ</div>' +
   '<h1>שלח לחמך על פני המים</h1>' +
   '<p style="font-size:17px;font-weight:500;opacity:.9;margin:6px 0 2px;line-height:1.6;">פעולה קטנה היום, שעשויה להיות שווה לכם הרבה מאוד כסף בעתיד</p>' +
   '</div></div>' +
@@ -699,6 +701,54 @@ var GEMEL_TIP_HTML =
 
 var GEMEL_TIP_SECTION = { tagName: 'שלח לחמך על פני המים', html: GEMEL_TIP_HTML };
 
+// ====== זהירות הונאת ביטוח ======
+// פריט תפריט לכל הלקוחות (7.12.26). התוכן מתוך המסמך "זהירות הונאה בביטוח". התמונות ב-/clients/files/platinum-*.jpg
+var FRAUD_HTML =
+  '<div class="content-hero"><div class="container">' +
+  '<div class="eyebrow">אזור לקוחות · אזהרה</div>' +
+  '<h1>זהירות: הונאת ביטוח</h1>' +
+  '</div></div>' +
+  '<div style="background:var(--bg-cream,#F8F6F3);padding:40px 0 60px;">' +
+  '<div class="container">' +
+  '<div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px;">' +
+
+    '<div style="background:#FBEEEA;border:1px solid #f1cfc7;border-right:6px solid var(--accent,#D74E3C);border-radius:10px;padding:22px 26px;font-size:17px;line-height:1.85;color:#333;">' +
+    'בחודשים האחרונים נתקלתי מקרוב בהונאה בתחום הביטוח.<br>' +
+    'אני לא מפרסם את זה בפומבי, מכיוון שאינני מעוניין להיתבע.' +
+    '</div>' +
+
+    '<div class="portfolio-card" style="padding:28px 32px;">' +
+    '<p style="margin:0 0 14px;font-size:15px;line-height:1.85;color:var(--text-secondary);">' +
+    'ישנן חברות שמתחזות לקופ"ח כללית ו/או לחברות ביטוח, ומוכרות לאנשים מבוגרים <strong>\'כתבי שירות\'</strong>, ' +
+    'תוך יצירת מצג שווא כאילו מדובר בביטוח, וכאילו הביטוח הוא מטעם קופת החולים.</p>' +
+    '<p style="margin:0;font-size:15px;line-height:1.85;color:var(--text-secondary);">' +
+    'החברה בה נתקלתי הציגה את עצמה מולי כמי שמחליפה את הביטוח הסיעודי שהראל ניהלה עבור חברי קופת חולים כללית. ' +
+    'בכדי להצליח להטעות, החברה בה נתקלתי קוראת לעצמה <strong>פלטינום</strong>, ולשירות <strong>פלטינום משלים</strong>.</p>' +
+    '<img src="/clients/files/platinum-charges.jpg" alt="פירוט חיובים בכרטיס אשראי: פלטינום רפואה משלימה בע&quot;מ, 496 ש&quot;ח בחודש" loading="lazy" ' +
+    'style="display:block;width:100%;height:auto;margin-top:20px;border:1px solid var(--border,#E4E1DC);border-radius:8px;">' +
+    '<div style="font-size:13px;color:var(--text-meta);margin-top:8px;text-align:center;">כך זה נראה בפירוט כרטיס האשראי</div>' +
+    '</div>' +
+
+    '<div style="background:#fff;border:2px solid var(--accent,#D74E3C);border-radius:12px;padding:24px 28px;">' +
+    '<p style="margin:0 0 12px;font-size:16px;line-height:1.85;color:var(--text);">' +
+    'החברה הזו ודומותיה מתמקדות באוכלוסייה המבוגרת, מכיוון שקל יותר להטעות את האוכלוסייה הזו.</p>' +
+    '<p style="margin:0;font-size:18px;line-height:1.8;font-weight:800;color:#B23A28;">' +
+    'אני ממליץ שתעברו עם הוריכם על פירוט כרטיסי האשראי, ותוודאו שלא מכרו להם את ההונאה הזו.</p>' +
+    '</div>' +
+
+    '<div class="portfolio-card" style="padding:28px 32px;">' +
+    '<p style="margin:0;font-size:15px;line-height:1.85;color:var(--text-secondary);">' +
+    'לאחר השיחה שלי עם החברה הזו גיליתי שהתפרסמה עליה כתבה, אבל זה כמובן לא מנע ממנה לנסות להמשיך לעשוק אנשים תמימים.</p>' +
+    '<img src="/clients/files/platinum-article.jpg" alt="כותרת כתבה ב-mako: מלכודת הפלטינום" loading="lazy" ' +
+    'style="display:block;width:100%;height:auto;margin-top:20px;border:1px solid var(--border,#E4E1DC);border-radius:8px;">' +
+    '<div style="font-size:13px;color:var(--text-meta);margin-top:8px;text-align:center;">mako, 19.5.2026</div>' +
+    '</div>' +
+
+  '</div>' +
+  '</div></div>';
+
+var FRAUD_SECTION = { tagName: 'זהירות הונאת ביטוח', html: FRAUD_HTML };
+
 // כשעוברים ללשונית — מבקשים מהדף המוטמע לדווח גובה מחדש (ה-iframe מודד נכון רק כשהוא גלוי)
 function pingActiveFrame(panelsDiv) {
   var frame = panelsDiv.querySelector('.tab-panel-active iframe');
@@ -758,7 +808,7 @@ function buildSections(data) {
   var hasTag11 = has(11);
 
   if (data.sections && data.sections.length > 0) {
-    var lead = hasTag11 ? [PENSION_CALC_SECTION, SAVINGS_CALC_SECTION, GEMEL_TIP_SECTION] : [];
+    var lead = (hasTag11 ? [PENSION_CALC_SECTION, SAVINGS_CALC_SECTION] : []).concat([GEMEL_TIP_SECTION, FRAUD_SECTION]);
     var extra = [buildInsuranceSection(hasTag11), DONATIONS_SECTION, CHILD_SAVINGS_SECTION];
     return Promise.resolve(lead.concat(data.sections).concat(extra));
   }
@@ -775,8 +825,9 @@ function buildSections(data) {
     // 1. הפנסיה שלי + החסכונות שלי — לבעלי תכנון פיננסי, הלשוניות הימניות ביותר
     if (hasTag11) { sections.push(PENSION_CALC_SECTION); sections.push(SAVINGS_CALC_SECTION); }
 
-    // 1א. שלח לחמך על פני המים (קופת גמל פנסיונית במעמד עצמאי): לבעלי תכנון פיננסי בלבד, מיד אחרי המחשבונים
-    if (hasTag11) sections.push(GEMEL_TIP_SECTION);
+    // 1א. שלח לחמך על פני המים + זהירות הונאת ביטוח: לכל הלקוחות (מ-7.12.26), מיד אחרי המחשבונים
+    sections.push(GEMEL_TIP_SECTION);
+    sections.push(FRAUD_SECTION);
 
     // 2. פנסיה והשתלמות — לכולם
     sections.push({
