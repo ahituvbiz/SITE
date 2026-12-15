@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>בדיקת זכאות להחזר מס לשכירים | אחיטוב</title>
-<meta name="description" content="שאלון קצר לשכירים, בלי הקלדת מספרים: אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. אחריו אפשר להעלות מסמכים ולקבל חישוב מדויק.">
+<meta name="description" content="שאלון קצר לשכירים, בלי הקלדת מספרים: אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. אחריו אפשר להעלות מסמכים ולקבל חישוב מדויק.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -335,8 +335,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
   <h1>בדיקת זכאות להחזר מס לשכירים</h1>
   <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
-  <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן שלכם, ונשלחות רק אם תבחרו בסוף לפתוח תיק לחישוב מדויק. לצורך סטטיסטיקה נשמר סיכום אנונימי של התוצאה בלבד: אילו עילות נמצאו ומה טווח הסכום.</p>
-  <p class="note" id="deadline" hidden>שנת המס 2020 נסגרת להגשה ב-31.12.2026, ולכן השאלון לא כולל אותה.</p>
+  <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן שלכם, ונשלחות רק אם תבחרו בסוף לפתוח תיק לחישוב מדויק. לצורך סטטיסטיקה נשמר סיכום אנונימי של התוצאה בלבד: אילו עילות נמצאו ומה טווח הסכום.</p>
+  <p class="warn" id="deadline" hidden><b>שנת המס 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. אם יש לכם עילה ב-2020, טפלו בה קודם.</p>
 
   <div id="app" aria-live="polite"></div>
   <noscript><p class="warn">השאלון פועל בדפדפן ודורש JavaScript.</p></noscript>
@@ -403,14 +403,17 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
 <script>
 /* מנוע ההערכה של שאלון החזר המס. קוד טהור, בלי DOM.
-   פרמטרים: מדרגות מס ושווי נקודת זיכוי לשנים 2021 עד 2025 (מקור: רשות המסים, לוחות עזר לחישוב מס הכנסה).
+   פרמטרים: מדרגות מס ושווי נקודת זיכוי לשנים 2020 עד 2025 (מקור: רשות המסים, לוחות עזר לחישוב מס הכנסה).
    זו הערכה לשאלון בלבד. החישוב המחייב נעשה מהמסמכים. */
 (function (root) {
   'use strict';
 
-  var YEARS = [2021, 2022, 2023, 2024, 2025];
+  var YEARS = [2020, 2021, 2022, 2023, 2024, 2025];
+  /* שנת 2020 נסגרת להגשה בסוף 2026 (חצות לפי שעון ישראל), ואז היא יוצאת מהרשימה. הפרמטרים שלה נשארים, לתיקים שכבר חושבו */
+  if (new Date().getTime() >= Date.UTC(2026, 11, 31, 22, 0)) YEARS.shift();
 
   var P = {
+    2020: { pv: 2628, br: [[75960, 0.10], [108960, 0.14], [174960, 0.20], [243120, 0.31], [505920, 0.35], [651600, 0.47], [Infinity, 0.50]] },
     2021: { pv: 2616, br: [[75480, 0.10], [108360, 0.14], [173880, 0.20], [241680, 0.31], [502920, 0.35], [647640, 0.47], [Infinity, 0.50]] },
     2022: { pv: 2676, br: [[77400, 0.10], [110880, 0.14], [178080, 0.20], [247440, 0.31], [514920, 0.35], [663240, 0.47], [Infinity, 0.50]] },
     2023: { pv: 2820, br: [[81480, 0.10], [116760, 0.14], [187440, 0.20], [260520, 0.31], [542160, 0.35], [698280, 0.47], [Infinity, 0.50]] },
@@ -534,8 +537,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   }
 
   /* ── חישוב מדויק מהמסמכים ── */
-  var PENS_CEIL = { 2021: 104400, 2022: 106800, 2023: 112800, 2024: 116400, 2025: 116400 };  /* הכנסה מזכה לעמית שכיר */
-  var DON_FLOOR = { 2021: 190, 2022: 190, 2023: 200, 2024: 207, 2025: 207 };
+  var PENS_CEIL = { 2020: 105600, 2021: 104400, 2022: 106800, 2023: 112800, 2024: 116400, 2025: 116400 };  /* הכנסה מזכה לעמית שכיר */
+  var DON_FLOOR = { 2020: 190, 2021: 190, 2022: 190, 2023: 200, 2024: 207, 2025: 207 };
 
   function sum(arr, k) { var t = 0; (arr || []).forEach(function (o) { t += Number(o[k]) || 0; }); return t; }
 
@@ -570,7 +573,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
      אותו מנוע של מחשבון השכר הלא מבוטח באתר (usSplit), למי שאין לו הכנסה מעסק, עם התקרות של כל שנה.
      MZ: תקרת הכנסה מזכה מעבודה, 47(א)(1). הכנסה נוספת 47(א)(5) = פי 2.5, תקרת הזיכוי לעמית מוטב 45א(ה) = פי 2.
      MOTAV: סף עמית מוטב, 16% מהשכר הממוצע השנתי. */
-  var MOTAV = { 2021: 20258, 2022: 20258, 2023: 22790, 2024: 24069, 2025: 24069 };
+  var MOTAV = { 2020: 20258, 2021: 20258, 2022: 20258, 2023: 22790, 2024: 24069, 2025: 24069 };
   var LIFE_SHARE = 0.05;
 
   function depScenario(y, b, track, rule) {
@@ -715,7 +718,9 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var y = {}; YEARS.forEach(function (yr) { var r = est.years[yr]; if (r.status === 'ok') y[yr] = [Math.round(r.low), Math.round(r.high)]; });
     return { lo: Math.round(est.low), hi: Math.round(est.high), y: y };
   }
-  if (new Date() < new Date(2027, 0, 1)) document.getElementById('deadline').hidden = false;
+  if (YEARS[0] === 2020) document.getElementById('deadline').hidden = false;
+  var YR_RANGE = YEARS[0] + ' עד ' + YEARS[YEARS.length - 1];
+  var COV_YEARS = [2020, 2021].filter(function (y) { return YEARS.indexOf(y) !== -1; });
 
   /* ── אפשרויות ── */
   var EXCL = [
@@ -740,7 +745,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   var MONTH_NAMES = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
   /* מצבים נוספים. inc: הכנסה שהחישוב שלה עדיין לא הופעל, ולכן השנה לא מחושבת */
   var OTHER = [
-    ['hisht', 'משיכה מקרן השתלמות לפני המועד', true],
+    ['hisht', 'משיכה מקרן השתלמות לפני המועד, שנוכה ממנה מס', true],
+    ['milgrant', 'מענק סיוע למשרתי מילואים מרשות המסים, לכם או לבן או בת הזוג', true],
     ['pitz', 'פיצויים, מענק פרישה או משיכה מקופת גמל', true],
     ['cap', 'רווחים או הפסדים בשוק ההון', true],
     ['rent', 'הכנסה משכר דירה', true],
@@ -753,8 +759,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     ['months', 'היו חודשים שלא עבדתי', 'בין עבודות, חל"ת, אחרי לידה, או עבודה שהתחילה או הסתיימה באמצע השנה'],
     ['multi', 'עבדתי אצל יותר ממעסיק אחד באותה שנה', 'במקביל, או אחד אחרי השני'],
     ['ni', 'קיבלתי תשלום מביטוח לאומי', 'דמי לידה, דמי אבטלה, מילואים או פגיעה בעבודה'],
-    ['degree', 'סיימתי תואר אקדמי או לימודי מקצוע', 'מ-2019 ואילך'],
-    ['army', 'השתחררתי משירות צבאי או לאומי', 'מ-2018 ואילך'],
+    ['degree', 'סיימתי תואר אקדמי או לימודי מקצוע', 'מ-2018 ואילך'],
+    ['army', 'השתחררתי משירות צבאי או לאומי', 'מ-2017 ואילך'],
     ['town', 'גרתי ביישוב שמזכה בהטבת מס', 'יישובי ספר ופריפריה שברשימת רשות המסים'],
     ['don', 'תרמתי לעמותות מוכרות', 'תרומות עם קבלה לפי סעיף 46, שלא נוכו בתלוש'],
     ['life', 'שילמתי ביטוח חיים באופן פרטי', 'כולל ביטוח חיים למשכנתא, שלא דרך המעסיק'],
@@ -769,7 +775,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     g: {},
     monthsYears: [], months: {},
     multiYears: [], multiMode: null, multiCoord: null,
-    niYears: [],
+    niYears: [], cov: null, covYears: [],
     degType: null, degYear: 2023, degEmp: null,
     armyYear: 2022, armyMonth: 6, armyFull: null, armyEmp: null,
     townYears: [], townEmp: null,
@@ -825,7 +831,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var any = S.excl.length && S.excl.indexOf('none') === -1;
     var h = '<section class="card"><h2>לפני שמתחילים</h2>' +
       '<p class="sub">בקשה להחזר מס בטופס המקוצר מתאימה לשכירים שאינם חייבים בדוח שנתי.</p>' +
-      q('האם אחד מאלה היה נכון לגביכם בשנים 2021 עד 2025?', chips('excl', EXCL, true), 'אפשר לסמן יותר מאחד');
+      q('האם אחד מאלה היה נכון לגביכם בשנים ' + YR_RANGE + '?', chips('excl', EXCL, true), 'אפשר לסמן יותר מאחד');
     if (any) {
       h += q('באילו שנים?', yearChips('exclYears')) +
         '<p class="note">בשנים האלה נדרש דוח שנתי מלא (טופס 1301), והשאלון לא מחשב אותן. שאר השנים ייבדקו כרגיל.</p>';
@@ -837,11 +843,11 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var h = '<section class="card"><h2>כמה פרטים</h2><p class="sub">הפרטים האלה קובעים את נקודות הזיכוי ואת מדרגת המס.</p>' +
       q('מין', chips('gender', [['m', 'גבר'], ['f', 'אישה']], false)) +
       q('שכר חודשי ברוטו טיפוסי, בשקלים', chips('salary', idxOpts(SAL), false), 'אם השכר השתנה בין השנים, בחרו את הטווח שהיה נכון רוב הזמן') +
-      q('ילדים שנולדו ב-2003 ואילך', chips('hasKids', [['no', 'אין'], ['yes', 'יש']], false));
+      q('ילדים שנולדו ב-2002 ואילך', chips('hasKids', [['no', 'אין'], ['yes', 'יש']], false));
     if (S.hasKids === 'yes') {
       h += '<div class="q"><div class="q-label">שנת הלידה של כל ילד</div><div class="row">';
       S.kids.forEach(function (b, i) {
-        h += '<div class="kid"><label>ילד ' + (i + 1) + sel('data-kid="' + i + '"', 2003, 2025, b) + '</label>' +
+        h += '<div class="kid"><label>ילד ' + (i + 1) + sel('data-kid="' + i + '"', 2002, 2025, b) + '</label>' +
           (S.kids.length > 1 ? '<button type="button" class="x" data-act="rmkid" data-arg="' + i + '" aria-label="הסרת ילד ' + (i + 1) + '">×</button>' : '') + '</div>';
       });
       h += '</div><button type="button" class="linkbtn" data-act="addkid">+ הוספת ילד</button></div>' +
@@ -868,9 +874,9 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       q('עשיתם תיאום מס?', chips('multiCoord', [['yes', 'כן'], ['no', 'לא'], ['unknown', 'לא זוכר/ת']], false));
     if (id === 'ni') return q('באילו שנים?', yearChips('niYears'));
     if (id === 'degree') return q('מה סיימתם?', chips('degType', [['ba', 'תואר ראשון'], ['ma', 'תואר שני'], ['prof', 'לימודי מקצוע']], false)) +
-      '<div class="q"><div class="row"><label>שנת סיום הלימודים' + sel('data-key="degYear"', 2019, 2025, S.degYear) + '</label></div></div>' +
+      '<div class="q"><div class="row"><label>שנת סיום הלימודים' + sel('data-key="degYear"', 2018, 2025, S.degYear) + '</label></div></div>' +
       q('האם המעסיק נתן את נקודת הזיכוי על הלימודים?', chips('degEmp', EMP, false));
-    if (id === 'army') return '<div class="q"><div class="row"><label>שנת השחרור' + sel('data-key="armyYear"', 2018, 2025, S.armyYear) + '</label>' +
+    if (id === 'army') return '<div class="q"><div class="row"><label>שנת השחרור' + sel('data-key="armyYear"', 2017, 2025, S.armyYear) + '</label>' +
       '<label>חודש השחרור' + selAsc('data-key="armyMonth"', 1, 12, S.armyMonth, MONTH_NAMES) + '</label></div></div>' +
       q('אורך השירות', chips('armyFull', [['full', 'מלא'], ['part', 'חלקי']], false), 'מלא: 23 חודשים לפחות לגבר, 22 חודשים לפחות לאישה') +
       q('האם המעסיק נתן את נקודות הזיכוי של חייל משוחרר?', chips('armyEmp', EMP, false));
@@ -882,7 +888,11 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   }
 
   function step3() {
-    var h = '<section class="card"><h2>מה קרה בשנים 2021 עד 2025</h2><p class="sub">סמנו כל מה שנכון לגביכם. מה שלא סומן לא ייבדק.</p>';
+    var h = '<section class="card"><h2>מה קרה בשנים ' + YR_RANGE + '</h2><p class="sub">סמנו כל מה שנכון לגביכם. מה שלא סומן לא ייבדק.</p>';
+    if (COV_YEARS.length) {
+      h += q('קיבלתם דמי אבטלה ב-' + COV_YEARS.join(' או ב-') + '?', chips('cov', [['no', 'לא'], ['yes', 'כן']], false), 'כולל חל"ת בתקופת הקורונה. דמי אבטלה חייבים במס, ולכן הם חלק מהחישוב');
+      if (S.cov === 'yes' && COV_YEARS.length > 1) h += q('באילו שנים?', chips('covYears', COV_YEARS.map(function (y) { return [y, y]; }), true, 'yrs'));
+    }
     GROUNDS.forEach(function (g) {
       var on = !!S.g[g[0]];
       h += '<div class="ground' + (on ? ' on' : '') + '">' +
@@ -896,6 +906,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     return h + navRow(true, 'הצגת התוצאה') + '</section>';
   }
 
+  /* שנים עם תשלום מביטוח לאומי: מה שסומן בעילה, ועוד דמי האבטלה של תקופת הקורונה */
+  function niAll() {
+    var a = S.g.ni ? S.niYears.slice() : [];
+    if (S.cov === 'yes') (COV_YEARS.length > 1 ? S.covYears : COV_YEARS).forEach(function (y) { if (a.indexOf(y) === -1) a.push(y); });
+    return a.filter(function (y) { return YEARS.indexOf(y) !== -1; }).sort();
+  }
   function otherIncome() { return OTHER.filter(function (o) { return o[2] && S.other.indexOf(o[0]) !== -1; }); }
   function otherBenefit() { return OTHER.filter(function (o) { return !o[2] && S.other.indexOf(o[0]) !== -1; }); }
 
@@ -911,7 +927,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       inp.months = {};
       S.monthsYears.forEach(function (y) { var m = S.months[y]; if (m !== undefined && m !== null) inp.months[y] = [MON[m][0], MON[m][1]]; });
     }
-    if (S.g.ni) inp.ni = S.niYears.slice();
+    if (niAll().length) inp.ni = niAll();
     if (S.g.degree && S.degType) inp.degree = { type: S.degType, year: S.degYear, emp: S.degEmp || 'unknown' };
     if (S.g.army && S.armyFull) inp.army = { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full', emp: S.armyEmp || 'unknown' };
     if (S.g.don && S.donAmt !== null && S.donYears.length) inp.don = { years: S.donYears.slice(), amt: [DON[S.donAmt][0], DON[S.donAmt][1]] };
@@ -939,7 +955,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   function fromDocs(y) {
     var d = [];
     if (S.g.multi && S.multiYears.indexOf(y) !== -1) d.push('כמה מעסיקים');
-    if (S.g.ni && S.niYears.indexOf(y) !== -1) d.push('ביטוח לאומי');
+    if (niAll().indexOf(y) !== -1) d.push('ביטוח לאומי');
     if (S.g.town && S.townYears.indexOf(y) !== -1) d.push('יישוב מזכה');
     if (S.g.pens && S.pensYears.indexOf(y) !== -1) d.push('הפקדות עצמאיות');
     return d;
@@ -958,7 +974,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.g.multi) {
       docs.push(['כמה מעסיקים באותה שנה', 'ההפרש תלוי במס שכל מעסיק ניכה בפועל']);
     }
-    if (S.g.ni) docs.push(['תשלומים מביטוח לאומי', 'תלוי בסכום ששולם ובמס שנוכה ממנו']);
+    if (niAll().length) docs.push(['תשלומים מביטוח לאומי', 'תלוי בסכום ששולם ובמס שנוכה ממנו']);
     if (S.g.town) docs.push(['יישוב מזכה', 'שיעור ההטבה והתקרה שונים מיישוב ליישוב']);
     if (S.g.pens) docs.push(['הפקדות עצמאיות לפנסיה, לגמל ולאובדן כושר עבודה', 'תלוי בתקרות ובמה שכבר הופקד דרך התלוש']);
     if (S.g.life) docs.push(['ביטוח חיים פרטי', 'הגבול העליון בטווח מניח זיכוי מלא של 25%, והוא תלוי בתקרות']);
@@ -992,6 +1008,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     h += '</div>';
     var gl = Object.keys(S.g).filter(function (k) { return S.g[k]; });
     if (S.hasKids === 'yes') gl.push('kids');
+    if (S.cov === 'yes') gl.push('cov');
     S.other.forEach(function (x) { gl.push('o_' + x); });
     sendStat({ kind: kind, lo: kind === 'range' ? Math.round(est.low) : 0, hi: kind === 'range' ? Math.round(est.high) : 0, years: okYears, g: gl });
 
@@ -1035,7 +1052,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     h += openHtml(est, inp) +
       '<div class="nav-row"><button type="button" class="btn btn-ghost" data-act="back">חזרה לשאלות</button>' +
       '<button type="button" class="btn btn-ghost" data-act="reset">מילוי מחדש</button></div>' +
-      '<p class="small-print">השאלון נותן הערכה כללית ואינו ייעוץ מס. החישוב נשען על מדרגות המס ונקודות הזיכוי לשנים 2021 עד 2025, ואינו כולל הפרשי הצמדה וריבית.</p>';
+      '<p class="small-print">השאלון נותן הערכה כללית ואינו ייעוץ מס. החישוב נשען על מדרגות המס ונקודות הזיכוי לשנים ' + YR_RANGE + ', ואינו כולל הפרשי הצמדה וריבית.</p>';
     return h;
   }
 
@@ -1077,7 +1094,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       gender: S.gender, custody: kids && S.custody === 'yes', kids: kids ? S.kids.slice() : [],
       degree: (S.g.degree && S.degType) ? { type: S.degType, year: S.degYear } : null,
       army: (S.g.army && S.armyFull) ? { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full' } : null,
-      multi: S.g.multi ? S.multiYears : [], ni: S.g.ni ? S.niYears : [], town: S.g.town ? S.townYears : [],
+      multi: S.g.multi ? S.multiYears : [], ni: niAll(), town: S.g.town ? S.townYears : [],
       don: S.g.don ? S.donYears : [], life: S.g.life ? S.lifeYears : [], pens: S.g.pens ? S.pensYears : [],
       other: S.other.slice(), married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
     };
@@ -1110,6 +1127,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       if (S.hasKids === 'yes' && !S.kidsEmp) return 'חסרה תשובה: האם המעסיק ידע על הילדים.';
     }
     if (S.step === 3) {
+      if (COV_YEARS.length && !S.cov) return 'חסרה תשובה: דמי אבטלה ב-' + COV_YEARS.join(' או ב-') + '.';
+      if (S.cov === 'yes' && COV_YEARS.length > 1 && !S.covYears.length) return 'סמנו באילו שנים קיבלתם דמי אבטלה.';
       if (S.g.months) {
         if (!S.monthsYears.length) return 'בסעיף החודשים שלא עבדתם חסרות השנים.';
         for (var i = 0; i < S.monthsYears.length; i++) { var m = S.months[S.monthsYears[i]]; if (m === undefined || m === null) return 'בסעיף החודשים שלא עבדתם חסר מספר החודשים לשנת ' + S.monthsYears[i] + '.'; }

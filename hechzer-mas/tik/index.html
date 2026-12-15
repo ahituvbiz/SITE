@@ -446,7 +446,7 @@ function confirmHtml(){
       h+='</tbody></table>';
     });
   });
-  h+='<label class="chk"><input type="checkbox" id="declare"><span>המסמכים שהעליתי כוללים את כל ההכנסות שלי'+(S.people.length>1?' ושל בן או בת הזוג':'')+' בשנים האלה: כל המעסיקים, קצבאות, ותשלומים מביטוח לאומי. אם חסרה הכנסה, החישוב יהיה שגוי, והגשה לפיו עלולה להסתיים בחוב.</span></label>'
+  h+='<label class="chk"><input type="checkbox" id="declare"><span>המסמכים שהעליתי כוללים את כל ההכנסות שלי'+(S.people.length>1?' ושל בן או בת הזוג':'')+' בשנים האלה: כל המעסיקים, קצבאות, תשלומים מביטוח לאומי, ומענקים שנוכה מהם מס, למשל מענק סיוע למשרתי מילואים. אם חסרה הכנסה, החישוב יהיה שגוי, והגשה לפיו עלולה להסתיים בחוב.</span></label>'
     +'<div class="it-err" id="cf-err"></div><div class="it-act"><button class="btn cta" id="do-confirm">אישור וחישוב</button></div></div>';
   return h;
 }
@@ -567,6 +567,7 @@ function render(){
   var cur=S.confirmed?(S.pay==='none'?3:4):(S.docsDone?2:1);
   fbSync();
   var h=stepsBar(cur)+betaBar();
+  if(S.years.indexOf(2020)!==-1&&new Date().getTime()<Date.UTC(2026,11,31,22,0)&&!(S.confirmed&&(!S.calc[2020]||S.calc[2020].verdict!=='refund'))) h+='<div class="box red"><b>שנת 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. '+(S.confirmed?'הגישו אותה ראשונה.':'העלו קודם את המסמכים של 2020.')+'</div>';
   if(S.confirmed) h+=resultHtml();
   else { if(S.docsDone) h+=confirmHtml(); h+=docsHtml(); }
   $('app').innerHTML=h+fbHtml();
