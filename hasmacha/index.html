@@ -326,7 +326,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <div class="wrap">
 
   <h1>חתימה על כתב הסמכה ליועץ משכנתאות</h1>
-  <p class="page-updated">עודכן: 6 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
   <p class="lede">כדי שאוכל לפנות לבנקים בשמכם, כל בנק מבקש כתב הסמכה חתום. ממלאים כאן את הפרטים פעם אחת וחותמים, ונוצר כתב הסמכה חתום לכל בנק שבחרתם. המסמכים מגיעים אליי ישירות.</p>
 
   <form id="f" novalidate autocomplete="on">
@@ -424,6 +424,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 </footer>
 
 <script>
+window.TIK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbypRbo4TarJbw-htILijkyFTAG-8gGsyHwkhipK7p2DITryZxOARsZya8_TFgzkXA/exec';
 window.HASMACHA_ENDPOINT = 'https://script.google.com/macros/s/AKfycby7g8FQA8IxNOgCyIDWr7RRcnz1DIdMPPNiL9SP9f_Hvs1WHCbmQ7BcWo3YjIU3ZwHGLw/exec';
 </script>
 <script src="/hasmacha/hasmacha-fill.js?v=1"></script>
@@ -655,9 +656,21 @@ window.HASMACHA_ENDPOINT = 'https://script.google.com/macros/s/AKfycby7g8FQA8IxN
       var res = await fetch(window.HASMACHA_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
       var j = await res.json(); sent = !!(j && j.ok);
     } catch (err) { sent = false; }
+    /* הגעה מדף המסמכים האישי (/tik/): שומרים את כתבי ההסמכה גם בתיק הלקוח ומסמנים את הפריט */
+    var tq = new URLSearchParams(location.search), TT = tq.get('t'), TI = tq.get('i');
+    if (TT && TI) {
+      try {
+        var tp = function (o) { return fetch(window.TIK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); };
+        for (var q = 0; q < files.length; q++) {
+          var a1 = await tp({ a: 'init', t: TT, iid: TI, size: files[q].bytes.length, label: files[q].name });
+          if (a1 && a1.ok) await tp({ a: 'chunk', t: TT, sid: a1.sid, off: 0, b64: b64(files[q].bytes) });
+        }
+      } catch (err) {}
+    }
+    var back = TT ? '<p style="margin-top:14px"><a class="btn btn-primary" href="/tik/?t=' + encodeURIComponent(TT) + '">חזרה לדף המסמכים</a></p>' : '';
     go.disabled = false;
     if (sent) {
-      status('ok', '<h2>✓ המסמכים נחתמו ונשלחו</h2><p>קיבלתי את כתבי ההסמכה (' + files.length + '). אם תרצו לשמור עותק לעצמכם:</p>' + dl);
+      status('ok', '<h2>✓ המסמכים נחתמו ונשלחו</h2><p>קיבלתי את כתבי ההסמכה (' + files.length + '). אם תרצו לשמור עותק לעצמכם:</p>' + dl + back);
       $('f').style.display = 'none';
     } else {
       status('fail', '<h2>המסמכים נוצרו, אבל השליחה נכשלה</h2><p>הורידו את הקבצים ושלחו לי אותם <a href="' + WA + '" target="_blank" rel="noopener">בווצאפ</a>, או נסו לשלוח שוב.</p>' + dl
