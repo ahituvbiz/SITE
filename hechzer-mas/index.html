@@ -609,7 +609,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   /* המס הסופי אחרי החלוקה המיטבית של ההפקדה העצמאית בין ניכוי לזיכוי. b: salary, insured, uninsured, totalTaxable, empOwn, empDep, age50, lifePrem */
   function depositSplit(y, b, deposit, points, donCredit) {
     var motav = b.empDep + deposit >= MOTAV[y];
-    var cands = motav ? [depScenario(y, b, 'B', 'E'), depScenario(y, b, 'A', 'E')] : [depScenario(y, b, 'A', 'D')];
+    /* עמית מוטב: רק מסלול 47(ב1). כך מחשב גם הסימולטור של רשות המסים (נבדק 16.12.2026), ומסלול 5% של 47(ב) לא פתוח לו */
+    var cands = motav ? [depScenario(y, b, 'B', 'E')] : [depScenario(y, b, 'A', 'D')];
     var best = null, N = deposit > 0 ? 120 : 0, pv = P[y].pv;
     cands.forEach(function (s) {
       for (var i = 0; i <= N; i++) {
@@ -621,7 +622,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         var life = b.lifePrem ? Math.max(0, Math.min(b.lifePrem, s.lifeCap, s.credRoomIns - pIns)) : 0;
         var credits = 0.35 * (s.credEmp + pIns + pUn) + LIFE_RATE * life;
         var due = Math.max(0, bracketTax(y, Math.max(0, b.totalTaxable - ded)) - points * pv - credits - (donCredit || 0));
-        if (!best || due < best.due - 0.5) best = { due: due, ded: ded, credDep: pIns + pUn, life: life, credEmp: s.credEmp, track: s.track, motav: motav };
+        if (!best || due < best.due - 0.5) best = { due: due, rep: reported, ded: ded, credDep: pIns + pUn, life: life, credEmp: s.credEmp, track: s.track, motav: motav };
       }
     });
     return best;
@@ -648,7 +649,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       if (ip && !ip.max && ip.pts > tp.total + 0.3) flags.push({ k: 'emp_more', i: i, pts: Math.round(ip.pts * 100) / 100 });
     });
     return { income: income, withheld: withheld, points: tp.total, parts: tp.parts, pens: pens, don: don, donTotal: donTotal,
-      ded: sp.ded, credDep: 0.35 * sp.credDep, life: LIFE_RATE * sp.life, lifeElig: sp.life, indep: Number(p.indep) || 0, lifePrem: b.lifePrem,
+      ded: sp.ded, rep: sp.rep, credDep: 0.35 * sp.credDep, life: LIFE_RATE * sp.life, lifeElig: sp.life, indep: Number(p.indep) || 0, lifePrem: b.lifePrem,
       track: sp.track, motav: sp.motav, gross: gross, due: due, diff: withheld - due, flags: flags };
   }
 

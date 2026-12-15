@@ -493,7 +493,7 @@ function guideHtml(){
     h+='</div></details>';
   });
   h+='</li><li><b>מצרפים את המסמכים</b><p>לכל שנה מצרפים את הקבצים שהעליתם לכאן:</p>';
-  G.forEach(function(g){ h+='<details class="acc"><summary>שנת '+g.y+': '+g.attach.length+' מסמכים</summary><div><ul>'+g.attach.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul></div></details>'; });
+  G.forEach(function(g){ h+='<details class="acc"><summary>שנת '+g.y+': '+g.attach.length+' מסמכים</summary><div><ul>'+g.attach.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul>'+((g.extra||[]).length?'<p class="muted">ייתכן שתתבקשו לצרף גם:</p><ul>'+g.extra.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul>':'')+'</div></details>'; });
   h+='</li><li><b>מעדכנים חשבון בנק</b><p>ההחזר מועבר רק לחשבון על שמכם. מקלידים את פרטי החשבון מהאישור או מהצ\'ק שצירפתם: בנק, סניף ומספר חשבון.</p></li>';
   h+='<li><b>בודקים ומשדרים</b><ul><li>לפני השידור עוברים שוב על המספרים מול הטבלה שכאן.</li><li>אם המערכת מציגה חישוב, ההחזר אמור להיות קרוב לסכום שמופיע אצלנו. אם מופיע חוב, או סכום שונה מאוד, עוצרים ולא משדרים.</li><li>אחרי השידור שומרים את אישור ההגשה.</li></ul></li>';
   h+='<li><b>מה קורה אחר כך</b><p>פקיד השומה בודק את הבקשה, ולפעמים מבקש מסמך נוסף. בסיום מתקבלת הודעת שומה, באזור האישי ובדואר, וההחזר מועבר לחשבון הבנק עם הפרשי הצמדה וריבית.</p></li></ol>';
