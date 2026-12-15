@@ -76,6 +76,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .it-help { color:var(--text-2); font-size:15px; margin:4px 0 8px; }
 .it-msg { background:var(--negative-soft); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:15px; } .it.ok .it-msg { background:var(--positive-soft); }
 .it-q { background:var(--primary-soft); border-radius:8px; padding:12px 14px; margin:8px 0; } .it-q b { display:block; margin-bottom:10px; font-size:16px; } .qo { display:flex; flex-wrap:wrap; gap:8px; } .qo .btn { background:#fff; border:1px solid var(--primary); }
+/* הנחיות "איך משיגים את המסמך", נטענות מדף /mismachim-mashkanta/ */
+.how-t { font-size:15px; color:var(--primary); font-weight:600; text-decoration:none; padding:0; }
+.how { background:var(--bg-cream); border:1px solid var(--border); border-radius:10px; padding:4px 14px 14px; margin:6px 0 10px; font-size:15.5px; }
+.how[hidden], .how .panel[hidden], .how .bank-how[hidden] { display:none; }
+.how h3, .how h4 { font-size:16px; margin-top:14px; }
+.how p { margin-top:10px; } .how ol, .how ul { padding-inline-start:22px; margin-top:8px; } .how li { margin:4px 0; }
+.how .tip { margin-top:12px; background:var(--warning-soft); border-radius:10px; padding:10px 14px; font-size:15px; color:#6B5210; }
+.how .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+.how .links .btn { padding:7px 13px; font-size:14.5px; }
+.how .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.how .tab { border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font:inherit; font-size:14.5px; cursor:pointer; color:var(--text-1); }
+.how .tab[aria-selected="true"] { border-color:var(--primary); color:var(--primary); font-weight:600; box-shadow:inset 0 -2px 0 var(--cta); }
+.how .panel { margin-top:10px; }
+.how .banks { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 12px; margin-top:12px; }
+.how .banks button { display:flex; align-items:center; gap:10px; padding:8px 10px 8px 28px; background:#fff; border:1px solid transparent; border-radius:8px; font:inherit; font-size:14.5px; color:var(--text-1); text-align:right; cursor:pointer; position:relative; }
+.how .banks button::after { content:'▾'; position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--primary); font-size:14px; }
+.how .banks button.on { border-color:var(--primary); } .how .banks button.on::after { content:'▴'; }
+.how .banks img { width:60px; height:30px; object-fit:contain; flex:none; } .how .banks b { display:block; color:var(--primary); }
+.how .bank-how { grid-column:1/-1; background:var(--primary-soft); border:1px solid var(--primary); border-radius:12px; padding:12px 16px; }
+.how .bh-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px; } .how .bh-head a { font-size:14px; font-weight:600; white-space:nowrap; }
+.how .ltr { direction:ltr; unicode-bidi:isolate; }
+.how-wa { font-size:14px; color:var(--text-2); }
 .it-in { display:block; width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; margin:8px 0 2px; background:#fff; }
 .it-ans { font-size:14px; color:var(--text-2); margin:2px 0 6px; }
 .it-files { list-style:none; font-size:14px; color:var(--text-2); margin:6px 0; } .it-files li::before { content:"📄 "; }
@@ -311,6 +333,31 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 var API='https://script.google.com/macros/s/AKfycbypRbo4TarJbw-htILijkyFTAG-8gGsyHwkhipK7p2DITryZxOARsZya8_TFgzkXA/exec';
 var T=new URLSearchParams(location.search).get('t')||'';
 var S=null, busy={}, qEdit={};
+/* ---- הנחיות "איך משיגים את המסמך": התוכן נקרא בזמן אמת מדף מרכז המסמכים, כדי שיהיה מקור אחד ----
+   המפתח: סוג המסמך בקטלוג. ids: מזהי הסעיפים (article.doc) בדף /mismachim-mashkanta/ */
+var HOWMAP={tz:{ids:['sefach'],label:'איך מוציאים ספח דיגיטלי?'},roeh:{ids:['roch'],label:'נוסח האישור לרואה החשבון'},zakaut:{ids:['zakaut']},ahim:{ids:['achim']},sherut:{ids:['tzava','leumi']},tabu:{ids:['zchuyot']},tashrit:{ids:['tashrit']},ashrai:{ids:['ashrai']},siluk:{ids:['yitrot']}};
+var DOCS_URL='/mismachim-mashkanta/', WA_HELP='https://wa.me/972527700599?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%90%D7%99%D7%AA%D7%9F%2C%20%D7%90%D7%A0%D7%99%20%D7%A6%D7%A8%D7%99%D7%9A%2F%D7%94%20%D7%A2%D7%96%D7%A8%D7%94%20%D7%91%D7%94%D7%95%D7%A6%D7%90%D7%AA%20%D7%9E%D7%A1%D7%9E%D7%9A%20%D7%9C%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90';
+var HOW=null, howP=null, howOpen={};
+function loadHow(){
+  if(!howP) howP=fetch(DOCS_URL).then(function(r){ if(!r.ok) throw new Error('docs '+r.status); return r.text(); }).then(function(t){
+    var d=new DOMParser().parseFromString(t,'text/html'), H={};
+    [].forEach.call(d.querySelectorAll('article.doc[id]'),function(a){
+      var b=a.querySelector('.doc-body'), h3=a.querySelector('h3'); if(!b) return;
+      [].forEach.call(b.querySelectorAll('.copy-link'),function(x){ x.parentNode.removeChild(x); });
+      [].forEach.call(b.querySelectorAll('a[href]'),function(x){ x.setAttribute('target','_blank'); x.setAttribute('rel','noopener'); });
+      H[a.id]={t:h3?h3.textContent:'',h:b.innerHTML};
+    });
+    try{ H._banks=JSON.parse(d.getElementById('banks-data').textContent); }catch(e){ H._banks=null; }
+    HOW=H;
+  }).catch(function(e){ console.warn('how-to not loaded',e); HOW=false; });
+  return howP;
+}
+function howHtml(it){
+  var m=HOWMAP[it.type], out='';
+  if(HOW) m.ids.forEach(function(id){ var a=HOW[id]; if(a) out+=(m.ids.length>1?'<h4>'+E(a.t)+'</h4>':'')+a.h; });
+  if(!out) out='<p>ההנחיות לא נטענו כרגע. <a href="'+DOCS_URL+'#'+m.ids[0]+'" target="_blank" rel="noopener">לפתיחת דף ההנחיות</a></p>';
+  return out+'<p class="how-wa">נתקעתם? <a href="'+WA_HELP+'" target="_blank" rel="noopener">כתבו לאיתן בווצאפ</a></p>';
+}
 var LBL={missing:'חסר',wait:'התקבל, בבדיקה',fix:'דורש תיקון',ok:'תקין'};
 function $(i){return document.getElementById(i);}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
@@ -330,10 +377,13 @@ async function load(){
   try{ var r=await fetch(API+'?a=file&t='+encodeURIComponent(T)); S=await r.json(); }catch(e){ S={ok:false}; }
   if(!S.ok){ $('list').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהלינק שגוי. אפשר לפנות לאיתן בטלפון 052-7700599.</p>'; return; }
   render();
+  if(S.items.some(function(i){return HOWMAP[i.type];})) loadHow(); // טעינה מוקדמת ברקע, כדי שההנחיות ייפתחו מיד
 }
 function itemHtml(it){
   var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+((it.opt&&it.st==='missing')?'לא חובה':LBL[c])+'</span></div>';
-  h+='<p class="it-help">'+E(it.help)+(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':'')+'</p>';
+  var hm=HOWMAP[it.type], ho=!!howOpen[it.iid];
+  h+='<p class="it-help">'+E(it.help)+(hm?' <button type="button" class="lnk how-t" data-how="'+it.iid+'" aria-expanded="'+ho+'">'+(hm.label||'איך משיגים את המסמך?')+' '+(ho?'▴':'▾')+'</button>':(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':''))+'</p>';
+  if(hm) h+='<div class="how" id="how-'+it.iid+'"'+(ho?'':' hidden')+'>'+(ho?howHtml(it):'')+'</div>';
   var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
   if(it.q&&!S.closed){
     if(needQ) h+='<div class="it-q"><b>'+E(it.q.t)+'</b><div class="qo">'+it.q.o.map(function(o){return '<button class="btn ghost" data-ans="'+it.iid+'" data-v="'+E(o[0])+'">'+E(o[1])+'</button>';}).join('')+'</div></div>';
@@ -487,6 +537,39 @@ document.addEventListener('click',async function(ev){
   u.busy(true); u.stat('מוחק...');
   try{ var r=await api({a:'replace',t:T,iid:iid}); busy[iid]=false; if(r.ok){ S=r; render(); } else load(); }
   catch(e){ busy[iid]=false; u.busy(false); u.err('הפעולה לא הצליחה, נסו שוב.'); }
+});
+/* ---- הנחיות: פתיחה וסגירה, לשוניות מרשם הנכס, בחירת בנק ---- */
+document.addEventListener('click',function(ev){
+  if(!ev.target.closest) return;
+  var t=ev.target.closest('[data-how]');
+  if(t){
+    var iid=t.getAttribute('data-how'), box=$('how-'+iid), it=S.items.filter(function(x){return x.iid===iid;})[0];
+    if(!box||!it) return;
+    howOpen[iid]=!howOpen[iid];
+    t.setAttribute('aria-expanded',howOpen[iid]?'true':'false'); t.textContent=t.textContent.replace(/[▾▴]$/,howOpen[iid]?'▴':'▾');
+    if(!howOpen[iid]){ box.hidden=true; return; }
+    box.hidden=false;
+    if(HOW===null){ box.innerHTML='<p>טוען...</p>'; }
+    loadHow().then(function(){ var b=$('how-'+iid); if(howOpen[iid]&&b) b.innerHTML=howHtml(it); });
+    return;
+  }
+  var tab=ev.target.closest('.how .tab');
+  if(tab){
+    var c=tab.closest('.how');
+    [].forEach.call(c.querySelectorAll('.tab'),function(x){ var on=x===tab, p=c.querySelector('[id="'+x.getAttribute('aria-controls')+'"]'); x.setAttribute('aria-selected',on?'true':'false'); if(p) p.hidden=!on; });
+    return;
+  }
+  var bb=ev.target.closest('.how .banks button[data-bank]');
+  if(bb){
+    var c2=bb.closest('.how'), box2=c2.querySelector('.bank-how'), was=bb.getAttribute('aria-expanded')==='true', B=HOW&&HOW._banks&&HOW._banks[bb.getAttribute('data-bank')];
+    [].forEach.call(c2.querySelectorAll('.banks button'),function(b){ b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
+    if(!box2) return;
+    if(was||!B){ box2.hidden=true; return; }
+    bb.setAttribute('aria-expanded','true'); bb.classList.add('on');
+    box2.innerHTML='<div class="bh-head"><b>איך מוציאים את הדוח ב'+E(B.name)+'</b><a href="'+E(B.site)+'" target="_blank" rel="noopener">לאתר הבנק ↗</a></div><ol>'
+      +B.steps.map(function(x){ return '<li>'+E(x).replace(/\*(\d{4})/g,'<span class="ltr">*$1</span>').replace(/(\d[\d-]{8,}\d)/g,'<span class="ltr">$1</span>')+'</li>'; }).join('')+'</ol>';
+    bb.insertAdjacentElement('afterend',box2); box2.hidden=false;
+  }
 });
 /* ---- שאלות לפריט: ת"ז ביומטרית? כמה מעסיקים? ---- */
 document.addEventListener('click',async function(ev){
