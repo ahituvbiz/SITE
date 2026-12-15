@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>בדיקת זכאות להחזר מס לשכירים | אחיטוב</title>
+<meta name="description" content="שאלון קצר לשכירים, בלי הקלדת מספרים: אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #007DA8;
+  --primary-soft: #E1F3FB;
+  --cta: #D74E3C;
+  --cta-hover: #B83E2E;
+  --text-1: #1A1A1A;
+  --text-2: #555555;
+  --text-meta: #999999;
+  --bg-white: #FFFFFF;
+  --bg-cream: #F8F6F2;
+  --border: #E5E7EB;
+  --positive: #5C8D5A;
+  --positive-soft: #D5E8D4;
+  --warning: #E8B450;
+  --warning-soft: #FFF2CC;
+  --wa: #25D366;
+  --s-xs: 8px;
+  --s-sm: 16px;
+  --s-md: 24px;
+  --s-lg: 32px;
+  --s-xl: 48px;
+  --radius-btn: 8px;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.08);
+  --max-width: 1200px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Heebo', system-ui, sans-serif; font-size: 17px; overflow-x: hidden; line-height: 1.6; color: var(--text-1); background: var(--bg-white); }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { max-width: 100%; display: block; }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--s-md); }
+h1, h2, h3 { line-height: 1.3; color: var(--text-1); }
+/* ── Header (זהה לשאר דפי האתר) ── */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: var(--s-md); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--primary); text-decoration: none !important; }
+.logo svg { width: 36px; height: 36px; }
+.logo .logo-sub { display: block; font-size: 12px; font-weight: 400; color: var(--text-2); }
+.nav { display: flex; align-items: center; gap: var(--s-md); }
+.nav a { color: var(--text-1); font-weight: 600; font-size: 15px; padding: 8px 4px; transition: color .15s; }
+.nav a:hover { color: var(--primary); text-decoration: none; }
+.nav a.active { color: var(--primary); border-bottom: 2px solid var(--cta); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--primary, #007DA8); border-radius: 2px; transition: all .25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+  .nav { display: none; position: fixed; top: 0; right: 0; width: min(280px, 85vw); height: 100vh; background: #fff; flex-direction: column; padding: 5rem 1.5rem 2rem; gap: 0; box-shadow: -4px 0 20px rgba(0,0,0,.15); z-index: 150; overflow-y: auto; }
+  .nav.open { display: flex; }
+  .nav a { padding: 1rem 0; border-bottom: 1px solid #E1F3FB; font-size: 1.05rem; }
+  .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 140; }
+  .nav-overlay.open { display: block; }
+}
+.header-search { position: relative; display: flex; align-items: center; }
+.header-search input { width: 220px; height: 40px; padding: 0 40px 0 16px; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; font-size: 14px; color: var(--text-1); background: var(--bg-cream); transition: all .15s; }
+.header-search input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,125,168,0.1); width: 260px; }
+.header-search input::placeholder { color: var(--text-meta); }
+.header-search-icon { position: absolute; left: 12px; pointer-events: none; color: var(--text-meta); display: flex; }
+.header-search-icon svg { width: 18px; height: 18px; }
+.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.12); max-height: 320px; overflow-y: auto; z-index: 10; display: none; }
+.search-results.open { display: block; }
+.search-results a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-1); font-size: 14px; text-decoration: none; }
+.search-results a:last-child { border-bottom: none; }
+.search-results a:hover { background: var(--bg-cream); text-decoration: none; }
+.search-results .no-results { padding: 16px; color: var(--text-meta); font-size: 14px; text-align: center; }
+@media (max-width: 900px) { .header-search { display: none; } }
+.skip-link { position: absolute; top: -48px; right: 0; left: 0; background: #007DA8; color: #fff !important; padding: 12px 20px; text-align: center; z-index: 99999; text-decoration: none; font-size: 16px; font-weight: 600; transition: top 0.2s ease; border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; outline: 3px solid #D74E3C; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; border-radius: 2px; }
+
+/* ── Page ── */
+.hm { background: var(--bg-cream); padding: var(--s-lg) 0 var(--s-xl); }
+.hm .wrap { max-width: 820px; margin: 0 auto; padding: 0 var(--s-md); }
+.hm h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 10px; }
+.hm .lede { font-size: 18px; color: var(--text-2); max-width: 720px; }
+.note { margin-top: 14px; background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.warn { margin-top: 14px; background: var(--warning-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: #6B5210; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-btn); font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background .15s, transform .15s; text-decoration: none !important; font-family: inherit; }
+.btn-cta { background: var(--cta); color: #fff; }
+.btn-cta:hover { background: var(--cta-hover); transform: translateY(-1px); }
+.btn-ghost { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn-ghost:hover { background: var(--primary-soft); }
+
+/* progress */
+.steps { display: flex; gap: 8px; margin: var(--s-md) 0 14px; padding: 0; list-style: none; }
+.steps li { flex: 1; font-size: 13.5px; color: var(--text-meta); padding-top: 8px; border-top: 4px solid var(--border); }
+.steps li.done { border-color: var(--primary); color: var(--text-2); }
+.steps li.cur { border-color: var(--cta); color: var(--text-1); font-weight: 600; }
+
+/* card + questions */
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 22px 24px; }
+.card h2 { font-size: 22px; margin-bottom: 4px; }
+.card .sub { color: var(--text-2); font-size: 15.5px; }
+.q { margin-top: 20px; }
+.q-label { font-weight: 600; font-size: 16.5px; }
+.hint { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font: inherit; font-size: 15.5px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-cream); color: var(--text-1); cursor: pointer; transition: background .12s, border-color .12s; }
+.chip:hover { border-color: var(--primary); }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.chips.yrs .chip { padding: 6px 12px; font-size: 15px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; margin-top: 8px; }
+.row label { font-size: 14.5px; color: var(--text-2); display: flex; flex-direction: column; gap: 4px; }
+select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-1); min-width: 96px; }
+.kid { display: flex; align-items: flex-end; gap: 8px; }
+.x { font: inherit; width: 34px; height: 38px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text-2); cursor: pointer; font-size: 17px; line-height: 1; }
+.x:hover { border-color: var(--cta); color: var(--cta); }
+.linkbtn { background: none; border: none; color: var(--primary); font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; padding: 6px 0; }
+.linkbtn:hover { text-decoration: underline; }
+
+/* grounds */
+.ground { border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; background: #fff; transition: border-color .15s; }
+.ground.on { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.g-head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: none; border: none; font: inherit; text-align: right; cursor: pointer; color: var(--text-1); }
+.g-box { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; }
+.ground.on .g-box { background: var(--primary); border-color: var(--primary); }
+.g-ttl { font-weight: 600; font-size: 16.5px; display: block; }
+.g-sub { font-size: 14px; color: var(--text-2); display: block; }
+.g-body { padding: 0 16px 16px 16px; border-top: 1px solid var(--border); }
+.g-body .q { margin-top: 14px; }
+.g-body .q-label { font-size: 15.5px; }
+.yr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
+.yr-line b { min-width: 44px; }
+.yr-line .chips { margin-top: 0; }
+
+.nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.err { margin-top: 14px; color: #C53030; font-weight: 600; font-size: 15.5px; }
+
+/* result */
+.res-top { background: #fff; border: 1px solid var(--primary); border-radius: var(--radius-card); padding: 24px; text-align: center; }
+.res-kicker { font-size: 15.5px; color: var(--text-2); }
+.res-big { font-size: clamp(30px, 6vw, 46px); font-weight: 700; color: var(--primary); line-height: 1.2; margin-top: 4px; }
+.res-after { font-size: 15.5px; color: var(--text-2); margin-top: 6px; }
+.res-sec { margin-top: var(--s-md); }
+.res-sec h2 { font-size: 20px; margin-bottom: 8px; padding-inline-start: 12px; border-inline-start: 4px solid var(--cta); line-height: 1.2; }
+.tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15.5px; }
+.tbl th, .tbl td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl th { background: var(--bg-cream); font-size: 14px; color: var(--text-2); font-weight: 600; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl .amt { font-weight: 700; white-space: nowrap; }
+.tbl .muted { color: var(--text-2); font-weight: 400; }
+.list { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px 12px 14px; }
+.list ul { padding-inline-start: 20px; }
+.list li { margin: 6px 0; font-size: 15.5px; }
+.list li span { color: var(--text-2); }
+.small-print { margin-top: 18px; font-size: 13.5px; color: var(--text-meta); }
+.next { margin-top: var(--s-md); background: var(--primary-soft); border-radius: var(--radius-card); padding: 18px 22px; }
+.next h2 { font-size: 19px; }
+.next p { font-size: 15.5px; margin-top: 4px; }
+
+@media (max-width: 640px) {
+  .hm { padding-top: var(--s-md); }
+  .card { padding: 18px 16px; }
+  .steps li { font-size: 12px; }
+  .tbl th, .tbl td { padding: 9px 10px; font-size: 14.5px; }
+  .nav-row .btn { flex: 1; justify-content: center; }
+}
+    .page-updated { font-size: 13px; color: #999999; margin-top: -8px; margin-bottom: 24px; }
+</style>
+<link rel="stylesheet" href="/site-chrome.css?v=3">
+<!--@CHROME:HEAD@-->
+<!-- זיהוי בעל האתר — חייב לרוץ לפני GA4 -->
+<script>
+(function(){
+  window.__pensyaOwner = false;
+  try{
+    var p = new URLSearchParams(location.search);
+    var d = p.get('draft'), n = p.get('notrack');
+    if(d==='1') localStorage.setItem('pensyaDraftMode','1');
+    if(d==='0') localStorage.removeItem('pensyaDraftMode');
+    if(n==='1') localStorage.setItem('pensyaNoTrack','1');
+    if(n==='0') localStorage.removeItem('pensyaNoTrack');
+    window.__pensyaOwner = localStorage.getItem('pensyaDraftMode')==='1'
+                        || localStorage.getItem('pensyaNoTrack')==='1';
+  }catch(e){}
+})();
+</script>
+<!-- Google Analytics 4 — לא נטען כלל עבור בעל האתר -->
+<script>
+(function(){
+  if(window.__pensyaOwner) return;
+  var s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-E3PV7TKMLP';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){dataLayer.push(arguments);};
+  gtag('js', new Date());
+  gtag('config', 'G-E3PV7TKMLP');
+})();
+</script>
+<!-- שלט טיוטא — מקור האמת הוא גיליון Google דרך Apps Script.
+     מוצג רק לבעל האתר (?draft=1), ורק אם הדף אינו מסומן כמוגה בגיליון. -->
+<script>
+(function(){
+  try{ if(localStorage.getItem('pensyaDraftMode')!=='1') return; }catch(e){ return; }
+
+  var API = 'https://script.google.com/macros/s/AKfycbyDN7sz74mDKmnvcL9dWH5NK2tpTH-99iwjlX8xt_18I9ME70xL9D2yIDpuayP3VS8/exec';
+  var TOKEN = 'pensya-proof-df67a53f804b7528';
+
+  function pathKey(){
+    var p = location.pathname.replace(/index\.html$/,'');
+    if(p.charAt(p.length-1) !== '/') p += '/';
+    return p;
+  }
+
+  function post(url, done){
+    // text/plain במכוון — מונע preflight של CORS, ש-Apps Script אינו מטפל בו
+    return fetch(API, {
+      method:'POST', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({token:TOKEN, url:url, done:done})
+    });
+  }
+
+  function render(){
+    var h = document.querySelector('header.header'); if(!h) return;
+    var key = pathKey();
+    var d = document.createElement('div');
+    d.id = 'pensya-draft-sign';
+    d.setAttribute('data-nosnippet','');
+    d.style.cssText = 'text-align:center;padding:12px 16px;background:#FFF8E6;border-bottom:2px solid #E8B450';
+    d.innerHTML =
+      '<img src="/design-assets/draft-sign.png" alt="" width="360" height="240"'+
+      ' style="max-width:min(360px,70vw);height:auto;display:block;margin:0 auto">'+
+      '<button type="button" id="pensya-mark-done" style="margin-top:10px;font:600 15px Heebo,sans-serif;'+
+      'background:#5C8D5A;color:#fff;border:0;border-radius:8px;padding:9px 20px;cursor:pointer">'+
+      '✓ סמן כמוגה</button>'+
+      '<div style="font:600 13px/1.5 Heebo,sans-serif;color:#7A5B00;margin-top:8px">'+
+      'סימון פנימי — לא גלוי לגולשים · הביקור הזה לא נספר ב-Analytics<br>'+
+      'כיבוי בכל הדפים: <code>?draft=0</code> · '+
+      '<a href="/proof/" style="color:#7A5B00">מעקב הגהה</a></div>';
+    h.insertAdjacentElement('afterend', d);
+
+    d.querySelector('#pensya-mark-done').addEventListener('click', function(){
+      var b = this;
+      b.disabled = true; b.textContent = 'שומר בגיליון…'; b.style.background = '#999';
+      function fail(msg){
+        b.disabled = false; b.style.background = '#C53030';
+        b.textContent = '✗ ' + msg;
+      }
+      post(key, true)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          // חובה לוודא שהשרת אישר — אחרת השלט ייעלם בלי שנשמר כלום
+          if(!j || !j.ok){
+            fail((j && /not found/.test(j.error||'')) ? 'הדף לא נמצא בגיליון — הרץ sync()' : 'השמירה נכשלה');
+            return;
+          }
+          d.style.transition = 'opacity .25s'; d.style.opacity = '0';
+          setTimeout(function(){ d.remove(); }, 250);
+        })
+        .catch(function(){ fail('השמירה נכשלה — נסה שוב'); });
+    });
+  }
+
+  fetch(API + '?token=' + encodeURIComponent(TOKEN), {redirect:'follow'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok) return;
+      var e = j.pages[pathKey()];
+      if(e && e.done) return;                  // כבר מוגה — אין שלט
+      if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', render);
+      } else { render(); }
+    })
+    .catch(function(){ /* אין רשת / ה-API נפל — לא מציגים שלט */ });
+})();
+</script>
+<!-- התנהגות ה-header המשותף (תפריט נייד) - מקור: site-chrome/site-chrome.js -->
+<script src="/site-chrome.js?v=1" defer></script>
+<!--@/CHROME:HEAD@-->
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header class="header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+      <img src="/design-assets/logo.svg" alt="אחיטוב תכנון פיננסי" width="63" height="44" class="logo-img">
+    </a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="/">בית</a>
+      <a href="/robyectivi/">🤖 רובייקטיבי</a>
+      <a href="/investment/ira/">IRA</a>
+      <a href="/services/">שירותים</a>
+      <a href="/tools/">מחשבונים</a>
+      <a href="/articles/">כדאי לדעת</a>
+      <a href="/about/">אודות</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-overlay" id="nav-overlay"></div>
+    <div class="header-search">
+      <input type="search" id="site-search" placeholder="חיפוש באתר..." aria-label="חיפוש באתר" autocomplete="off">
+      <span class="header-search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="hm">
+<div class="wrap">
+
+  <h1>בדיקת זכאות להחזר מס לשכירים</h1>
+  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
+  <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן שלכם ולא נשלחות לשום מקום.</p>
+  <p class="note" id="deadline" hidden>שנת המס 2020 נסגרת להגשה ב-31.12.2026, ולכן השאלון לא כולל אותה.</p>
+
+  <div id="app" aria-live="polite"></div>
+  <noscript><p class="warn">השאלון פועל בדפדפן ודורש JavaScript.</p></noscript>
+
+</div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="logo-footer" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+          <img src="/design-assets/logo-footer.svg" alt="אחיטוב תכנון פיננסי" width="60" height="42" class="logo-footer-img">
+          <span class="logo-obj">אובייקטיבי</span>
+        </a>
+        <p>איתן אחיטוב - יועץ פנסיוני בעל רישיון משרד האוצר. אסור לי לקבל עמלות מחברות הביטוח או הקרנות - ההכנסה היחידה היא שכר טרחה ישיר ושקוף מהלקוח.</p>
+      </div>
+      <div>
+        <h4>מוצרי השקעה</h4>
+        <ul>
+          <li><a href="/savings/">חיסכון והשקעות - כל המדריכים</a></li>
+          <li><a href="/investment/ira/">דף שירות IRA</a></li>
+          <li><a href="/investment/why-not-sp500/">למה לא רק S&amp;P 500</a></li>
+          <li><a href="/savings/keren-kaspit/">קרן כספית</a></li>
+          <li><a href="/savings/hisachon-layeled/">חיסכון לכל ילד</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>כדאי לדעת</h4>
+        <ul>
+          <li><a href="/savings/keren-hishtalmut/">קרן השתלמות</a></li>
+          <li><a href="/articles/lectures/">הרצאות מומלצות</a></li>
+          <li><a href="/about/license/">רישיון יועץ פנסיוני</a></li>
+          <li><a href="/about/advisor-vs-planner-vs-agent/">יועץ מול סוכן מול מתכנן</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>אודות</h4>
+        <ul>
+          <li><a href="/about/">אודות איתן אחיטוב</a></li>
+          <li><a href="/#contact">יצירת קשר</a></li>
+          <li><a href="https://wa.me/972527700599">וואטסאפ: 052-770-0599</a></li>
+          <li><a href="/clients/">אזור הלקוחות 🔒</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bottom">
+      <span>© 2026 אחיטוב תכנון פיננסי. כל הזכויות שמורות.</span>
+      <ul class="sf-social" aria-label="רשתות חברתיות">
+        <li class="sf-fb"><a href="https://www.facebook.com/profile.php?id=100002497065818" target="_blank" rel="noopener" aria-label="פייסבוק" title="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg></a></li>
+        <li class="sf-li"><a href="https://www.linkedin.com/in/eitan-ahituv/" target="_blank" rel="noopener" aria-label="לינקדאין" title="לינקדאין"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 22 11.1 22 14.24V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4V9z"/></svg></a></li>
+        <li class="sf-ig"><a href="https://www.instagram.com/ahituv.pensya/" target="_blank" rel="noopener" aria-label="אינסטגרם" title="אינסטגרם"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a></li>
+        <li class="sf-wa"><a href="https://whatsapp.com/channel/0029Vb7rZwECcW4iWMbmRn1D" target="_blank" rel="noopener" aria-label="ערוץ וואטסאפ" title="ערוץ וואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.82c2.16 0 4.19.84 5.72 2.37a8.03 8.03 0 0 1 2.37 5.72c0 4.46-3.63 8.09-8.09 8.09a8.2 8.2 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.19-.31a8.03 8.03 0 0 1-1.24-4.3c0-4.46 3.63-8.09 8.15-8.09zm4.5 10.13c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28z"/></svg></a></li>
+      </ul>
+      <span class="license-badge">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0L2 4v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V4l-8-4z"/></svg>
+        <a href="/about/license/">רישיון יועץ פנסיוני</a> · משרד האוצר
+      </span>
+    </div>
+    <div class="sf-disclaimer">המידע באתר זה הוא כללי בלבד ואינו מהווה ייעוץ פנסיוני אישי.</div>
+    <div class="sf-access"><a href="/accessibility/">הצהרת נגישות</a></div>
+  </div>
+</footer>
+
+<script>
+/* מנוע ההערכה של שאלון החזר המס. קוד טהור, בלי DOM.
+   פרמטרים: מדרגות מס ושווי נקודת זיכוי לשנים 2021 עד 2025 (מקור: רשות המסים, לוחות עזר לחישוב מס הכנסה).
+   זו הערכה לשאלון בלבד. החישוב המחייב נעשה מהמסמכים. */
+(function (root) {
+  'use strict';
+
+  var YEARS = [2021, 2022, 2023, 2024, 2025];
+
+  var P = {
+    2021: { pv: 2616, br: [[75480, 0.10], [108360, 0.14], [173880, 0.20], [241680, 0.31], [502920, 0.35], [647640, 0.47], [Infinity, 0.50]] },
+    2022: { pv: 2676, br: [[77400, 0.10], [110880, 0.14], [178080, 0.20], [247440, 0.31], [514920, 0.35], [663240, 0.47], [Infinity, 0.50]] },
+    2023: { pv: 2820, br: [[81480, 0.10], [116760, 0.14], [187440, 0.20], [260520, 0.31], [542160, 0.35], [698280, 0.47], [Infinity, 0.50]] },
+    2024: { pv: 2904, br: [[84120, 0.10], [120720, 0.14], [193800, 0.20], [269280, 0.31], [560280, 0.35], [721560, 0.47], [Infinity, 0.50]] },
+    2025: { pv: 2904, br: [[84120, 0.10], [120720, 0.14], [193800, 0.20], [269280, 0.31], [560280, 0.35], [721560, 0.47], [Infinity, 0.50]] }
+  };
+
+  var DONATION_RATE = 0.35;
+  var LIFE_RATE = 0.25;
+
+  function bracketTax(y, inc) {
+    var br = P[y].br, t = 0, prev = 0, i;
+    for (i = 0; i < br.length; i++) {
+      if (inc <= prev) break;
+      t += (Math.min(inc, br[i][0]) - prev) * br[i][1];
+      prev = br[i][0];
+    }
+    return t;
+  }
+
+  /* מס שנתי אחרי נקודות זיכוי וזיכויים, לא יורד מתחת לאפס */
+  function annualTax(y, inc, points, credits) {
+    return Math.max(0, bracketTax(y, inc) - points * P[y].pv - (credits || 0));
+  }
+
+  /* נקודות זיכוי לילד לפי גילו בשנת המס. custodial: אם, או הורה שהילד בחזקתו */
+  function kidPoints(y, birth, custodial) {
+    var a = y - birth;
+    if (a < 0 || a > 18) return 0;
+    if (a === 0) return y >= 2024 ? 2.5 : 1.5;
+    if (a === 1 || a === 2) return y >= 2024 ? 4.5 : 2.5;
+    if (a === 3) return y >= 2024 ? 3.5 : 2.5;
+    if (a === 4 || a === 5) return 2.5;
+    if (a <= 12) return custodial ? (y >= 2022 ? 2 : 1) : (y >= 2022 ? 1 : 0);
+    if (a <= 17) return custodial ? (y >= 2024 ? 2 : 1) : (y >= 2024 ? 1 : 0);
+    return custodial ? 0.5 : 0;
+  }
+
+  /* חייל משוחרר: 36 חודשים מהחודש שאחרי השחרור. שירות מלא 1/6 נקודה לחודש, חלקי 1/12 */
+  function armyPoints(y, a) {
+    if (!a) return 0;
+    var start = a.year * 12 + a.month;      /* a.month הוא 1 עד 12, ולכן זה החודש שאחרי השחרור */
+    var end = start + 36;
+    var n = Math.max(0, Math.min(end, y * 12 + 12) - Math.max(start, y * 12));
+    return n / (a.full ? 6 : 12);
+  }
+
+  /* תואר: מחזיר נקודות ודגל ודאות */
+  function degreePoints(y, d) {
+    if (!d) return { pts: 0, sure: true };
+    var f = d.year;
+    if (d.type === 'ba') {
+      if (f >= 2023) return { pts: (y >= f + 1 && y <= f + 3) ? 1 : 0, sure: true };
+      if (y === f + 1) return { pts: 1, sure: true };
+      if (f + 1 < YEARS[0] && y === f + 2) return { pts: 1, sure: false };  /* אפשר היה לבחור גם בשנה השנייה */
+      return { pts: 0, sure: true };
+    }
+    if (d.type === 'ma') {
+      if (f >= 2023) return { pts: (y >= f + 1 && y <= f + 2) ? 0.5 : 0, sure: true };
+      return { pts: y === f + 1 ? 0.5 : 0, sure: true };
+    }
+    /* לימודי מקצוע: חצי נקודה בשנה שאחרי הסיום, לא ודאי */
+    return { pts: y === f + 1 ? 0.5 : 0, sure: false };
+  }
+
+  function has(arr, y) { return !!arr && arr.indexOf(y) !== -1; }
+
+  /* fav: true = התרחיש הנוח ללקוח (הגבול העליון), false = התרחיש הזהיר (הגבול התחתון) */
+  function scenario(y, inp, fav) {
+    var pv = P[y].pv;
+    var base = inp.gender === 'f' ? 2.75 : 2.25;
+    var custodial = inp.gender === 'f' || !!inp.custody;
+    var kids = inp.kids || [];
+    var kp = 0, newborn = 0, anyKid = false, i;
+    for (i = 0; i < kids.length; i++) {
+      var k = kidPoints(y, kids[i], custodial);
+      kp += k;
+      if (y - kids[i] >= 0 && y - kids[i] <= 18) anyKid = true;
+      if (kids[i] === y) newborn += k;
+    }
+    var single = (inp.custody && anyKid) ? 1 : 0;
+    var ap = armyPoints(y, inp.army);
+    var dg = degreePoints(y, inp.degree);
+    var dp = (dg.sure || fav) ? dg.pts : 0;
+
+    function given(emp) { return emp === 'yes' || (emp === 'unknown' && !fav); }
+
+    var pTrue = base + kp + single + ap + dp;
+    var pEmp = base;
+    if (given(inp.kidsEmp)) {
+      pEmp += kp + single;
+      /* ילד שנולד השנה: לרוב המעסיק נותן את הנקודות רק מחודש הלידה. בתרחיש הנוח מניחים חצי שנה */
+      if (fav && inp.kidsEmp === 'yes') pEmp -= newborn / 2;
+    }
+    if (inp.army && given(inp.army.emp)) pEmp += ap;
+    if (inp.degree && given(inp.degree.emp)) pEmp += dp;
+
+    var don = 0, life = 0;
+    if (inp.don && has(inp.don.years, y)) don = (fav ? inp.don.amt[1] : inp.don.amt[0]) * DONATION_RATE;
+    if (inp.life && has(inp.life.years, y)) life = fav ? inp.life.amt[1] * LIFE_RATE : 0;
+
+    var mRange = (inp.months && inp.months[y]) ? inp.months[y] : [12, 12];
+    /* תשלום מביטוח לאומי באותה שנה: בתרחיש הזהיר לא סופרים החזר על החודשים החסרים */
+    if (!fav && has(inp.ni, y)) mRange = [12, 12];
+
+    var best = null, s, m, si, mi;
+    for (si = 0; si < 2; si++) {
+      s = inp.salary[si];
+      for (mi = 0; mi < 2; mi++) {
+        m = mRange[mi];
+        var withheld = m * Math.max(0, bracketTax(y, 12 * s) / 12 - pEmp * pv / 12);
+        var income = m * s;
+        var donCap = Math.min(don, income * 0.30 * DONATION_RATE);
+        var due = annualTax(y, income, pTrue, donCap + life);
+        var r = Math.max(0, withheld - due);
+        if (best === null) best = r;
+        else best = fav ? Math.max(best, r) : Math.min(best, r);
+      }
+    }
+    return best;
+  }
+
+  function round50(x) { return Math.round(x / 50) * 50; }
+
+  /* inp.skip: { שנה: 'excluded' | 'unsupported' } */
+  function estimate(inp) {
+    var out = { years: {}, low: 0, high: 0 };
+    YEARS.forEach(function (y) {
+      var sk = inp.skip && inp.skip[y];
+      if (sk) { out.years[y] = { status: sk }; return; }
+      var lo = round50(scenario(y, inp, false));
+      var hi = round50(scenario(y, inp, true));
+      if (lo > hi) lo = hi;
+      out.years[y] = { status: 'ok', low: lo, high: hi };
+      out.low += lo; out.high += hi;
+    });
+    return out;
+  }
+
+  root.TaxEst = {
+    YEARS: YEARS, P: P,
+    bracketTax: bracketTax, annualTax: annualTax,
+    kidPoints: kidPoints, armyPoints: armyPoints, degreePoints: degreePoints,
+    scenario: scenario, estimate: estimate
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var T = window.TaxEst, YEARS = T.YEARS;
+  var app = document.getElementById('app');
+  if (new Date() < new Date(2027, 0, 1)) document.getElementById('deadline').hidden = false;
+
+  /* ── אפשרויות ── */
+  var EXCL = [
+    ['biz', 'הכנסה מעסק או כעצמאי'],
+    ['abroad', 'הכנסה מחוץ לישראל'],
+    ['ctrl', 'בעלות שליטה בחברה'],
+    ['kib', 'חברות בקיבוץ'],
+    ['trust', 'הכנסה מנאמנות'],
+    ['real', 'מכירת נכס מקרקעין עם מס שבח'],
+    ['high', 'שכר שנתי מעל 650 אלף ₪'],
+    ['none', 'אף אחד מאלה']
+  ];
+  var SAL = [
+    [3000, 6000, 'עד 6,000'], [6000, 8000, '6,000 עד 8,000'], [8000, 10000, '8,000 עד 10,000'],
+    [10000, 13000, '10,000 עד 13,000'], [13000, 17000, '13,000 עד 17,000'], [17000, 22000, '17,000 עד 22,000'],
+    [22000, 30000, '22,000 עד 30,000'], [30000, 45000, '30,000 עד 45,000'], [45000, 54000, 'מעל 45,000']
+  ];
+  var MON = [[1, 3, '1 עד 3'], [4, 6, '4 עד 6'], [7, 9, '7 עד 9'], [10, 11, '10 עד 11']];
+  var DON = [[250, 1000, '250 עד 1,000 ₪'], [1000, 3000, '1,000 עד 3,000 ₪'], [3000, 10000, '3,000 עד 10,000 ₪'], [10000, 20000, 'מעל 10,000 ₪']];
+  var LIFE = [[300, 1000, 'עד 1,000 ₪'], [1000, 3000, '1,000 עד 3,000 ₪'], [3000, 6000, '3,000 עד 6,000 ₪'], [6000, 9000, 'מעל 6,000 ₪']];
+  var EMP = [['yes', 'כן'], ['no', 'לא'], ['unknown', 'לא יודע/ת']];
+  var MONTH_NAMES = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  /* מצבים נוספים. inc: הכנסה שהחישוב שלה עדיין לא הופעל, ולכן השנה לא מחושבת */
+  var OTHER = [
+    ['hisht', 'משיכה מקרן השתלמות לפני המועד', true],
+    ['pitz', 'פיצויים, מענק פרישה או משיכה מקופת גמל', true],
+    ['cap', 'רווחים או הפסדים בשוק ההון', true],
+    ['rent', 'הכנסה משכר דירה', true],
+    ['kitz', 'קצבה (פנסיה)', true],
+    ['kidDis', 'ילד עם מוגבלות', false],
+    ['exempt', 'פטור ממס בגלל נכות', false],
+    ['inst', 'קרוב משפחה במוסד סיעודי', false]
+  ];
+  var GROUNDS = [
+    ['months', 'היו חודשים שלא עבדתי', 'בין עבודות, חל"ת, אחרי לידה, או עבודה שהתחילה או הסתיימה באמצע השנה'],
+    ['multi', 'עבדתי אצל יותר ממעסיק אחד באותה שנה', 'במקביל, או אחד אחרי השני'],
+    ['ni', 'קיבלתי תשלום מביטוח לאומי', 'דמי לידה, דמי אבטלה, מילואים או פגיעה בעבודה'],
+    ['degree', 'סיימתי תואר אקדמי או לימודי מקצוע', 'מ-2019 ואילך'],
+    ['army', 'השתחררתי משירות צבאי או לאומי', 'מ-2018 ואילך'],
+    ['town', 'גרתי ביישוב שמזכה בהטבת מס', 'יישובי ספר ופריפריה שברשימת רשות המסים'],
+    ['don', 'תרמתי לעמותות מוכרות', 'תרומות עם קבלה לפי סעיף 46, שלא נוכו בתלוש'],
+    ['life', 'שילמתי ביטוח חיים באופן פרטי', 'כולל ביטוח חיים למשכנתא, שלא דרך המעסיק'],
+    ['pens', 'הפקדתי בעצמי לפנסיה, לגמל או לאובדן כושר עבודה', 'הפקדות שלא עברו דרך תלוש השכר']
+  ];
+
+  /* ── מצב ── */
+  var S = {
+    step: 1, err: '',
+    excl: [], exclYears: YEARS.slice(),
+    gender: null, salary: null, hasKids: null, kids: [], custody: 'no', kidsEmp: null,
+    g: {},
+    monthsYears: [], months: {},
+    multiYears: [], multiMode: null, multiCoord: null,
+    niYears: [],
+    degType: null, degYear: 2023, degEmp: null,
+    armyYear: 2022, armyMonth: 6, armyFull: null, armyEmp: null,
+    townYears: [], townEmp: null,
+    donYears: [], donAmt: null,
+    lifeYears: [], lifeAmt: null,
+    pensYears: [],
+    other: [], otherYears: YEARS.slice()
+  };
+
+  /* ── עזרי HTML ── */
+  function fmt(n) { return Math.round(n).toLocaleString('he-IL'); }
+  function chips(key, opts, multi, cls) {
+    var cur = key.indexOf(':') === -1 ? S[key] : S[key.split(':')[0]][key.split(':')[1]];
+    var h = '<div class="chips' + (cls ? ' ' + cls : '') + '" role="group">';
+    opts.forEach(function (o) {
+      var on = multi ? (cur || []).indexOf(o[0]) !== -1 : cur === o[0];
+      h += '<button type="button" class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-key="' + key + '" data-val="' + o[0] + '"' + (multi ? ' data-multi="1"' : '') + '>' + o[1] + '</button>';
+    });
+    return h + '</div>';
+  }
+  function yearChips(key) { return chips(key, YEARS.map(function (y) { return [y, y]; }), true, 'yrs'); }
+  function idxOpts(arr) { return arr.map(function (o, i) { return [i, o[2]]; }); }
+  function q(label, body, hint) {
+    return '<div class="q"><div class="q-label">' + label + '</div>' + (hint ? '<div class="hint">' + hint + '</div>' : '') + body + '</div>';
+  }
+  function sel(attr, from, to, cur, names) {
+    var h = '<select ' + attr + '>', v;
+    for (v = to; v >= from; v--) h += '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + (names ? names[v - 1] : v) + '</option>';
+    return h + '</select>';
+  }
+  function selAsc(attr, from, to, cur, names) {
+    var h = '<select ' + attr + '>', v;
+    for (v = from; v <= to; v++) h += '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + (names ? names[v - 1] : v) + '</option>';
+    return h + '</select>';
+  }
+
+  /* ── שלבים ── */
+  function stepsBar() {
+    var names = ['התאמה לשירות', 'כמה פרטים', 'מה קרה בשנים האלה', 'התוצאה'];
+    return '<ol class="steps">' + names.map(function (n, i) {
+      var c = i + 1 < S.step ? 'done' : (i + 1 === S.step ? 'cur' : '');
+      return '<li class="' + c + '"' + (c === 'cur' ? ' aria-current="step"' : '') + '>' + n + '</li>';
+    }).join('') + '</ol>';
+  }
+  function navRow(back, nextLabel) {
+    return (S.err ? '<p class="err" role="alert">' + S.err + '</p>' : '') +
+      '<div class="nav-row">' + (back ? '<button type="button" class="btn btn-ghost" data-act="back">חזרה</button>' : '<span></span>') +
+      '<button type="button" class="btn btn-cta" data-act="next">' + nextLabel + '</button></div>';
+  }
+
+  function step1() {
+    var any = S.excl.length && S.excl.indexOf('none') === -1;
+    var h = '<section class="card"><h2>לפני שמתחילים</h2>' +
+      '<p class="sub">בקשה להחזר מס בטופס המקוצר מתאימה לשכירים שאינם חייבים בדוח שנתי.</p>' +
+      q('האם אחד מאלה היה נכון לגביכם בשנים 2021 עד 2025?', chips('excl', EXCL, true), 'אפשר לסמן יותר מאחד');
+    if (any) {
+      h += q('באילו שנים?', yearChips('exclYears')) +
+        '<p class="note">בשנים האלה נדרש דוח שנתי מלא (טופס 1301), והשאלון לא מחשב אותן. שאר השנים ייבדקו כרגיל.</p>';
+    }
+    return h + navRow(false, 'המשך') + '</section>';
+  }
+
+  function step2() {
+    var h = '<section class="card"><h2>כמה פרטים</h2><p class="sub">הפרטים האלה קובעים את נקודות הזיכוי ואת מדרגת המס.</p>' +
+      q('מין', chips('gender', [['m', 'גבר'], ['f', 'אישה']], false)) +
+      q('שכר חודשי ברוטו טיפוסי, בשקלים', chips('salary', idxOpts(SAL), false), 'אם השכר השתנה בין השנים, בחרו את הטווח שהיה נכון רוב הזמן') +
+      q('ילדים שנולדו ב-2003 ואילך', chips('hasKids', [['no', 'אין'], ['yes', 'יש']], false));
+    if (S.hasKids === 'yes') {
+      h += '<div class="q"><div class="q-label">שנת הלידה של כל ילד</div><div class="row">';
+      S.kids.forEach(function (b, i) {
+        h += '<div class="kid"><label>ילד ' + (i + 1) + sel('data-kid="' + i + '"', 2003, 2025, b) + '</label>' +
+          (S.kids.length > 1 ? '<button type="button" class="x" data-act="rmkid" data-arg="' + i + '" aria-label="הסרת ילד ' + (i + 1) + '">×</button>' : '') + '</div>';
+      });
+      h += '</div><button type="button" class="linkbtn" data-act="addkid">+ הוספת ילד</button></div>' +
+        q('האם הילדים בחזקתכם, ואתם לא נשואים ולא חיים עם בן או בת זוג?', chips('custody', [['no', 'לא'], ['yes', 'כן']], false), 'הורה יחיד זכאי לנקודות זיכוי נוספות') +
+        q('האם המעסיק ידע על הילדים?', chips('kidsEmp', EMP, false), 'כלומר, הילדים נרשמו בטופס 101 שמילאתם אצל המעסיק');
+    }
+    return h + navRow(true, 'המשך') + '</section>';
+  }
+
+  function groundBody(id) {
+    if (id === 'months') {
+      var h = q('באילו שנים?', yearChips('monthsYears'));
+      if (S.monthsYears.length) {
+        h += '<div class="q"><div class="q-label">כמה חודשים עבדתם באותה שנה?</div>';
+        S.monthsYears.slice().sort().forEach(function (y) {
+          h += '<div class="yr-line"><b>' + y + '</b>' + chips('months:' + y, idxOpts(MON), false, 'yrs') + '</div>';
+        });
+        h += '</div>';
+      }
+      return h;
+    }
+    if (id === 'multi') return q('באילו שנים?', yearChips('multiYears')) +
+      q('איך עבדתם?', chips('multiMode', [['seq', 'אחד אחרי השני'], ['par', 'במקביל']], false)) +
+      q('עשיתם תיאום מס?', chips('multiCoord', [['yes', 'כן'], ['no', 'לא'], ['unknown', 'לא זוכר/ת']], false));
+    if (id === 'ni') return q('באילו שנים?', yearChips('niYears'));
+    if (id === 'degree') return q('מה סיימתם?', chips('degType', [['ba', 'תואר ראשון'], ['ma', 'תואר שני'], ['prof', 'לימודי מקצוע']], false)) +
+      '<div class="q"><div class="row"><label>שנת סיום הלימודים' + sel('data-key="degYear"', 2019, 2025, S.degYear) + '</label></div></div>' +
+      q('האם המעסיק נתן את נקודת הזיכוי על הלימודים?', chips('degEmp', EMP, false));
+    if (id === 'army') return '<div class="q"><div class="row"><label>שנת השחרור' + sel('data-key="armyYear"', 2018, 2025, S.armyYear) + '</label>' +
+      '<label>חודש השחרור' + selAsc('data-key="armyMonth"', 1, 12, S.armyMonth, MONTH_NAMES) + '</label></div></div>' +
+      q('אורך השירות', chips('armyFull', [['full', 'מלא'], ['part', 'חלקי']], false), 'מלא: 23 חודשים לפחות לגבר, 22 חודשים לפחות לאישה') +
+      q('האם המעסיק נתן את נקודות הזיכוי של חייל משוחרר?', chips('armyEmp', EMP, false));
+    if (id === 'town') return q('באילו שנים?', yearChips('townYears')) + q('האם ההטבה ניתנה בתלוש השכר?', chips('townEmp', EMP, false));
+    if (id === 'don') return q('באילו שנים?', yearChips('donYears')) + q('סכום התרומות בשנה', chips('donAmt', idxOpts(DON), false));
+    if (id === 'life') return q('באילו שנים?', yearChips('lifeYears')) + q('הפרמיה ששילמתם בשנה', chips('lifeAmt', idxOpts(LIFE), false));
+    if (id === 'pens') return q('באילו שנים?', yearChips('pensYears'));
+    return '';
+  }
+
+  function step3() {
+    var h = '<section class="card"><h2>מה קרה בשנים 2021 עד 2025</h2><p class="sub">סמנו כל מה שנכון לגביכם. מה שלא סומן לא ייבדק.</p>';
+    GROUNDS.forEach(function (g) {
+      var on = !!S.g[g[0]];
+      h += '<div class="ground' + (on ? ' on' : '') + '">' +
+        '<button type="button" class="g-head" data-g="' + g[0] + '" aria-expanded="' + on + '">' +
+        '<span class="g-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '<span><span class="g-ttl">' + g[1] + '</span><span class="g-sub">' + g[2] + '</span></span></button>' +
+        (on ? '<div class="g-body">' + groundBody(g[0]) + '</div>' : '') + '</div>';
+    });
+    h += q('מצבים נוספים, אם היו', chips('other', OTHER.map(function (o) { return [o[0], o[1]]; }), true), 'המצבים האלה מזוהים כבר עכשיו, והחישוב שלהם יופעל בהמשך');
+    if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'));
+    return h + navRow(true, 'הצגת התוצאה') + '</section>';
+  }
+
+  function otherIncome() { return OTHER.filter(function (o) { return o[2] && S.other.indexOf(o[0]) !== -1; }); }
+  function otherBenefit() { return OTHER.filter(function (o) { return !o[2] && S.other.indexOf(o[0]) !== -1; }); }
+
+  /* ── בניית הקלט למנוע ── */
+  function buildInput() {
+    var inp = { gender: S.gender, salary: [SAL[S.salary][0], SAL[S.salary][1]], skip: {} };
+    if (S.excl.length && S.excl.indexOf('none') === -1) S.exclYears.forEach(function (y) { inp.skip[y] = 'excluded'; });
+    if (otherIncome().length) S.otherYears.forEach(function (y) { if (!inp.skip[y]) inp.skip[y] = 'unsupported'; });
+    if (S.hasKids === 'yes' && S.kids.length) {
+      inp.kids = S.kids.slice(); inp.custody = S.custody === 'yes'; inp.kidsEmp = S.kidsEmp || 'unknown';
+    }
+    if (S.g.months) {
+      inp.months = {};
+      S.monthsYears.forEach(function (y) { var m = S.months[y]; if (m !== undefined && m !== null) inp.months[y] = [MON[m][0], MON[m][1]]; });
+    }
+    if (S.g.ni) inp.ni = S.niYears.slice();
+    if (S.g.degree && S.degType) inp.degree = { type: S.degType, year: S.degYear, emp: S.degEmp || 'unknown' };
+    if (S.g.army && S.armyFull) inp.army = { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full', emp: S.armyEmp || 'unknown' };
+    if (S.g.don && S.donAmt !== null && S.donYears.length) inp.don = { years: S.donYears.slice(), amt: [DON[S.donAmt][0], DON[S.donAmt][1]] };
+    if (S.g.life && S.lifeAmt !== null && S.lifeYears.length) inp.life = { years: S.lifeYears.slice(), amt: [LIFE[S.lifeAmt][0], LIFE[S.lifeAmt][1]] };
+    return inp;
+  }
+
+  /* על מה נשענת ההערכה של כל שנה */
+  function basis(y, inp) {
+    var b = [];
+    if (inp.months && inp.months[y]) b.push('חודשים בלי עבודה');
+    if (inp.kids && inp.kidsEmp !== 'yes') {
+      var custodial = inp.gender === 'f' || inp.custody, pts = 0;
+      inp.kids.forEach(function (k) { pts += T.kidPoints(y, k, custodial); });
+      if (pts > 0) b.push('נקודות זיכוי על ילדים');
+    } else if (inp.kids && inp.kids.indexOf(y) !== -1) b.push('ילד שנולד באותה שנה');
+    if (inp.degree && inp.degree.emp !== 'yes' && T.degreePoints(y, inp.degree).pts > 0) b.push('סיום לימודים');
+    if (inp.army && inp.army.emp !== 'yes' && T.armyPoints(y, inp.army) > 0) b.push('חייל משוחרר');
+    if (inp.don && inp.don.years.indexOf(y) !== -1) b.push('תרומות');
+    if (inp.life && inp.life.years.indexOf(y) !== -1) b.push('ביטוח חיים');
+    return b;
+  }
+
+  /* עילות של אותה שנה שאי אפשר להעריך בלי מסמכים */
+  function fromDocs(y) {
+    var d = [];
+    if (S.g.multi && S.multiYears.indexOf(y) !== -1) d.push('כמה מעסיקים');
+    if (S.g.ni && S.niYears.indexOf(y) !== -1) d.push('ביטוח לאומי');
+    if (S.g.town && S.townYears.indexOf(y) !== -1) d.push('יישוב מזכה');
+    if (S.g.pens && S.pensYears.indexOf(y) !== -1) d.push('הפקדות עצמאיות');
+    return d;
+  }
+
+  function rangeText(lo, hi) {
+    if (hi < 100) return null;
+    if (lo < 100) return 'עד ' + fmt(hi) + ' ₪';
+    if (hi - lo < 100) return 'כ-' + fmt(hi) + ' ₪';
+    return fmt(lo) + ' עד ' + fmt(hi) + ' ₪';
+  }
+
+  function result() {
+    var inp = buildInput(), est = T.estimate(inp);
+    var docs = [], warns = [];
+    if (S.g.multi) {
+      docs.push(['כמה מעסיקים באותה שנה', 'ההפרש תלוי במס שכל מעסיק ניכה בפועל']);
+      if (S.multiMode === 'par' && S.multiCoord !== 'yes') warns.push('עבודה במקביל אצל כמה מעסיקים בלי תיאום מס יכולה להסתיים גם בחוב ולא בהחזר. החישוב המלא מהמסמכים יראה את זה, ושנה שמראה חוב לא מוגשת.');
+    }
+    if (S.g.ni) docs.push(['תשלומים מביטוח לאומי', 'תלוי בסכום ששולם ובמס שנוכה ממנו']);
+    if (S.g.town) docs.push(['יישוב מזכה', 'שיעור ההטבה והתקרה שונים מיישוב ליישוב']);
+    if (S.g.pens) docs.push(['הפקדות עצמאיות לפנסיה, לגמל ולאובדן כושר עבודה', 'תלוי בתקרות ובמה שכבר הופקד דרך התלוש']);
+    if (S.g.life) docs.push(['ביטוח חיים פרטי', 'הגבול העליון בטווח מניח זיכוי מלא של 25%, והוא תלוי בתקרות']);
+    if (S.g.degree && S.degType === 'prof') docs.push(['לימודי מקצוע', 'הזכאות תלויה בסוג התעודה']);
+
+    var okYears = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
+    var big = rangeText(est.low, est.high);
+    var h = '<div class="res-top">';
+    if (!okYears.length) {
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">מחוץ לשאלון</div>' +
+        '<p class="res-after">בכל השנים שנבדקו יש מצב שהשאלון לא מחשב. זה לא אומר שלא מגיע לכם החזר.</p>';
+    } else if (big) {
+      h += '<div class="res-kicker">טווח משוער להחזר מס, לשנים ' + okYears[0] + ' עד ' + okYears[okYears.length - 1] + '</div>' +
+        '<div class="res-big">' + big + '</div>' +
+        '<p class="res-after">' + (docs.length === 1 ? 'לא כולל עילה אחת, שהסכום שלה ייקבע רק מהמסמכים.' : docs.length ? 'לא כולל ' + docs.length + ' עילות שהסכום שלהן ייקבע רק מהמסמכים.' : 'הערכה בלבד. הסכום המדויק נקבע מהמסמכים.') + '</p>';
+    } else if (docs.length) {
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">נמצאו עילות להחזר</div>' +
+        '<p class="res-after">אי אפשר להעריך את הסכום שלהן בלי מסמכים.</p>';
+    } else if (okYears.some(function (y) { return basis(y, inp).length > 0; })) {
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">לא צפוי החזר</div>' +
+        '<p class="res-after">בטווח השכר שבחרתם כמעט לא נוכה מס הכנסה, ולכן אין מה להחזיר גם כשיש זכאות להטבה.</p>';
+    } else {
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">לא נמצאה עילה להחזר</div>' +
+        '<p class="res-after">לפי התשובות, המס שנוכה מהשכר תואם את המס שהגיע מכם.</p>';
+    }
+    h += '</div>';
+
+    warns.forEach(function (w) { h += '<p class="warn">' + w + '</p>'; });
+
+    h += '<div class="res-sec"><h2>פירוט לפי שנה</h2><table class="tbl"><thead><tr><th scope="col">שנת מס</th><th scope="col">הערכה</th><th scope="col">על מה היא נשענת</th></tr></thead><tbody>';
+    YEARS.forEach(function (y) {
+      var r = est.years[y], amt, why;
+      if (r.status === 'excluded') { amt = '<span class="muted">לא נבדקה</span>'; why = 'נדרש דוח שנתי מלא'; }
+      else if (r.status === 'unsupported') { amt = '<span class="muted">לא מחושבת עדיין</span>'; why = 'הייתה הכנסה שהחישוב שלה עדיין לא הופעל'; }
+      else {
+        var t = rangeText(r.low, r.high), b = basis(y, inp), d = fromDocs(y);
+        amt = t || (d.length ? '<span class="muted">ייקבע מהמסמכים</span>' : (b.length ? '<span class="muted">לא צפוי החזר</span>' : '<span class="muted">אין הערכה</span>'));
+        if (!t && b.length) b = [b.join(', ') + ': בטווח השכר הזה כמעט לא נוכה מס, ולכן אין מה להחזיר'];
+        b = b.concat(d.map(function (x) { return x + ' (מהמסמכים)'; }));
+        why = b.length ? b.join(', ') : '<span class="muted">לא סומנה עילה לשנה הזאת</span>';
+      }
+      h += '<tr><th scope="row">' + y + '</th><td class="amt">' + amt + '</td><td>' + why + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+
+    if (docs.length) {
+      h += '<div class="res-sec"><h2>עילות שהסכום שלהן ייקבע מהמסמכים</h2><div class="list"><ul>';
+      docs.forEach(function (d) { h += '<li><b>' + d[0] + '.</b> <span>' + d[1] + '.</span></li>'; });
+      h += '</ul></div></div>';
+    }
+    var later = otherIncome().concat(otherBenefit());
+    if (later.length) {
+      h += '<div class="res-sec"><h2>זוהו, והחישוב שלהן עדיין לא הופעל</h2><div class="list"><ul>';
+      later.forEach(function (o) { h += '<li><b>' + o[1] + '.</b> <span>' + (o[2] ? 'שנה שהייתה בה הכנסה כזאת לא מחושבת בינתיים.' : 'ייתכן שמגיע בגללה החזר נוסף.') + '</span></li>'; });
+      h += '</ul></div></div>';
+    }
+    if (S.excl.indexOf('real') !== -1) h += '<p class="note">על מס שבח ששולם ביתר אפשר לפעמים לקבל החזר בתיקון שומה או בפריסת השבח. זה הליך נפרד מול מיסוי מקרקעין, והוא לא חלק מהשאלון.</p>';
+
+    h += '<div class="res-sec"><h2>חשוב לדעת</h2><div class="list"><ul>' +
+      '<li>הטווח מבוסס על טווח השכר שבחרתם ולא על מספרים מדויקים, ולכן הוא הערכה בלבד.</li>' +
+      '<li>הסכום המדויק נקבע רק מהמסמכים: טופסי 106 מכל מעסיק ואישורים על כל עילה.</li>' +
+      '<li>כשבני זוג נשואים מגישים בקשה, היא כוללת את ההכנסות של שניהם. השאלון בודק אדם אחד, וכדאי למלא אותו גם עבור בן או בת הזוג.</li>' +
+      '<li>בקשה להחזר שהוגשה אי אפשר למשוך. שנה שהחישוב המלא מראה בה חוב לא כדאי להגיש.</li>' +
+      '</ul></div></div>';
+
+    h += '<div class="next"><h2>מה השלב הבא</h2><p>העלאת מסמכים וחישוב מדויק לכל שנת מס. השלב הזה נמצא בבנייה.</p></div>' +
+      '<div class="nav-row"><button type="button" class="btn btn-ghost" data-act="back">חזרה לשאלות</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="reset">מילוי מחדש</button></div>' +
+      '<p class="small-print">השאלון נותן הערכה כללית ואינו ייעוץ מס. החישוב נשען על מדרגות המס ונקודות הזיכוי לשנים 2021 עד 2025, ואינו כולל הפרשי הצמדה וריבית.</p>';
+    return h;
+  }
+
+  /* ── בדיקות לפני מעבר ── */
+  function validate() {
+    if (S.step === 1 && !S.excl.length) return 'סמנו תשובה אחת לפחות. אם שום דבר לא מתאים, סמנו "אף אחד מאלה".';
+    if (S.step === 2) {
+      if (!S.gender) return 'חסרה תשובה: מין.';
+      if (S.salary === null) return 'חסרה תשובה: טווח השכר.';
+      if (!S.hasKids) return 'חסרה תשובה: ילדים.';
+      if (S.hasKids === 'yes' && !S.kidsEmp) return 'חסרה תשובה: האם המעסיק ידע על הילדים.';
+    }
+    if (S.step === 3) {
+      if (S.g.months) {
+        if (!S.monthsYears.length) return 'בסעיף החודשים שלא עבדתם חסרות השנים.';
+        for (var i = 0; i < S.monthsYears.length; i++) { var m = S.months[S.monthsYears[i]]; if (m === undefined || m === null) return 'בסעיף החודשים שלא עבדתם חסר מספר החודשים לשנת ' + S.monthsYears[i] + '.'; }
+      }
+      if (S.g.degree && (!S.degType || !S.degEmp)) return 'בסעיף הלימודים חסרה תשובה.';
+      if (S.g.army && (!S.armyFull || !S.armyEmp)) return 'בסעיף השחרור חסרה תשובה.';
+      if (S.g.don && (!S.donYears.length || S.donAmt === null)) return 'בסעיף התרומות חסרה תשובה.';
+      if (S.g.life && (!S.lifeYears.length || S.lifeAmt === null)) return 'בסעיף ביטוח החיים חסרה תשובה.';
+      if (S.g.multi && !S.multiYears.length) return 'בסעיף המעסיקים חסרות השנים.';
+      if (S.g.ni && !S.niYears.length) return 'בסעיף ביטוח לאומי חסרות השנים.';
+      if (S.g.town && !S.townYears.length) return 'בסעיף היישוב חסרות השנים.';
+    }
+    return '';
+  }
+
+  /* ── ציור ── */
+  function render(focusSel, scroll) {
+    var body = S.step === 1 ? step1() : S.step === 2 ? step2() : S.step === 3 ? step3() : result();
+    app.innerHTML = stepsBar() + body;
+    if (focusSel) { var el = app.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
+    if (scroll) { var top = app.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo(0, Math.max(0, top)); }
+  }
+
+  function parse(v) { return /^\d+$/.test(v) ? Number(v) : v; }
+
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || !app.contains(b)) return;
+    S.err = '';
+    if (b.dataset.key) {
+      var key = b.dataset.key, val = parse(b.dataset.val);
+      if (key.indexOf(':') !== -1) { var p = key.split(':'); S[p[0]][p[1]] = val; }
+      else if (b.hasAttribute('data-multi')) {
+        var arr = S[key], i = arr.indexOf(val);
+        if (key === 'excl') {
+          if (val === 'none') arr = (i === -1) ? ['none'] : [];
+          else { arr = arr.filter(function (x) { return x !== 'none'; }); i = arr.indexOf(val); if (i === -1) arr.push(val); else arr.splice(i, 1); }
+          S[key] = arr;
+        } else { if (i === -1) arr.push(val); else arr.splice(i, 1); }
+      } else S[key] = val;
+      if (key === 'hasKids' && val === 'yes' && !S.kids.length) S.kids = [2018];
+      render('[data-key="' + key + '"][data-val="' + b.dataset.val + '"]');
+      return;
+    }
+    if (b.dataset.g) { S.g[b.dataset.g] = !S.g[b.dataset.g]; render('[data-g="' + b.dataset.g + '"]'); return; }
+    var act = b.dataset.act;
+    if (act === 'addkid') { S.kids.push(2018); render('[data-kid="' + (S.kids.length - 1) + '"]'); }
+    else if (act === 'rmkid') { S.kids.splice(Number(b.dataset.arg), 1); render('[data-act="addkid"]'); }
+    else if (act === 'next') {
+      S.err = validate();
+      if (S.err) { render('[data-act="next"]'); return; }
+      S.step++; render(null, true);
+    }
+    else if (act === 'back') { S.step = S.step === 4 ? 3 : S.step - 1; render(null, true); }
+    else if (act === 'reset') { window.location.reload(); }
+  });
+
+  app.addEventListener('change', function (e) {
+    var s = e.target;
+    if (s.tagName !== 'SELECT') return;
+    if (s.dataset.kid !== undefined) S.kids[Number(s.dataset.kid)] = Number(s.value);
+    else if (s.dataset.key) S[s.dataset.key] = Number(s.value);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
