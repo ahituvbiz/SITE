@@ -167,6 +167,13 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 .next h2 { font-size: 19px; }
 .next p { font-size: 15.5px; margin-top: 4px; }
 
+.open { margin-top: var(--s-md); border-color: var(--primary); }
+.row input[type=text], .row input[type=email] { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-1); width: 250px; max-width: 100%; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14.5px; color: var(--text-2); }
+.consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.btn[disabled] { opacity: .6; pointer-events: none; }
+
 @media (max-width: 640px) {
   .hm { padding-top: var(--s-md); }
   .card { padding: 18px 16px; }
@@ -526,6 +533,134 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     return best;
   }
 
+  /* ── חישוב מדויק מהמסמכים ── */
+  var PENS_CEIL = { 2021: 104400, 2022: 106800, 2023: 112800, 2024: 116400, 2025: 116400 };  /* הכנסה מזכה לעמית שכיר */
+  var DON_FLOOR = { 2021: 190, 2022: 190, 2023: 200, 2024: 207, 2025: 207 };
+
+  function sum(arr, k) { var t = 0; (arr || []).forEach(function (o) { t += Number(o[k]) || 0; }); return t; }
+
+  /* נקודות הזיכוי שמגיעות לאדם בשנה. p: { gender, custodial, single, kids, army, degree } */
+  function truePoints(y, p) {
+    var parts = [], base = p.gender === 'f' ? 2.75 : 2.25, kp = 0, any = false;
+    (p.kids || []).forEach(function (b) { kp += kidPoints(y, b, !!p.custodial); if (y - b >= 0 && y - b <= 18) any = true; });
+    parts.push(['תושב/ת', base]);
+    if (kp) parts.push(['ילדים', kp]);
+    if (p.single && any) parts.push(['הורה יחיד', 1]);
+    var ap = armyPoints(y, p.army); if (ap) parts.push(['חייל משוחרר', ap]);
+    var dg = degreePoints(y, p.degree); if (dg.sure && dg.pts) parts.push(['סיום לימודים', dg.pts]);
+    var tot = 0; parts.forEach(function (x) { tot += x[1]; });
+    return { total: tot, parts: parts };
+  }
+
+  function pensionCredit(y, deposits, insured, share) {
+    return 0.35 * Math.min(deposits || 0, 0.07 * Math.min(insured || 0, PENS_CEIL[y] * (share || 1)));
+  }
+
+  /* נקודות הזיכוי שהמעסיק נתן בפועל, מחושבות לאחור מטופס 106 אחד (חישוב מצטבר לפי חודשי העבודה) */
+  function impliedPoints(y, s) {
+    var m = Number(s.months) || 0;
+    if (!m || m > 12 || !(s.income > 0)) return null;
+    if (s.tax >= 0.44 * s.income) return { max: true };
+    var pens = pensionCredit(y, s.pensEmp, s.insured || s.income, m / 12);
+    var don = (s.donations || 0) * DONATION_RATE;
+    return { pts: ((m / 12) * bracketTax(y, 12 * s.income / m) - pens - don - s.tax) / (P[y].pv * m / 12) };
+  }
+
+  /* ── הפקדות עצמאיות של שכיר וביטוח חיים: סעיפים 45א ו-47 ──
+     אותו מנוע של מחשבון השכר הלא מבוטח באתר (usSplit), למי שאין לו הכנסה מעסק, עם התקרות של כל שנה.
+     MZ: תקרת הכנסה מזכה מעבודה, 47(א)(1). הכנסה נוספת 47(א)(5) = פי 2.5, תקרת הזיכוי לעמית מוטב 45א(ה) = פי 2.
+     MOTAV: סף עמית מוטב, 16% מהשכר הממוצע השנתי. */
+  var MOTAV = { 2021: 20258, 2022: 20258, 2023: 22790, 2024: 24069, 2025: 24069 };
+  var LIFE_SHARE = 0.05;
+
+  function depScenario(y, b, track, rule) {
+    var MZ = PENS_CEIL[y], ADDL = 2.5 * MZ, CRED2 = 2 * MZ, s = { track: track, rule: rule };
+    if (track === 'B') {
+      s.base1 = Math.max(0, Math.min(b.totalTaxable, MZ) - b.insured);
+      s.addl = Math.max(0, Math.min(Math.min(b.uninsured, MZ), Math.min(b.totalTaxable, ADDL) - Math.max(b.insured, MZ)));
+    } else {
+      s.base1 = Math.max(0, Math.min(Math.min(b.uninsured, MZ), Math.min(b.salary, ADDL) - b.insured));
+      s.addl = 0;
+    }
+    if (rule === 'E') {
+      s.credBaseIns = Math.min(b.insured, MZ);
+      s.credBaseUnins = Math.max(0, Math.min(b.uninsured, CRED2 - Math.min(b.insured, MZ)));
+    } else {
+      s.credBaseIns = Math.min(b.salary, MZ);
+      s.credBaseUnins = 0;
+    }
+    s.credEmp = Math.min(b.empOwn, 0.07 * s.credBaseIns);            /* חלק העובד שמזכה ב-35% */
+    s.credRoomIns = Math.max(0, 0.07 * s.credBaseIns - b.empOwn);
+    s.credRoomUnins = 0.05 * s.credBaseUnins;
+    s.lifeCap = LIFE_SHARE * s.credBaseIns;
+    return s;
+  }
+  function depDeduction(y, b, s, paid, reported) {
+    if (reported <= 0) return 0;
+    if (s.track === 'A') return Math.min(reported, (b.age50 ? 0.075 : 0.05) * s.base1, 0.05 * PENS_CEIL[y]);
+    if (b.empDep + paid < MOTAV[y]) return 0;
+    var d1 = Math.min(reported, 0.11 * s.base1);
+    var rem = Math.max(0, Math.min(b.empDep + paid - MOTAV[y], reported - d1));
+    return d1 + Math.min(rem, 0.07 * s.addl) + Math.min(Math.max(0, rem - 0.12 * s.addl), 0.04 * s.addl);
+  }
+  /* המס הסופי אחרי החלוקה המיטבית של ההפקדה העצמאית בין ניכוי לזיכוי. b: salary, insured, uninsured, totalTaxable, empOwn, empDep, age50, lifePrem */
+  function depositSplit(y, b, deposit, points, donCredit) {
+    var motav = b.empDep + deposit >= MOTAV[y];
+    var cands = motav ? [depScenario(y, b, 'B', 'E'), depScenario(y, b, 'A', 'E')] : [depScenario(y, b, 'A', 'D')];
+    var best = null, N = deposit > 0 ? 120 : 0, pv = P[y].pv;
+    cands.forEach(function (s) {
+      for (var i = 0; i <= N; i++) {
+        var reported = N ? deposit * i / N : 0;
+        var ded = depDeduction(y, b, s, deposit, reported);
+        var left = Math.max(0, deposit - ded);
+        var pIns = Math.min(s.credRoomIns, left);
+        var pUn = Math.min(s.credRoomUnins, left - pIns);
+        var life = b.lifePrem ? Math.max(0, Math.min(b.lifePrem, s.lifeCap, s.credRoomIns - pIns)) : 0;
+        var credits = 0.35 * (s.credEmp + pIns + pUn) + LIFE_RATE * life;
+        var due = Math.max(0, bracketTax(y, Math.max(0, b.totalTaxable - ded)) - points * pv - credits - (donCredit || 0));
+        if (!best || due < best.due - 0.5) best = { due: due, ded: ded, credDep: pIns + pUn, life: life, credEmp: s.credEmp, track: s.track, motav: motav };
+      }
+    });
+    return best;
+  }
+
+  /* p: נתוני האדם + src: טופסי 106 [{income,tax,months,pensEmp,insured,donations}] + ni: [{income,tax}] + donations: קבלות */
+  function exactPerson(y, p) {
+    var src = p.src || [], ni = p.ni || [];
+    var income = sum(src, 'income') + sum(ni, 'income');
+    var withheld = sum(src, 'tax') + sum(ni, 'tax');
+    var salary = sum(src, 'income');
+    var insured = Math.min(sum(src, 'insured') || salary, salary);
+    var donTotal = sum(src, 'donations') + (Number(p.donations) || 0);
+    var don = donTotal >= DON_FLOOR[y] ? Math.min(donTotal, 0.30 * income) * DONATION_RATE : 0;
+    var tp = truePoints(y, p);
+    var gross = bracketTax(y, income);
+    var b = { salary: salary, insured: insured, uninsured: Math.max(0, salary - insured), totalTaxable: income,
+      empOwn: sum(src, 'pensEmp'), empDep: sum(src, 'pensEmp') + sum(src, 'pensEr'), age50: !!p.age50, lifePrem: Number(p.lifePrem) || 0 };
+    var sp = depositSplit(y, b, Number(p.indep) || 0, tp.total, don);
+    var pens = 0.35 * sp.credEmp, due = sp.due;
+    var flags = [];
+    src.forEach(function (s, i) {
+      var ip = impliedPoints(y, s);
+      if (ip && !ip.max && ip.pts > tp.total + 0.3) flags.push({ k: 'emp_more', i: i, pts: Math.round(ip.pts * 100) / 100 });
+    });
+    return { income: income, withheld: withheld, points: tp.total, parts: tp.parts, pens: pens, don: don, donTotal: donTotal,
+      ded: sp.ded, credDep: 0.35 * sp.credDep, life: LIFE_RATE * sp.life, lifeElig: sp.life, indep: Number(p.indep) || 0, lifePrem: b.lifePrem,
+      track: sp.track, motav: sp.motav, gross: gross, due: due, diff: withheld - due, flags: flags };
+  }
+
+  /* verdict: refund | zero | debt | stop */
+  function exactYear(y, persons) {
+    var out = { persons: [], total: 0, flags: [] };
+    persons.forEach(function (p) {
+      var r = exactPerson(y, p); r.pid = p.pid; out.persons.push(r); out.total += r.diff;
+      r.flags.forEach(function (f) { f.pid = p.pid; out.flags.push(f); });
+    });
+    out.total = Math.round(out.total);
+    out.verdict = out.flags.length ? 'stop' : (out.total >= 50 ? 'refund' : (out.total <= -50 ? 'debt' : 'zero'));
+    return out;
+  }
+
   function round50(x) { return Math.round(x / 50) * 50; }
 
   /* inp.skip: { שנה: 'excluded' | 'unsupported' } */
@@ -547,7 +682,10 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     YEARS: YEARS, P: P,
     bracketTax: bracketTax, annualTax: annualTax,
     kidPoints: kidPoints, armyPoints: armyPoints, degreePoints: degreePoints,
-    scenario: scenario, estimate: estimate
+    scenario: scenario, estimate: estimate,
+    PENS_CEIL: PENS_CEIL, DON_FLOOR: DON_FLOOR,
+    MOTAV: MOTAV, depositSplit: depositSplit, depScenario: depScenario,
+    truePoints: truePoints, pensionCredit: pensionCredit, impliedPoints: impliedPoints, exactPerson: exactPerson, exactYear: exactYear
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -556,6 +694,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 (function () {
   'use strict';
   var T = window.TaxEst, YEARS = T.YEARS;
+  var API = '';
   var app = document.getElementById('app');
   if (new Date() < new Date(2027, 0, 1)) document.getElementById('deadline').hidden = false;
 
@@ -618,7 +757,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     donYears: [], donAmt: null,
     lifeYears: [], lifeAmt: null,
     pensYears: [],
-    other: [], otherYears: YEARS.slice()
+    other: [], otherYears: YEARS.slice(),
+    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, sent: false, sending: false, openErr: ''
   };
 
   /* ── עזרי HTML ── */
@@ -798,7 +938,6 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var docs = [], warns = [];
     if (S.g.multi) {
       docs.push(['כמה מעסיקים באותה שנה', 'ההפרש תלוי במס שכל מעסיק ניכה בפועל']);
-      if (S.multiMode === 'par' && S.multiCoord !== 'yes') warns.push('עבודה במקביל אצל כמה מעסיקים בלי תיאום מס יכולה להסתיים גם בחוב ולא בהחזר. החישוב המלא מהמסמכים יראה את זה, ושנה שמראה חוב לא מוגשת.');
     }
     if (S.g.ni) docs.push(['תשלומים מביטוח לאומי', 'תלוי בסכום ששולם ובמס שנוכה ממנו']);
     if (S.g.town) docs.push(['יישוב מזכה', 'שיעור ההטבה והתקרה שונים מיישוב ליישוב']);
@@ -863,14 +1002,73 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       '<li>הטווח מבוסס על טווח השכר שבחרתם ולא על מספרים מדויקים, ולכן הוא הערכה בלבד.</li>' +
       '<li>הסכום המדויק נקבע רק מהמסמכים: טופסי 106 מכל מעסיק ואישורים על כל עילה.</li>' +
       '<li>כשבני זוג נשואים מגישים בקשה, היא כוללת את ההכנסות של שניהם. השאלון בודק אדם אחד, וכדאי למלא אותו גם עבור בן או בת הזוג.</li>' +
-      '<li>בקשה להחזר שהוגשה אי אפשר למשוך. שנה שהחישוב המלא מראה בה חוב לא כדאי להגיש.</li>' +
       '</ul></div></div>';
 
-    h += '<div class="next"><h2>מה השלב הבא</h2><p>העלאת מסמכים וחישוב מדויק לכל שנת מס. השלב הזה נמצא בבנייה.</p></div>' +
+    h += openHtml(est, inp) +
       '<div class="nav-row"><button type="button" class="btn btn-ghost" data-act="back">חזרה לשאלות</button>' +
       '<button type="button" class="btn btn-ghost" data-act="reset">מילוי מחדש</button></div>' +
       '<p class="small-print">השאלון נותן הערכה כללית ואינו ייעוץ מס. החישוב נשען על מדרגות המס ונקודות הזיכוי לשנים 2021 עד 2025, ואינו כולל הפרשי הצמדה וריבית.</p>';
     return h;
+  }
+
+  /* ── פתיחת תיק: העלאת מסמכים וחישוב מדויק ── */
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }); }
+  function openHtml(est, inp) {
+    var ok = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
+    if (!ok.length) return '';
+    if (!API) return '<div class="next"><h2>מה השלב הבא</h2><p>העלאת מסמכים וחישוב מדויק לכל שנת מס. השלב הזה ייפתח בקרוב.</p></div>';
+    if (S.sent) return '<div class="next"><h2>שלחנו לכם קישור אישי</h2><p>הקישור נשלח לכתובת <b>' + esc(S.email) + '</b>. פותחים אותו, מעלים את המסמכים, ומקבלים חישוב מדויק ומדריך אישי להגשה. לא הגיע בתוך כמה דקות? בדקו בתיקיית הספאם.</p></div>';
+    if (S.caseYears === null) {
+      S.caseYears = ok.filter(function (y) { return basis(y, inp).length || fromDocs(y).length; });
+      if (!S.caseYears.length) S.caseYears = ok.slice();
+    }
+    S.caseYears = S.caseYears.filter(function (y) { return ok.indexOf(y) !== -1; });
+    S.marriedYears = S.marriedYears.filter(function (y) { return S.caseYears.indexOf(y) !== -1; });
+    var yo = function (arr) { return arr.slice().sort().map(function (y) { return [y, y]; }); };
+    var h = '<section class="card open"><h2>רוצים חישוב מדויק?</h2>' +
+      '<p class="sub">מעלים את טופסי 106 ועוד כמה אישורים, והמערכת מחשבת לכל שנה את הסכום המדויק. בסוף מקבלים מדריך אישי להגשה, עם כל מה שצריך להקליד ולצרף. הבדיקה בחינם.</p>' +
+      q('אילו שנים לבדוק?', chips('caseYears', yo(ok), true, 'yrs')) +
+      q('האם הייתם נשואים באחת מהשנים האלה?', chips('married', [['no', 'לא'], ['yes', 'כן']], false), 'בקשה של בני זוג נשואים כוללת את ההכנסות של שניהם, ולכן נבקש גם את טופסי 106 של בן או בת הזוג');
+    if (S.married === 'yes') {
+      h += q('באילו שנים?', chips('marriedYears', yo(S.caseYears), true, 'yrs')) +
+        q('בן או בת הזוג', chips('spouseGender', [['m', 'גבר'], ['f', 'אישה']], false));
+    }
+    h += '<div class="q"><div class="row"><label>שם מלא<input type="text" data-in="name" autocomplete="name" maxlength="60" value="' + esc(S.name) + '"></label>' +
+      '<label>כתובת מייל<input type="email" data-in="email" autocomplete="email" maxlength="120" dir="ltr" value="' + esc(S.email) + '"></label>' +
+      '<input type="text" data-in="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
+      '<div class="hint">לכתובת הזאת יישלח הקישור האישי לתיק</div></div>' +
+      '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס. קראתי את <a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
+      (S.openErr ? '<p class="err" role="alert">' + S.openErr + '</p>' : '') +
+      '<div class="nav-row"><span></span><button type="button" class="btn btn-cta" data-act="open"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? 'שולח...' : 'פתיחת תיק ושליחת קישור למייל') + '</button></div></section>';
+    return h;
+  }
+  function serverQ() {
+    var kids = S.hasKids === 'yes';
+    return {
+      gender: S.gender, custody: kids && S.custody === 'yes', kids: kids ? S.kids.slice() : [],
+      degree: (S.g.degree && S.degType) ? { type: S.degType, year: S.degYear } : null,
+      army: (S.g.army && S.armyFull) ? { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full' } : null,
+      multi: S.g.multi ? S.multiYears : [], ni: S.g.ni ? S.niYears : [], town: S.g.town ? S.townYears : [],
+      don: S.g.don ? S.donYears : [], life: S.g.life ? S.lifeYears : [], pens: S.g.pens ? S.pensYears : [],
+      other: S.other.slice(), married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
+    };
+  }
+  var OPEN_ERR = { too_many: 'כבר נפתחו היום כמה תיקים לכתובת הזאת. הקישור נמצא במייל.', busy: 'נפתחו היום הרבה תיקים. נסו שוב מחר.', bad_email: 'כתובת המייל לא תקינה.' };
+  function openCase() {
+    var name = S.name.trim(), email = S.email.trim();
+    S.openErr = '';
+    if (!S.caseYears.length) S.openErr = 'בחרו שנה אחת לפחות.';
+    else if (S.married === 'yes' && !S.marriedYears.length) S.openErr = 'סמנו באילו שנים הייתם נשואים.';
+    else if (name.length < 2) S.openErr = 'חסר שם מלא.';
+    else if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) S.openErr = 'כתובת המייל לא תקינה.';
+    else if (!S.consent) S.openErr = 'כדי לפתוח תיק צריך לסמן את האישור.';
+    if (S.openErr) { render('[data-act="open"]'); return; }
+    S.sending = true; render();
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, site: S.site, years: S.caseYears, q: serverQ() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { S.sending = false; if (r.ok) S.sent = true; else S.openErr = OPEN_ERR[r.error] || 'פתיחת התיק לא הצליחה. נסו שוב בעוד כמה דקות.'; render(); })
+      .catch(function () { S.sending = false; S.openErr = 'פתיחת התיק לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; render(); });
   }
 
   /* ── בדיקות לפני מעבר ── */
@@ -924,6 +1122,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         } else { if (i === -1) arr.push(val); else arr.splice(i, 1); }
       } else S[key] = val;
       if (key === 'hasKids' && val === 'yes' && !S.kids.length) S.kids = [2018];
+      if (key === 'gender' && !S.spouseGender) S.spouseGender = val === 'f' ? 'm' : 'f';
+      if (key === 'married' && val === 'yes' && !S.marriedYears.length) S.marriedYears = (S.caseYears || []).slice();
       render('[data-key="' + key + '"][data-val="' + b.dataset.val + '"]');
       return;
     }
@@ -938,6 +1138,11 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     }
     else if (act === 'back') { S.step = S.step === 4 ? 3 : S.step - 1; render(null, true); }
     else if (act === 'reset') { window.location.reload(); }
+    else if (act === 'open') { openCase(); }
+  });
+  app.addEventListener('input', function (e) {
+    var k = e.target.dataset && e.target.dataset.in; if (!k) return;
+    S[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
   });
 
   app.addEventListener('change', function (e) {

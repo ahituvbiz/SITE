@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>התיק האישי לבדיקת החזר מס | אחיטוב</title>
+<meta name="description" content="דף אישי להעלאת מסמכים ולחישוב מדויק של החזר מס לשכירים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root { --primary:#007DA8; --primary-soft:#E1F3FB; --cta:#D74E3C; --cta-hover:#B83E2E; --text-1:#1A1A1A; --text-2:#555555; --text-meta:#999999; --bg-white:#FFFFFF; --bg-cream:#F8F6F2; --border:#E5E7EB; --positive:#5C8D5A; --positive-soft:#D5E8D4; --warning:#E8B450; --warning-soft:#FFF2CC; --negative:#C53030; --negative-soft:#F8CECC; --s-xs:8px; --s-sm:16px; --s-md:24px; --s-lg:32px; --s-xl:48px; --radius-btn:8px; --radius-card:16px; --shadow-card:0 1px 3px rgba(0,0,0,0.05); --max-width:1200px; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Heebo',system-ui,sans-serif; font-size:17px; overflow-x:hidden; line-height:1.6; color:var(--text-1); background:var(--bg-white); }
+a { color:var(--primary); text-decoration:none; } a:hover { text-decoration:underline; }
+img, svg { max-width:100%; display:block; }
+.container { max-width:var(--max-width); margin:0 auto; padding:0 var(--s-md); }
+h1, h2, h3 { line-height:1.3; color:var(--text-1); }
+/* ── Header (זהה לשאר דפי האתר) ── */
+.header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: var(--s-md); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--primary); text-decoration: none !important; }
+.logo svg { width: 36px; height: 36px; }
+.logo .logo-sub { display: block; font-size: 12px; font-weight: 400; color: var(--text-2); }
+.nav { display: flex; align-items: center; gap: var(--s-md); }
+.nav a { color: var(--text-1); font-weight: 600; font-size: 15px; padding: 8px 4px; transition: color .15s; }
+.nav a:hover { color: var(--primary); text-decoration: none; }
+.nav a.active { color: var(--primary); border-bottom: 2px solid var(--cta); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--primary, #007DA8); border-radius: 2px; transition: all .25s; }
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+@media (max-width: 900px) {
+  .hamburger { display: flex; }
+  .nav { display: none; position: fixed; top: 0; right: 0; width: min(280px, 85vw); height: 100vh; background: #fff; flex-direction: column; padding: 5rem 1.5rem 2rem; gap: 0; box-shadow: -4px 0 20px rgba(0,0,0,.15); z-index: 150; overflow-y: auto; }
+  .nav.open { display: flex; }
+  .nav a { padding: 1rem 0; border-bottom: 1px solid #E1F3FB; font-size: 1.05rem; }
+  .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 140; }
+  .nav-overlay.open { display: block; }
+}
+.header-search { position: relative; display: flex; align-items: center; }
+.header-search input { width: 220px; height: 40px; padding: 0 40px 0 16px; border: 1px solid var(--border); border-radius: 999px; font-family: inherit; font-size: 14px; color: var(--text-1); background: var(--bg-cream); transition: all .15s; }
+.header-search input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(0,125,168,0.1); width: 260px; }
+.header-search input::placeholder { color: var(--text-meta); }
+.header-search-icon { position: absolute; left: 12px; pointer-events: none; color: var(--text-meta); display: flex; }
+.header-search-icon svg { width: 18px; height: 18px; }
+.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.12); max-height: 320px; overflow-y: auto; z-index: 10; display: none; }
+.search-results.open { display: block; }
+.search-results a { display: block; padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-1); font-size: 14px; text-decoration: none; }
+.search-results a:last-child { border-bottom: none; }
+.search-results a:hover { background: var(--bg-cream); text-decoration: none; }
+.search-results .no-results { padding: 16px; color: var(--text-meta); font-size: 14px; text-align: center; }
+@media (max-width: 900px) { .header-search { display: none; } }
+.skip-link { position: absolute; top: -48px; right: 0; left: 0; background: #007DA8; color: #fff !important; padding: 12px 20px; text-align: center; z-index: 99999; text-decoration: none; font-size: 16px; font-weight: 600; transition: top 0.2s ease; border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; outline: 3px solid #D74E3C; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid #007DA8 !important; outline-offset: 2px !important; border-radius: 2px; }
+
+
+.tk { background:var(--bg-cream); padding:var(--s-lg) 0 var(--s-xl); min-height:60vh; }
+.tk .wrap { max-width:760px; margin:0 auto; padding:0 var(--s-sm); }
+.tk h1 { font-size:28px; margin-bottom:8px; }
+.tk .lede { color:var(--text-2); margin-bottom:var(--s-sm); }
+.tk .docs-link { font-size:15.5px; margin-bottom:var(--s-sm); } .tk .docs-link a { font-weight:600; }
+.sum { background:#fff; border-radius:var(--radius-card); padding:var(--s-sm) var(--s-md); box-shadow:var(--shadow-card); margin-bottom:var(--s-md); position:sticky; top:72px; z-index:5; }
+.sum b { font-size:18px; } .bar { height:10px; background:var(--border); border-radius:5px; margin-top:8px; overflow:hidden; } .bar i { display:block; height:100%; width:0; background:var(--positive); transition:width .4s; }
+.grp { font-size:20px; margin:var(--s-md) 0 var(--s-xs); color:var(--primary); }
+.it { background:#fff; border-radius:var(--radius-card); padding:var(--s-sm) var(--s-md); box-shadow:var(--shadow-card); margin-bottom:12px; border-inline-start:6px solid var(--border); }
+.it.fix { border-inline-start-color:var(--negative); } .it.ok { border-inline-start-color:var(--positive); } .it.wait { border-inline-start-color:var(--warning); }
+.it-h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.it-t { font-weight:700; font-size:18px; }
+.chip { flex:none; font-size:13px; font-weight:600; padding:3px 10px; border-radius:12px; background:var(--border); color:var(--text-2); white-space:nowrap; }
+.it.fix .chip { background:var(--negative-soft); color:var(--negative); } .it.ok .chip { background:var(--positive-soft); color:#2f5d2d; } .it.wait .chip { background:var(--warning-soft); color:#7a5a00; }
+.it-help { color:var(--text-2); font-size:15px; margin:4px 0 8px; }
+.it-msg { background:var(--negative-soft); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:15px; } .it.ok .it-msg { background:var(--positive-soft); }
+.it-q { background:var(--primary-soft); border-radius:8px; padding:12px 14px; margin:8px 0; } .it-q b { display:block; margin-bottom:10px; font-size:16px; } .qo { display:flex; flex-wrap:wrap; gap:8px; } .qo .btn { background:#fff; border:1px solid var(--primary); }
+/* הנחיות "איך משיגים את המסמך", נטענות מדף /mismachim-mashkanta/ */
+.lnk.how-t { font-size:15px; color:var(--primary); font-weight:600; text-decoration:none; padding:0; display:inline-block; margin-top:2px; }
+.how { background:var(--bg-cream); border:1px solid var(--border); border-radius:10px; padding:4px 14px 14px; margin:6px 0 10px; font-size:15.5px; }
+.how[hidden], .how .panel[hidden], .how .bank-how[hidden] { display:none; }
+.how h3, .how h4 { font-size:16px; margin-top:14px; }
+.how p { margin-top:10px; } .how ol, .how ul { padding-inline-start:22px; margin-top:8px; } .how li { margin:4px 0; }
+.how .tip { margin-top:12px; background:var(--warning-soft); border-radius:10px; padding:10px 14px; font-size:15px; color:#6B5210; }
+.how .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+.how .links .btn { padding:7px 13px; font-size:14.5px; }
+.how .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.how .tab { border:1px solid var(--border); background:#fff; border-radius:8px; padding:7px 12px; font:inherit; font-size:14.5px; cursor:pointer; color:var(--text-1); }
+.how .tab[aria-selected="true"] { border-color:var(--primary); color:var(--primary); font-weight:600; box-shadow:inset 0 -2px 0 var(--cta); }
+.how .panel { margin-top:10px; }
+.how .banks { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 12px; margin-top:12px; }
+.how .banks button { display:flex; align-items:center; gap:10px; padding:8px 10px 8px 28px; background:#fff; border:1px solid transparent; border-radius:8px; font:inherit; font-size:14.5px; color:var(--text-1); text-align:right; cursor:pointer; position:relative; }
+.how .banks button::after { content:'▾'; position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--primary); font-size:14px; }
+.how .banks button.on { border-color:var(--primary); } .how .banks button.on::after { content:'▴'; }
+.how .banks img { width:60px; height:30px; object-fit:contain; flex:none; } .how .banks b { display:block; color:var(--primary); }
+.how .bank-how { grid-column:1/-1; background:var(--primary-soft); border:1px solid var(--primary); border-radius:12px; padding:12px 16px; }
+.how .bh-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:4px; } .how .bh-head a { font-size:14px; font-weight:600; white-space:nowrap; }
+.how .ltr { direction:ltr; unicode-bidi:isolate; }
+.how-wa { font-size:14px; color:var(--text-2); }
+.it-in { display:block; width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; margin:8px 0 2px; background:#fff; }
+.it-ans { font-size:14px; color:var(--text-2); margin:2px 0 6px; }
+.it-files { list-style:none; font-size:14px; color:var(--text-2); margin:6px 0; } .it-files li::before { content:"📄 "; }
+.it-act { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
+.btn { display:inline-block; font:inherit; font-weight:600; font-size:16px; padding:10px 18px; border-radius:var(--radius-btn); border:0; cursor:pointer; background:var(--primary); color:#fff; text-decoration:none !important; }
+.btn.ghost { background:var(--primary-soft); color:var(--primary); } .btn[disabled], .busy .btn { opacity:.5; pointer-events:none; }
+.lnk { background:none; border:0; font:inherit; font-size:14px; color:var(--text-2); text-decoration:underline; cursor:pointer; }
+.prog { height:8px; background:var(--border); border-radius:4px; margin-top:10px; overflow:hidden; display:none; } .prog i { display:block; height:100%; width:0; background:var(--primary); transition:width .2s; } .busy .prog { display:block; }
+.it-stat { font-size:14px; color:var(--text-2); margin-top:6px; min-height:1em; } .it-err { color:var(--negative); font-size:15px; margin-top:6px; }
+.note { font-size:14px; color:var(--text-2); margin-top:var(--s-md); } .big { text-align:center; padding:var(--s-xl) var(--s-sm); color:var(--text-2); }
+.skip-link { position:absolute; right:-9999px; } .skip-link:focus { right:8px; top:8px; background:#fff; padding:8px; z-index:999; }
+@media (max-width:600px) { .tk h1 { font-size:23px; } .it { padding:14px 16px; } .sum { top:60px; } }
+
+/* ── תוספות לתיק החזר המס ── */
+.steps { display:flex; gap:8px; margin:var(--s-sm) 0 var(--s-md); padding:0; list-style:none; }
+.steps li { flex:1; font-size:13.5px; color:var(--text-meta); padding-top:8px; border-top:4px solid var(--border); }
+.steps li.done { border-color:var(--primary); color:var(--text-2); } .steps li.cur { border-color:var(--cta); color:var(--text-1); font-weight:600; }
+.card { background:#fff; border-radius:var(--radius-card); padding:var(--s-md); box-shadow:var(--shadow-card); margin-bottom:var(--s-sm); }
+.card h2 { font-size:21px; margin-bottom:6px; } .card h3 { font-size:17px; margin:16px 0 6px; } .card p { margin-top:8px; }
+.btn.cta { background:var(--cta); } .btn.cta:hover { background:var(--cta-hover); }
+.ft { width:100%; border-collapse:collapse; font-size:15px; margin-top:6px; }
+.ft th, .ft td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:middle; }
+.ft th { font-size:13.5px; color:var(--text-2); font-weight:600; background:var(--bg-cream); }
+.ft input { font:inherit; font-size:16px; width:130px; max-width:100%; padding:6px 8px; border:1px solid var(--border); border-radius:8px; direction:ltr; text-align:right; }
+.ft .who { color:var(--text-2); font-size:13.5px; }
+.ft .num { font-weight:700; white-space:nowrap; direction:ltr; unicode-bidi:isolate; }
+.ft .fld { direction:ltr; unicode-bidi:isolate; white-space:nowrap; color:var(--primary); font-weight:600; }
+.chk { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:15.5px; } .chk input { width:20px; height:20px; margin-top:3px; flex:none; }
+.yr { border-inline-start:6px solid var(--border); }
+.yr.refund { border-inline-start-color:var(--positive); } .yr.debt { border-inline-start-color:var(--negative); } .yr.stop { border-inline-start-color:var(--warning); }
+.yr-h { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+.yr-h b { font-size:19px; } .yr-amt { font-size:22px; font-weight:700; }
+.yr.refund .yr-amt { color:#2f5d2d; } .yr.debt .yr-amt { color:var(--negative); }
+.box { border-radius:10px; padding:10px 14px; margin-top:10px; font-size:15.5px; }
+.box.red { background:var(--negative-soft); } .box.yel { background:var(--warning-soft); color:#6B5210; } .box.blue { background:var(--primary-soft); } .box.grn { background:var(--positive-soft); }
+.total { text-align:center; } .total .big-n { font-size:clamp(30px,6vw,44px); font-weight:700; color:var(--primary); line-height:1.2; }
+.gd ol { padding-inline-start:22px; } .gd > ol > li { margin:14px 0; } .gd > ol > li > b { font-size:17px; }
+.gd ul { padding-inline-start:20px; margin-top:6px; } .gd li li { margin:4px 0; font-size:15.5px; }
+details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px; background:#fff; } details.acc > summary { cursor:pointer; padding:10px 14px; font-weight:600; } details.acc > div { padding:0 14px 12px; }
+.muted { color:var(--text-2); font-size:14.5px; }
+    .page-updated { font-size: 13px; color: #999999; margin-top: -8px; margin-bottom: 24px; }
+</style>
+<link rel="stylesheet" href="/site-chrome.css?v=3">
+<!--@CHROME:HEAD@-->
+<!-- זיהוי בעל האתר — חייב לרוץ לפני GA4 -->
+<script>
+(function(){
+  window.__pensyaOwner = false;
+  try{
+    var p = new URLSearchParams(location.search);
+    var d = p.get('draft'), n = p.get('notrack');
+    if(d==='1') localStorage.setItem('pensyaDraftMode','1');
+    if(d==='0') localStorage.removeItem('pensyaDraftMode');
+    if(n==='1') localStorage.setItem('pensyaNoTrack','1');
+    if(n==='0') localStorage.removeItem('pensyaNoTrack');
+    window.__pensyaOwner = localStorage.getItem('pensyaDraftMode')==='1'
+                        || localStorage.getItem('pensyaNoTrack')==='1';
+  }catch(e){}
+})();
+</script>
+<!-- Google Analytics 4 — לא נטען כלל עבור בעל האתר -->
+<script>
+(function(){
+  if(window.__pensyaOwner) return;
+  var s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-E3PV7TKMLP';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){dataLayer.push(arguments);};
+  gtag('js', new Date());
+  gtag('config', 'G-E3PV7TKMLP');
+})();
+</script>
+<!-- שלט טיוטא — מקור האמת הוא גיליון Google דרך Apps Script.
+     מוצג רק לבעל האתר (?draft=1), ורק אם הדף אינו מסומן כמוגה בגיליון. -->
+<script>
+(function(){
+  try{ if(localStorage.getItem('pensyaDraftMode')!=='1') return; }catch(e){ return; }
+
+  var API = 'https://script.google.com/macros/s/AKfycbyDN7sz74mDKmnvcL9dWH5NK2tpTH-99iwjlX8xt_18I9ME70xL9D2yIDpuayP3VS8/exec';
+  var TOKEN = 'pensya-proof-df67a53f804b7528';
+
+  function pathKey(){
+    var p = location.pathname.replace(/index\.html$/,'');
+    if(p.charAt(p.length-1) !== '/') p += '/';
+    return p;
+  }
+
+  function post(url, done){
+    // text/plain במכוון — מונע preflight של CORS, ש-Apps Script אינו מטפל בו
+    return fetch(API, {
+      method:'POST', redirect:'follow',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({token:TOKEN, url:url, done:done})
+    });
+  }
+
+  function render(){
+    var h = document.querySelector('header.header'); if(!h) return;
+    var key = pathKey();
+    var d = document.createElement('div');
+    d.id = 'pensya-draft-sign';
+    d.setAttribute('data-nosnippet','');
+    d.style.cssText = 'text-align:center;padding:12px 16px;background:#FFF8E6;border-bottom:2px solid #E8B450';
+    d.innerHTML =
+      '<img src="/design-assets/draft-sign.png" alt="" width="360" height="240"'+
+      ' style="max-width:min(360px,70vw);height:auto;display:block;margin:0 auto">'+
+      '<button type="button" id="pensya-mark-done" style="margin-top:10px;font:600 15px Heebo,sans-serif;'+
+      'background:#5C8D5A;color:#fff;border:0;border-radius:8px;padding:9px 20px;cursor:pointer">'+
+      '✓ סמן כמוגה</button>'+
+      '<div style="font:600 13px/1.5 Heebo,sans-serif;color:#7A5B00;margin-top:8px">'+
+      'סימון פנימי — לא גלוי לגולשים · הביקור הזה לא נספר ב-Analytics<br>'+
+      'כיבוי בכל הדפים: <code>?draft=0</code> · '+
+      '<a href="/proof/" style="color:#7A5B00">מעקב הגהה</a></div>';
+    h.insertAdjacentElement('afterend', d);
+
+    d.querySelector('#pensya-mark-done').addEventListener('click', function(){
+      var b = this;
+      b.disabled = true; b.textContent = 'שומר בגיליון…'; b.style.background = '#999';
+      function fail(msg){
+        b.disabled = false; b.style.background = '#C53030';
+        b.textContent = '✗ ' + msg;
+      }
+      post(key, true)
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          // חובה לוודא שהשרת אישר — אחרת השלט ייעלם בלי שנשמר כלום
+          if(!j || !j.ok){
+            fail((j && /not found/.test(j.error||'')) ? 'הדף לא נמצא בגיליון — הרץ sync()' : 'השמירה נכשלה');
+            return;
+          }
+          d.style.transition = 'opacity .25s'; d.style.opacity = '0';
+          setTimeout(function(){ d.remove(); }, 250);
+        })
+        .catch(function(){ fail('השמירה נכשלה — נסה שוב'); });
+    });
+  }
+
+  fetch(API + '?token=' + encodeURIComponent(TOKEN), {redirect:'follow'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j || !j.ok) return;
+      var e = j.pages[pathKey()];
+      if(e && e.done) return;                  // כבר מוגה — אין שלט
+      if(document.readyState === 'loading'){
+        document.addEventListener('DOMContentLoaded', render);
+      } else { render(); }
+    })
+    .catch(function(){ /* אין רשת / ה-API נפל — לא מציגים שלט */ });
+})();
+</script>
+<!-- התנהגות ה-header המשותף (תפריט נייד) - מקור: site-chrome/site-chrome.js -->
+<script src="/site-chrome.js?v=1" defer></script>
+<!--@/CHROME:HEAD@-->
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header class="header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+      <img src="/design-assets/logo.svg" alt="אחיטוב תכנון פיננסי" width="63" height="44" class="logo-img">
+    </a>
+    <nav class="nav" aria-label="ראשי">
+      <a href="/">בית</a>
+      <a href="/robyectivi/">🤖 רובייקטיבי</a>
+      <a href="/investment/ira/">IRA</a>
+      <a href="/services/">שירותים</a>
+      <a href="/tools/">מחשבונים</a>
+      <a href="/articles/">כדאי לדעת</a>
+      <a href="/about/">אודות</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="תפריט" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-overlay" id="nav-overlay"></div>
+    <div class="header-search">
+      <input type="search" id="site-search" placeholder="חיפוש באתר..." aria-label="חיפוש באתר" autocomplete="off">
+      <span class="header-search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+      </span>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" class="tk">
+<div class="wrap">
+  <h1 id="ttl">התיק האישי לבדיקת החזר מס</h1>
+  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
+  <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
+  <div id="app"><p class="big">טוען את התיק שלכם...</p></div>
+  <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
+</div>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="sf-inner">
+    <div class="sf-grid">
+      <div class="sf-brand">
+        <a href="/" class="logo-footer" aria-label="אחיטוב - תכנון פיננסי אובייקטיבי">
+          <img src="/design-assets/logo-footer.svg" alt="אחיטוב תכנון פיננסי" width="60" height="42" class="logo-footer-img">
+          <span class="logo-obj">אובייקטיבי</span>
+        </a>
+        <p>איתן אחיטוב - יועץ פנסיוני בעל רישיון משרד האוצר. אסור לי לקבל עמלות מחברות הביטוח או הקרנות - ההכנסה היחידה היא שכר טרחה ישיר ושקוף מהלקוח.</p>
+      </div>
+      <div>
+        <h4>מוצרי השקעה</h4>
+        <ul>
+          <li><a href="/savings/">חיסכון והשקעות - כל המדריכים</a></li>
+          <li><a href="/investment/ira/">דף שירות IRA</a></li>
+          <li><a href="/investment/why-not-sp500/">למה לא רק S&amp;P 500</a></li>
+          <li><a href="/savings/keren-kaspit/">קרן כספית</a></li>
+          <li><a href="/savings/hisachon-layeled/">חיסכון לכל ילד</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>כדאי לדעת</h4>
+        <ul>
+          <li><a href="/savings/keren-hishtalmut/">קרן השתלמות</a></li>
+          <li><a href="/articles/lectures/">הרצאות מומלצות</a></li>
+          <li><a href="/about/license/">רישיון יועץ פנסיוני</a></li>
+          <li><a href="/about/advisor-vs-planner-vs-agent/">יועץ מול סוכן מול מתכנן</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>אודות</h4>
+        <ul>
+          <li><a href="/about/">אודות איתן אחיטוב</a></li>
+          <li><a href="/#contact">יצירת קשר</a></li>
+          <li><a href="https://wa.me/972527700599">וואטסאפ: 052-770-0599</a></li>
+          <li><a href="/clients/">אזור הלקוחות 🔒</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bottom">
+      <span>© 2026 אחיטוב תכנון פיננסי. כל הזכויות שמורות.</span>
+      <ul class="sf-social" aria-label="רשתות חברתיות">
+        <li class="sf-fb"><a href="https://www.facebook.com/profile.php?id=100002497065818" target="_blank" rel="noopener" aria-label="פייסבוק" title="פייסבוק"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg></a></li>
+        <li class="sf-li"><a href="https://www.linkedin.com/in/eitan-ahituv/" target="_blank" rel="noopener" aria-label="לינקדאין" title="לינקדאין"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 22 11.1 22 14.24V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4V9z"/></svg></a></li>
+        <li class="sf-ig"><a href="https://www.instagram.com/ahituv.pensya/" target="_blank" rel="noopener" aria-label="אינסטגרם" title="אינסטגרם"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a></li>
+        <li class="sf-wa"><a href="https://whatsapp.com/channel/0029Vb7rZwECcW4iWMbmRn1D" target="_blank" rel="noopener" aria-label="ערוץ וואטסאפ" title="ערוץ וואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.82c2.16 0 4.19.84 5.72 2.37a8.03 8.03 0 0 1 2.37 5.72c0 4.46-3.63 8.09-8.09 8.09a8.2 8.2 0 0 1-4.13-1.13l-.3-.18-3.13.82.84-3.05-.19-.31a8.03 8.03 0 0 1-1.24-4.3c0-4.46 3.63-8.09 8.15-8.09zm4.5 10.13c-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.97-1.21-.73-.65-1.22-1.45-1.36-1.69-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.45-.59 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.46-.28z"/></svg></a></li>
+      </ul>
+      <span class="license-badge">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0L2 4v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V4l-8-4z"/></svg>
+        <a href="/about/license/">רישיון יועץ פנסיוני</a> · משרד האוצר
+      </span>
+    </div>
+    <div class="sf-disclaimer">המידע באתר זה הוא כללי בלבד ואינו מהווה ייעוץ פנסיוני אישי.</div>
+    <div class="sf-access"><a href="/accessibility/">הצהרת נגישות</a></div>
+  </div>
+</footer>
+
+<script src="/hasmacha/lib/pdf-lib.min.js"></script>
+<script>
+(function(){
+var API='';
+var T=new URLSearchParams(location.search).get('t')||'';
+var S=null, busy={}, qEdit={}, howOpen={}, edits={};
+var FILING_URL='https://secapp.taxes.gov.il/srbksOpentik';
+var LBL={missing:'חסר',wait:'התקבל',fix:'דורש תיקון',ok:'תקין',na:'לא נדרש'};
+function $(i){return document.getElementById(i);}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
+function N(n){return Math.round(n).toLocaleString('he-IL');}
+function cls(st){return st==='received'?'wait':st;}
+function UErr(m){this.message=m;this.user=true;}
+
+async function api(body){
+  var last;
+  for(var i=0;i<3;i++){
+    try{ var r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}); return await r.json(); }
+    catch(e){ last=e; await new Promise(function(z){setTimeout(z,1500*(i+1));}); }
+  }
+  throw last;
+}
+async function load(){
+  if(!API){ $('app').innerHTML='<p class="big">השירות עדיין לא פעיל.</p>'; return; }
+  if(!T){ $('app').innerHTML='<p class="big">הקישור חסר. פתחו את הקישור האישי שנשלח אליכם במייל.</p>'; return; }
+  try{ var r=await fetch(API+'?a=file&t='+encodeURIComponent(T)); S=await r.json(); }catch(e){ S={ok:false}; }
+  if(!S.ok){ $('app').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהקישור שגוי. אפשר לפתוח תיק חדש מ<a href="/hechzer-mas/">שאלון הזכאות</a>.</p>'; return; }
+  render();
+}
+
+/* ── שלב המסמכים ── */
+function itemHtml(it){
+  var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+LBL[c]+'</span></div>';
+  var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
+  if(it.q){
+    if(needQ) h+='<div class="it-q"><b>'+E(it.q.t)+'</b><div class="qo">'+it.q.o.map(function(o){return '<button class="btn ghost" data-ans="'+it.iid+'" data-v="'+E(o[0])+'">'+E(o[1])+'</button>';}).join('')+'</div></div>';
+    else h+='<p class="it-ans">'+E(((it.q.o.filter(function(o){return o[0]===it.ans;})[0])||[])[1]||'')+'. <button class="lnk" data-qe="'+it.iid+'">שינוי</button></p>';
+  }
+  if(it.st!=='na'&&!needQ){
+    var ho=!!howOpen[it.iid];
+    h+='<p class="it-help">'+E(it.help)+(it.how.length?' <button type="button" class="lnk" data-how="'+it.iid+'" aria-expanded="'+ho+'">איך משיגים את המסמך? '+(ho?'▴':'▾')+'</button>':'')+'</p>';
+    if(it.how.length&&ho) h+='<div class="how"><ol>'+it.how.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ol></div>';
+    if(it.msg) h+='<div class="it-msg">'+E(it.msg)+'</div>';
+    if(it.files.length) h+='<ul class="it-files">'+it.files.map(function(f){return '<li>'+E(f)+'</li>';}).join('')+'</ul>';
+    h+='<div class="it-act"><label class="btn'+(it.files.length?' ghost':'')+'">'+(it.files.length?'הוספת קובץ':'בחירת קבצים או צילום')+'<input type="file" multiple accept="application/pdf,image/*" hidden data-up="'+it.iid+'"></label>';
+    if(it.files.length&&it.st==='received') h+='<button class="btn ghost" data-chk="'+it.iid+'">בדיקה חוזרת</button>';
+    if(it.files.length) h+='<button class="lnk" data-rep="'+it.iid+'">מחיקה והעלאה מחדש</button>';
+    h+='</div>';
+  }
+  h+='<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>';
+  return h;
+}
+function docsHtml(){
+  var req=S.items.filter(function(i){return i.st!=='na';}), ok=req.filter(function(i){return i.st==='ok';}).length, tot=req.length;
+  var h='<div class="sum"><b>'+(ok===tot?'כל המסמכים התקבלו ונקראו':(ok+' מתוך '+tot+' מסמכים תקינים'))+'</b><div class="bar"><i style="width:'+(tot?Math.round(100*ok/tot):0)+'%"></i></div></div>';
+  var gen=S.items.filter(function(i){return !i.yr;});
+  if(gen.length) h+='<h2 class="grp">מסמכים כלליים</h2>'+gen.map(itemHtml).join('');
+  S.years.forEach(function(y){
+    var its=S.items.filter(function(i){return i.yr===y;}); if(!its.length) return;
+    h+='<h2 class="grp">שנת המס '+y+'</h2>'+its.map(itemHtml).join('');
+  });
+  return h;
+}
+
+/* ── שלב אישור הנתונים ── */
+function confirmHtml(){
+  var h='<div class="card"><h2>אישור הנתונים</h2><p>אלה המספרים שנקראו מהמסמכים שלכם. עברו עליהם מול המסמכים, ותקנו מספר שנקרא לא נכון. החישוב נעשה לפי מה שמופיע כאן.</p>';
+  S.years.forEach(function(y){
+    var fs=S.facts.filter(function(f){return f.yr===y;}); if(!fs.length) return;
+    h+='<h3>שנת '+y+'</h3>';
+    fs.forEach(function(f){
+      h+='<table class="ft"><thead><tr><th colspan="2">'+E(f.title)+(f.sub?' · '+E(f.sub):'')+'</th></tr></thead><tbody>';
+      f.fields.forEach(function(x){
+        var v=(edits[f.iid]&&edits[f.iid][x.k]!==undefined)?edits[f.iid][x.k]:(x.v==null?'':x.v);
+        h+='<tr><td>'+E(x.label)+(x.k==='months'&&x.v==null?' <span class="muted">(לא נקרא מהטופס, מלאו בבקשה)</span>':'')+'</td><td><input type="number" inputmode="decimal" min="0" step="any" data-f="'+f.iid+':'+x.k+'" value="'+E(v)+'" aria-label="'+E(x.label)+'"></td></tr>';
+      });
+      h+='</tbody></table>';
+    });
+  });
+  h+='<label class="chk"><input type="checkbox" id="declare"><span>המסמכים שהעליתי כוללים את כל ההכנסות שלי'+(S.people.length>1?' ושל בן או בת הזוג':'')+' בשנים האלה: כל המעסיקים, קצבאות, ותשלומים מביטוח לאומי. אם חסרה הכנסה, החישוב יהיה שגוי, והגשה לפיו עלולה להסתיים בחוב.</span></label>'
+    +'<div class="it-err" id="cf-err"></div><div class="it-act"><button class="btn cta" id="do-confirm">אישור וחישוב</button></div></div>';
+  return h;
+}
+
+/* ── שלב התוצאה ── */
+function personRows(p,name){
+  return '<tr><td>'+E(name)+'</td><td class="num">'+N(p.income)+'</td><td class="num">'+N(p.withheld)+'</td><td class="num">'+N(p.due)+'</td><td class="num">'+N(p.diff)+'</td></tr>';
+}
+function yearHtml(y){
+  var r=S.calc[y]; if(!r) return '';
+  var h='<div class="card yr '+r.verdict+'"><div class="yr-h"><b>שנת המס '+y+'</b>';
+  if(r.verdict==='refund') h+='<span class="yr-amt">החזר של '+N(r.total)+' ₪</span>';
+  else if(r.verdict==='debt') h+='<span class="yr-amt">לא להגיש</span>';
+  else if(r.verdict==='zero') h+='<span class="yr-amt">אין החזר</span>';
+  else h+='<span class="yr-amt">החישוב נעצר</span>';
+  h+='</div>';
+  if(r.verdict==='debt') h+='<div class="box red"><b>אל תגישו בקשה על השנה הזאת.</b> לפי המסמכים, המס שנוכה מכם ב-'+y+' נמוך מהמס שהגיע, בכ-'+N(-r.total)+' ₪. בקשה להחזר היא דוח שנתי לכל דבר: אם תוגש, רשות המסים תדרוש את ההפרש, עם ריבית והצמדה, ואי אפשר למשוך אותה אחרי ההגשה.</div>';
+  if(r.verdict==='zero') h+='<div class="box blue">המס שנוכה תואם את המס שהגיע. אין טעם להגיש בקשה על השנה הזאת.</div>';
+  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה, ולא כדאי להגיש אותה לפי החישוב שלנו.</div>';
+  if(r.persons&&r.persons.length){
+    h+='<table class="ft"><thead><tr><th></th><th>הכנסה</th><th>מס שנוכה</th><th>מס לפי החישוב</th><th>הפרש</th></tr></thead><tbody>';
+    r.persons.forEach(function(p){ h+=personRows(p,p.pid==='p2'?'בן/בת הזוג':S.name); });
+    h+='</tbody></table>';
+    r.persons.forEach(function(p){ h+='<p class="muted">'+E(p.pid==='p2'?'בן/בת הזוג':S.name)+': '+p.points+' נקודות זיכוי ('+p.parts.map(function(x){return E(x[0])+' '+x[1];}).join(', ')+')'+(p.pens?', זיכוי על הפקדות לקצבה '+N(p.pens)+' ₪':'')+(p.don?', זיכוי על תרומות '+N(p.don)+' ₪':'')+(p.ded?', ניכוי על הפקדה עצמאית '+N(p.ded)+' ₪':'')+(p.credDep?', זיכוי על הפקדה עצמאית '+N(p.credDep)+' ₪':'')+(p.life?', זיכוי על ביטוח חיים '+N(p.life)+' ₪':'')+'</p>'; });
+  }
+  (r.notes||[]).forEach(function(n){ h+='<div class="box blue">'+E(n)+'</div>'; });
+  return h+'</div>';
+}
+function guideHtml(){
+  var G=S.guide, ys=G.map(function(g){return g.y;}), skip=S.years.filter(function(y){return ys.indexOf(y)===-1;});
+  var h='<div class="card gd"><h2>הגשה עצמית: המדריך האישי שלכם</h2><p>ההגשה נעשית באתר רשות המסים, בחינם. כל מה שצריך להקליד ולצרף מופיע כאן, לפי המסמכים שלכם. כדאי לפתוח את המדריך במסך אחד ואת אתר רשות המסים במסך שני.</p><ol>';
+  h+='<li><b>מכינים מראש</b><ul><li>תעודת זהות וטלפון נייד, לזיהוי.</li><li>כרטיס אשראי. בהרשמה הראשונה לאזור האישי רשות המסים משתמשת בו לאימות הזהות, בלי חיוב.</li><li>הקבצים שהעליתם לכאן, שמורים במחשב או בטלפון. הרשימה לכל שנה מופיעה בשלב 5.</li></ul></li>';
+  h+='<li><b>נכנסים למערכת של רשות המסים</b><p>המערכת נקראת "פתיחת תיק להחזר מס". <a class="btn ghost" href="'+FILING_URL+'" target="_blank" rel="noopener">כניסה למערכת</a></p><p class="muted">מזדהים עם מספר תעודת הזהות והקוד שמגיע בהודעה לטלפון. מי שלא רשום עדיין לאזור האישי עובר הרשמה קצרה: עונים על שתי שאלות זיהוי, ומקבלים קוד.</p></li>';
+  h+='<li><b>פותחים תיק ובוחרים שנים</b><ul><li>מאשרים את הפרטים האישיים שהמערכת מציגה.</li><li>בבחירת השנים מסמנים <b>רק</b>: '+ys.join(', ')+'.</li>'
+    +(skip.length?'<li><b>לא מסמנים</b>: '+skip.map(function(y){var v=S.calc[y]?S.calc[y].verdict:'';return y+' ('+(v==='debt'?'החישוב מראה חוב':v==='zero'?'אין החזר':'החישוב לא הושלם')+')';}).join(', ')+'.</li>':'')
+    +(G.some(function(g){return g.married;})?'<li>אם המערכת שואלת על שנה שבה השתנה המצב המשפחתי, בוחרים בבקשה משותפת לשני בני הזוג. כך בנוי גם החישוב כאן.</li>':'')
+    +'<li>מאשרים את הסיכום ואת ההצהרה. המערכת בודקת כל שנה, ואז שולחת הודעה עם קישור להגשת הדוח.</li></ul></li>';
+  h+='<li><b>מקלידים את הנתונים, שנה אחרי שנה</b><p>בכל שנה מקלידים רק את השדות שבטבלה. שדה שלא מופיע כאן נשאר ריק. מספר השדה מודפס ליד כל שורה בטופס. אם הכותרת שליד מספר השדה שונה ממה שכתוב כאן, הולכים לפי הכותרת.</p>';
+  G.forEach(function(g,i){
+    h+='<details class="acc"'+(i===0?' open':'')+'><summary>שנת '+g.y+' · החזר צפוי '+N(g.total)+' ₪</summary><div><table class="ft"><thead><tr><th>שדה</th><th>מה מקלידים</th><th>סכום</th></tr></thead><tbody>';
+    g.rows.forEach(function(r){ h+='<tr><td class="fld">'+E(r.f)+'</td><td>'+E(r.l)+(g.married?'<div class="who">'+E(r.who)+'</div>':'')+(r.h?'<div class="who">'+E(r.h)+'</div>':'')+'</td><td class="num">'+N(r.v)+'</td></tr>'; });
+    h+='</tbody></table>'+(g.married?'<p class="muted">לכל שדה יש שני מספרים: הראשון לבן הזוג הרשום והשני לבן או בת הזוג. מקלידים כל סכום בעמודה של האדם שהוא שייך לו, לפי השמות שהמערכת מציגה.</p>':'<p class="muted">לכל שדה יש שני מספרים. מקלידים בעמודה שבה מופיע השם שלכם.</p>');
+    if(g.personal.length) h+='<p><b>פרטים אישיים ונקודות זיכוי:</b></p><ul>'+g.personal.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul>';
+    h+='</div></details>';
+  });
+  h+='</li><li><b>מצרפים את המסמכים</b><p>לכל שנה מצרפים את הקבצים שהעליתם לכאן:</p>';
+  G.forEach(function(g){ h+='<details class="acc"><summary>שנת '+g.y+': '+g.attach.length+' מסמכים</summary><div><ul>'+g.attach.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul></div></details>'; });
+  h+='</li><li><b>מעדכנים חשבון בנק</b><p>ההחזר מועבר רק לחשבון על שמכם. מקלידים את פרטי החשבון מהאישור או מהצ\'ק שצירפתם: בנק, סניף ומספר חשבון.</p></li>';
+  h+='<li><b>בודקים ומשדרים</b><ul><li>לפני השידור עוברים שוב על המספרים מול הטבלה שכאן.</li><li>אם המערכת מציגה חישוב, ההחזר אמור להיות קרוב לסכום שמופיע אצלנו. אם מופיע חוב, או סכום שונה מאוד, עוצרים ולא משדרים.</li><li>אחרי השידור שומרים את אישור ההגשה.</li></ul></li>';
+  h+='<li><b>מה קורה אחר כך</b><p>פקיד השומה בודק את הבקשה, ולפעמים מבקש מסמך נוסף. בסיום מתקבלת הודעת שומה, באזור האישי ובדואר, וההחזר מועבר לחשבון הבנק עם הפרשי הצמדה וריבית.</p></li></ol>';
+  h+='<p class="muted">המדריך נכתב לפי ההנחיות הרשמיות של רשות המסים. המסכים במערכת עשויים להיראות מעט אחרת.</p></div>';
+  return h;
+}
+function cpaHtml(){
+  var h='<div class="card"><h2>הגשה דרך רואה חשבון</h2>';
+  if(S.pay==='none'){
+    h+='<p>מעדיפים לא להגיש לבד? '+E(S.cpa)+' יכול להגיש את הבקשה עבורכם, כמייצג מול רשות המסים, ולטפל בפניות של פקיד השומה.</p>'
+      +(S.price?'<p>המחיר: <b>'+N(S.price.per)+' ₪ לשנת מס</b>. אצלכם '+S.price.years+' שנים עם החזר, סך הכול '+N(S.price.total)+' ₪.</p>':'')
+      +'<div class="it-err" id="pay-err"></div><div class="it-act"><button class="btn" id="do-pay">אני רוצה שרואה חשבון יגיש עבורי</button></div>';
+  } else if(S.pay==='requested'){
+    h+=S.payUrl?'<p>נשאר להשלים את התשלום. אחריו התיק עובר לרואה החשבון.</p><div class="it-act"><a class="btn cta" href="'+E(S.payUrl)+'" target="_blank" rel="noopener">מעבר לתשלום</a></div><p class="muted">אחרי התשלום הדף יתעדכן, ותקבלו מייל.</p>'
+      :'<div class="box blue">הבקשה התקבלה. נחזור אליכם במייל עם פרטי התשלום וההמשך.</div>';
+  } else {
+    h+='<div class="box grn">התשלום התקבל, והתיק אצל '+E(S.cpa)+'.</div><h3>ייפוי כוח</h3>';
+    if(S.poa) h+='<p>אישרתם את ייפוי הכוח. תודה.</p>';
+    else h+='<p>כדי להגיש בשמכם, רואה החשבון צריך ייפוי כוח. '+(S.poaSent?'<b>הבקשה כבר נשלחה.</b>':'הוא שולח בקשה ברשות המסים, ותקבלו על כך מייל מאיתנו.')+' מאשרים אותה כך:</p><ol style="padding-inline-start:22px"><li>נכנסים לאזור האישי באתר רשות המסים ומזדהים.</li><li>פותחים את בקשת ייפוי הכוח שמחכה לאישור. היא מופיעה בהודעות, או תחת ייפויי כוח.</li><li>בודקים שהשם הוא של '+E(S.cpa)+', ומאשרים.</li></ol>'
+      +(S.poaSent?'<div class="it-err" id="poa-err"></div><div class="it-act"><button class="btn" id="do-poa">אישרתי את ייפוי הכוח</button></div>':'');
+    h+='<h3>מצב ההגשה</h3><table class="ft"><tbody>';
+    S.guide.forEach(function(g){ var f=S.filing[g.y]; h+='<tr><td>שנת '+g.y+'</td><td>'+(f?'<b>הוגשה</b> ב-'+String(f.at).slice(0,10).split('-').reverse().join('.')+(f.note?'<div class="who">'+E(f.note)+'</div>':''):'מחכה להגשה')+'</td></tr>'; });
+    h+='</tbody></table>';
+  }
+  return h+'</div>';
+}
+function resultHtml(){
+  var ys=S.guide.map(function(g){return g.y;}), total=S.guide.reduce(function(a,g){return a+g.total;},0);
+  var h='<div class="card total">'+(ys.length?'<div class="muted">סך הכול להחזר, לשנים '+ys.join(', ')+'</div><div class="big-n">'+N(total)+' ₪</div><p class="muted">לפי המסמכים שהעליתם. הסכום הסופי נקבע בשומה של רשות המסים, ומתווספים אליו הפרשי הצמדה וריבית.</p>'
+    :'<div class="big-n">אין שנה להגשה</div><p class="muted">לפי המסמכים, באף אחת מהשנים שנבדקו לא יוצא החזר שאפשר להגיש.</p>')+'</div>';
+  (S.notes||[]).forEach(function(n){ h+='<div class="box blue">'+E(n)+'</div>'; });
+  S.years.forEach(function(y){ h+=yearHtml(y); });
+  if(S.guide.length&&S.pay==='none') h+=guideHtml();
+  if(S.guide.length) h+=cpaHtml();
+  if(S.pay==='none') h+='<p><button class="lnk" id="do-reopen">חזרה לתיקון מסמכים או נתונים</button></p>';
+  return h;
+}
+function stepsBar(cur){
+  var names=['מסמכים','אישור הנתונים','התוצאה','הגשה'];
+  return '<ol class="steps">'+names.map(function(n,i){var c=i+1<cur?'done':(i+1===cur?'cur':'');return '<li class="'+c+'"'+(c==='cur'?' aria-current="step"':'')+'>'+n+'</li>';}).join('')+'</ol>';
+}
+function render(){
+  $('ttl').textContent='תיק החזר המס של '+S.name;
+  var cur=S.confirmed?(S.pay==='none'?3:4):(S.docsDone?2:1);
+  var h=stepsBar(cur);
+  if(S.confirmed) h+=resultHtml();
+  else { if(S.docsDone) h+=confirmHtml(); h+=docsHtml(); }
+  $('app').innerHTML=h;
+  $('lede').hidden=!!S.confirmed;
+}
+function ui(iid){
+  var el=$('it-'+iid);
+  return { busy:function(b){busy[iid]=b; if(el) el.classList.toggle('busy',b);}, stat:function(t){if(el) el.querySelector('.it-stat').textContent=t;},
+    err:function(t){if(el) el.querySelector('.it-err').textContent=t;}, prog:function(f){if(el) el.querySelector('.prog i').style.width=Math.round(f*100)+'%';} };
+}
+
+/* ---- הכנת הקבצים: PDF כמו שהוא (אחרי בדיקת סיסמה), תמונות מאוחדות ל-PDF אחד ---- */
+function isPdf(b){return b[0]===37&&b[1]===80&&b[2]===68&&b[3]===70;}
+function hasEncrypt(b){ // מחפש "/Encrypt"
+  var p=[47,69,110,99,114,121,112,116];
+  outer: for(var i=0,n=b.length-8;i<n;i++){ if(b[i]!==47) continue; for(var j=1;j<8;j++) if(b[i+j]!==p[j]) continue outer; return true; }
+  return false;
+}
+var pdfjsP=null;
+function pdfjs(){
+  if(!pdfjsP) pdfjsP=new Promise(function(res,rej){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload=function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; res(window.pdfjsLib); }; s.onerror=rej; document.head.appendChild(s); });
+  return pdfjsP;
+}
+async function needsPassword(bytes){
+  if(!hasEncrypt(bytes)) return false;
+  try{ var lib=await pdfjs(); var doc=await lib.getDocument({data:bytes.slice()}).promise; doc.destroy(); return false; }
+  catch(e){ return (e&&e.name==='PasswordException'); }
+}
+async function imgToJpeg(file){
+  var bmp;
+  try{ bmp=await createImageBitmap(file); }
+  catch(e){ bmp=await new Promise(function(res,rej){ var im=new Image(); im.onload=function(){res(im);}; im.onerror=function(){rej(new UErr('לא הצלחנו לקרוא את התמונה "'+file.name+'". נסו לצלם שוב או לשמור אותה כ-JPG.'));}; im.src=URL.createObjectURL(file); }); }
+  var w=bmp.width,h=bmp.height,m=2200,k=Math.min(1,m/Math.max(w,h));
+  var cv=document.createElement('canvas'); cv.width=Math.round(w*k); cv.height=Math.round(h*k);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  var blob=await new Promise(function(res){cv.toBlob(res,'image/jpeg',0.85);});
+  return {bytes:new Uint8Array(await blob.arrayBuffer()),w:cv.width,h:cv.height};
+}
+async function prepare(files){
+  var out=[], imgs=[];
+  for(var i=0;i<files.length;i++){
+    var f=files[i], head=new Uint8Array(await f.slice(0,5).arrayBuffer());
+    if(isPdf(head)){
+      var bytes=new Uint8Array(await f.arrayBuffer());
+      if(await needsPassword(bytes)) throw new UErr('הקובץ "'+f.name+'" מוגן בסיסמה, ואי אפשר לקרוא אותו. פתחו אותו עם הסיסמה, בחרו "הדפסה" ואז "שמירה כ-PDF", והעלו את הקובץ החדש.');
+      out.push(bytes);
+    } else if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)){ imgs.push(f); }
+    else throw new UErr('הקובץ "'+f.name+'" אינו PDF או תמונה. אם זה קובץ וורד או אקסל, שמרו אותו כ-PDF והעלו שוב.');
+  }
+  if(imgs.length){
+    var doc=await PDFLib.PDFDocument.create();
+    for(var j=0;j<imgs.length;j++){
+      var im=await imgToJpeg(imgs[j]), emb=await doc.embedJpg(im.bytes);
+      var land=im.w>im.h, PW=land?842:595, PH=land?595:842, s=Math.min((PW-30)/im.w,(PH-30)/im.h);
+      var pg=doc.addPage([PW,PH]); pg.drawImage(emb,{x:(PW-im.w*s)/2,y:(PH-im.h*s)/2,width:im.w*s,height:im.h*s});
+    }
+    out.push(await doc.save());
+  }
+  return out;
+}
+function b64(part){ return new Promise(function(res,rej){ var fr=new FileReader(); fr.onload=function(){res(fr.result.slice(fr.result.indexOf(',')+1));}; fr.onerror=rej; fr.readAsDataURL(new Blob([part])); }); }
+function putDirect(url,bytes,onp){
+  return new Promise(function(res,rej){
+    var x=new XMLHttpRequest(); x.open('PUT',url); x.setRequestHeader('Content-Type','application/pdf');
+    x.upload.onprogress=function(e){ if(e.lengthComputable) onp(e.loaded/e.total); };
+    x.onload=function(){ if(x.status===200||x.status===201){ try{ res(JSON.parse(x.responseText).id); }catch(e){ rej(e); } } else rej(new Error('put '+x.status)); };
+    x.onerror=function(){ rej(new Error('network')); };
+    x.send(new Blob([bytes],{type:'application/pdf'}));
+  });
+}
+async function sendOne(iid,bytes,onp,label){
+  var r=await api({a:'init',t:T,iid:iid,size:bytes.length,label:label||''});
+  if(!r.ok) throw new Error(r.error);
+  if(r.url){ // העלאה ישירה לדרייב; אם נחסמת, עוברים להעלאה בחלקים דרך השרת
+    try{ var fid=await putDirect(r.url,bytes,onp); var d=await api({a:'done',t:T,sid:r.sid,fid:fid}); if(d.ok) return; if(d.error==='not_pdf') throw new UErr('הקובץ אינו PDF תקין.'); }
+    catch(e){ if(e&&e.user) throw e; console.warn('direct upload failed, using relay',e); }
+    onp(0); r=await api({a:'init',t:T,iid:iid,size:bytes.length,label:label||''}); if(!r.ok) throw new Error(r.error);
+  }
+  var off=0, CH=r.chunk;
+  while(off<bytes.length){
+    var part=bytes.subarray(off,Math.min(off+CH,bytes.length));
+    var c=await api({a:'chunk',t:T,sid:r.sid,off:off,b64:await b64(part)});
+    if(!c.ok) throw new Error(c.error);
+    off+=part.length; onp(off/bytes.length);
+  }
+}
+
+var ERRS={confirmed:'הנתונים כבר אושרו. כדי לשנות מסמך, חזרו קודם לשלב המסמכים.',too_many_files:'אפשר להעלות עד 6 קבצים לכל מסמך.',size:'הקובץ גדול מדי.'};
+async function runCheck(iid){
+  var u=ui(iid); u.busy(true); u.stat('קורא את המסמך, זה לוקח עד חצי דקה...');
+  try{ var r=await api({a:'check',t:T,iid:iid}); busy[iid]=false; if(r.ok){ S=r; render(); } else { await load(); } }
+  catch(e){ busy[iid]=false; u.busy(false); u.stat(''); u.err('הבדיקה לא הצליחה. בדקו את החיבור לאינטרנט ולחצו על "בדיקה חוזרת".'); }
+}
+async function handle(iid,files){
+  var u=ui(iid); u.err(''); u.busy(true); u.prog(0);
+  try{
+    u.stat('מכין את הקבצים...');
+    var list=await prepare(files), total=list.reduce(function(a,b){return a+b.length;},0), done=0;
+    for(var i=0;i<list.length;i++){
+      u.stat('מעלה'+(list.length>1?' קובץ '+(i+1)+' מתוך '+list.length:'')+'...');
+      await sendOne(iid,list[i],function(f){u.prog((done+f*list[i].length)/total);},'');
+      done+=list[i].length;
+    }
+    busy[iid]=false; await runCheck(iid);
+  }catch(e){
+    busy[iid]=false; u.busy(false); u.stat('');
+    u.err(e&&e.user?e.message:(ERRS[e&&e.message]||'ההעלאה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'));
+    if(!(e&&e.user)) console.error(e);
+  }
+}
+document.addEventListener('change',function(ev){
+  var t=ev.target; if(!t.getAttribute) return;
+  var iid=t.getAttribute('data-up');
+  if(iid&&t.files.length){ handle(iid,[].slice.call(t.files)); return; }
+  var f=t.getAttribute('data-f');
+  if(f){ var p=f.split(':'); edits[p[0]]=edits[p[0]]||{}; edits[p[0]][p[1]]=t.value; }
+});
+document.addEventListener('click',async function(ev){
+  if(!ev.target.closest) return;
+  var b;
+  if((b=ev.target.closest('[data-how]'))){ var id=b.getAttribute('data-how'); howOpen[id]=!howOpen[id]; render(); return; }
+  if((b=ev.target.closest('[data-qe]'))){ qEdit[b.getAttribute('data-qe')]=true; render(); return; }
+  if((b=ev.target.closest('[data-chk]'))){ runCheck(b.getAttribute('data-chk')); return; }
+  if((b=ev.target.closest('[data-rep]'))){
+    var iid=b.getAttribute('data-rep'), u=ui(iid);
+    if(!b.getAttribute('data-sure')){ b.setAttribute('data-sure','1'); b.textContent='לחיצה נוספת מוחקת את הקבצים שהועלו לפריט הזה'; return; }
+    u.busy(true); u.stat('מוחק...');
+    try{ var r=await api({a:'replace',t:T,iid:iid}); busy[iid]=false; if(r.ok){ S=r; render(); } else load(); }
+    catch(e){ busy[iid]=false; u.busy(false); u.err('הפעולה לא הצליחה, נסו שוב.'); }
+    return;
+  }
+  if((b=ev.target.closest('[data-ans]'))){
+    var i2=b.getAttribute('data-ans'), u2=ui(i2);
+    u2.err(''); u2.busy(true); u2.stat('שומר...');
+    try{
+      var r2=await api({a:'answer',t:T,iid:i2,v:b.getAttribute('data-v')});
+      busy[i2]=false;
+      if(!r2.ok){ u2.busy(false); u2.stat(''); u2.err(r2.error==='has_files'?'כדי להקטין את מספר המעסיקים, מחקו קודם את הקבצים שהועלו למעסיק הנוסף.':'השמירה לא הצליחה, נסו שוב.'); return; }
+      qEdit[i2]=false; S=r2; render();
+    }catch(x){ busy[i2]=false; u2.busy(false); u2.stat(''); u2.err('השמירה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
+    return;
+  }
+  async function act(btn,errId,body,msgs){
+    btn.disabled=true; if(errId&&$(errId)) $(errId).textContent='';
+    try{ var r=await api(body); if(r.ok){ S=r; edits={}; render(); window.scrollTo(0,0); } else { btn.disabled=false; if(errId&&$(errId)) $(errId).textContent=(msgs&&msgs[r.error])||'הפעולה לא הצליחה, נסו שוב.'; } }
+    catch(e){ btn.disabled=false; if(errId&&$(errId)) $(errId).textContent='הפעולה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; }
+  }
+  if(ev.target.id==='do-confirm'){
+    if(!$('declare').checked){ $('cf-err').textContent='סמנו את ההצהרה שלמעלה כדי להמשיך.'; return; }
+    var miss=[].some.call(document.querySelectorAll('[data-f$=":months"]'),function(x){return !(+x.value>=1&&+x.value<=12);});
+    if(miss){ $('cf-err').textContent='מלאו את מספר חודשי העבודה (1 עד 12) בכל טופס 106.'; return; }
+    [].forEach.call(document.querySelectorAll('[data-f]'),function(x){ var p=x.getAttribute('data-f').split(':'); edits[p[0]]=edits[p[0]]||{}; edits[p[0]][p[1]]=x.value; });
+    act(ev.target,'cf-err',{a:'confirm',t:T,declare:true,edits:edits},{docs_missing:'חסרים מסמכים.'}); return;
+  }
+  if(ev.target.id==='do-pay'){ act(ev.target,'pay-err',{a:'pay',t:T}); return; }
+  if(ev.target.id==='do-poa'){ act(ev.target,'poa-err',{a:'poa',t:T}); return; }
+  if(ev.target.id==='do-reopen'){ act(ev.target,null,{a:'reopen',t:T}); return; }
+});
+load();
+})();
+</script>
+</body>
+</html>
