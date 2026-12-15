@@ -76,6 +76,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .it-help { color:var(--text-2); font-size:15px; margin:4px 0 8px; }
 .it-msg { background:var(--negative-soft); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:15px; } .it.ok .it-msg { background:var(--positive-soft); }
 .it-q { background:var(--primary-soft); border-radius:8px; padding:12px 14px; margin:8px 0; } .it-q b { display:block; margin-bottom:10px; font-size:16px; } .qo { display:flex; flex-wrap:wrap; gap:8px; } .qo .btn { background:#fff; border:1px solid var(--primary); }
+.it-in { display:block; width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid var(--border); border-radius:8px; margin:8px 0 2px; background:#fff; }
 .it-ans { font-size:14px; color:var(--text-2); margin:2px 0 6px; }
 .it-files { list-style:none; font-size:14px; color:var(--text-2); margin:6px 0; } .it-files li::before { content:"📄 "; }
 .it-act { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
@@ -331,7 +332,7 @@ async function load(){
   render();
 }
 function itemHtml(it){
-  var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+LBL[c]+'</span></div>';
+  var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+((it.opt&&it.st==='missing')?'לא חובה':LBL[c])+'</span></div>';
   h+='<p class="it-help">'+E(it.help)+(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':'')+'</p>';
   var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
   if(it.q&&!S.closed){
@@ -341,6 +342,7 @@ function itemHtml(it){
   if(it.msg) h+='<div class="it-msg">'+E(it.msg)+'</div>';
   if(it.files.length) h+='<ul class="it-files">'+it.files.map(function(f){return '<li>'+E(f)+'</li>';}).join('')+'</ul>';
   if(!S.closed&&!needQ){
+    if(it.opt) h+='<input type="text" class="it-in" data-lbl="'+it.iid+'" maxlength="70" placeholder="מה המסמך? למשל: אישור על מתנה מההורים">';
     h+='<div class="it-act">';
     if(it.type==='hasmacha'){ if(it.st!=='ok') h+='<a class="btn" href="/hasmacha/?t='+encodeURIComponent(T)+'&i='+it.iid+'">מעבר לחתימה דיגיטלית</a>'; }
     else {
@@ -354,7 +356,7 @@ function itemHtml(it){
 }
 function render(){
   $('ttl').textContent='המסמכים לבקשת המשכנתא של '+S.name;
-  var ok=S.items.filter(function(i){return i.st==='ok';}).length, tot=S.items.length;
+  var req=S.items.filter(function(i){return !i.opt;}), ok=req.filter(function(i){return i.st==='ok';}).length, tot=req.length;
   $('sum').hidden=false;
   $('sum-t').textContent=ok===tot?'כל המסמכים התקבלו ותקינים. תודה! איתן ימשיך מכאן.':(ok+' מתוך '+tot+' מסמכים תקינים');
   $('sum-b').style.width=(tot?Math.round(100*ok/tot):0)+'%';
@@ -363,8 +365,10 @@ function render(){
     var its=S.items.filter(function(i){return i.pid===p.pid;}); if(!its.length) return;
     h+='<h2 class="grp">'+E(p.name)+(p.role==='g'?' (ערב/ה)':'')+'</h2>'+its.map(itemHtml).join('');
   });
-  var rest=S.items.filter(function(i){return !i.pid;});
+  var rest=S.items.filter(function(i){return !i.pid&&!i.opt;});
   if(rest.length) h+='<h2 class="grp">'+(S.people.length?'מסמכים כלליים':'המסמכים')+'</h2>'+rest.map(itemHtml).join('');
+  var extra=S.items.filter(function(i){return i.opt;});
+  if(extra.length&&!(S.closed&&!extra[0].files.length)) h+='<h2 class="grp">רוצים לצרף עוד משהו?</h2>'+extra.map(itemHtml).join('');
   $('list').innerHTML=h;
 }
 function ui(iid){
@@ -433,13 +437,13 @@ function putDirect(url,bytes,onp){
     x.send(new Blob([bytes],{type:'application/pdf'}));
   });
 }
-async function sendOne(iid,bytes,onp){
-  var r=await api({a:'init',t:T,iid:iid,size:bytes.length});
+async function sendOne(iid,bytes,onp,label){
+  var r=await api({a:'init',t:T,iid:iid,size:bytes.length,label:label||''});
   if(!r.ok) throw new Error(r.error);
   if(r.url){ // העלאה ישירה לדרייב; אם נחסמת, עוברים להעלאה בחלקים דרך השרת
     try{ var fid=await putDirect(r.url,bytes,onp); var d=await api({a:'done',t:T,sid:r.sid,fid:fid}); if(d.ok) return; if(d.error==='not_pdf') throw new UErr('הקובץ אינו PDF תקין.'); }
     catch(e){ if(e&&e.user) throw e; console.warn('direct upload failed, using relay',e); }
-    onp(0); r=await api({a:'init',t:T,iid:iid,size:bytes.length}); if(!r.ok) throw new Error(r.error);
+    onp(0); r=await api({a:'init',t:T,iid:iid,size:bytes.length,label:label||''}); if(!r.ok) throw new Error(r.error);
   }
   var off=0, CH=r.chunk;
   while(off<bytes.length){
@@ -449,14 +453,14 @@ async function sendOne(iid,bytes,onp){
     off+=part.length; onp(off/bytes.length);
   }
 }
-async function handle(iid,files){
+async function handle(iid,files,label){
   var u=ui(iid); u.err(''); u.busy(true); u.prog(0);
   try{
     u.stat('מכין את הקבצים...');
     var list=await prepare(files), total=list.reduce(function(a,b){return a+b.length;},0), done=0;
     for(var i=0;i<list.length;i++){
       u.stat('מעלה'+(list.length>1?' קובץ '+(i+1)+' מתוך '+list.length:'')+'...');
-      await sendOne(iid,list[i],function(f){u.prog((done+f*list[i].length)/total);});
+      await sendOne(iid,list[i],function(f){u.prog((done+f*list[i].length)/total);},label);
       done+=list[i].length;
     }
     u.stat('הקובץ התקבל. בודק את המסמך, זה לוקח עד חצי דקה...');
@@ -471,7 +475,10 @@ async function handle(iid,files){
 }
 document.addEventListener('change',function(ev){
   var iid=ev.target.getAttribute&&ev.target.getAttribute('data-up');
-  if(iid&&ev.target.files.length) handle(iid,[].slice.call(ev.target.files));
+  if(!iid||!ev.target.files.length) return;
+  var files=[].slice.call(ev.target.files), lb=document.querySelector('[data-lbl="'+iid+'"]'), label='';
+  if(lb){ label=lb.value.trim(); if(!label){ ev.target.value=''; ui(iid).err('כתבו קודם בקצרה מה המסמך, ואז בחרו את הקובץ.'); lb.focus(); return; } }
+  handle(iid,files,label);
 });
 document.addEventListener('click',async function(ev){
   var b=ev.target.closest&&ev.target.closest('[data-rep]'); if(!b) return;
