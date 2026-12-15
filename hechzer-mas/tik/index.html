@@ -140,6 +140,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .gd ul { padding-inline-start:20px; margin-top:6px; } .gd li li { margin:4px 0; font-size:15.5px; }
 details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px; background:#fff; } details.acc > summary { cursor:pointer; padding:10px 14px; font-weight:600; } details.acc > div { padding:0 14px 12px; }
 .muted { color:var(--text-2); font-size:14.5px; }
+.fbk textarea, .fbk select { font:inherit; font-size:16px; width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fff; color:inherit; margin-top:6px; }
+.fbk select { width:auto; max-width:100%; } .fbk label { font-weight:600; }
+.qo .btn.on { background:var(--primary); color:#fff; }
     .page-updated { font-size: 13px; color: #999999; margin-top: -8px; margin-bottom: 24px; }
 </style>
 <link rel="stylesheet" href="/site-chrome.css?v=3">
@@ -296,6 +299,7 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
   <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
   <div id="app"><p class="big">טוען את התיק שלכם...</p></div>
   <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
+  <p class="note" id="bnote" hidden>גרסת בטא: בתקופה הזאת המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקת התיק בכל זמן, בתיבת המשוב שבדף או במייל.</p>
 </div>
 </main>
 
@@ -359,9 +363,11 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
 <script src="/hasmacha/lib/pdf-lib.min.js"></script>
 <script>
 (function(){
-var API='';
+var API='https://script.google.com/macros/s/AKfycby1-EcsmgcBnAsHK79h_odi8oAzRGxcLa4u3hPSUlxP2b32zqijlE0NFT65kYY06aoDyA/exec';
 var T=new URLSearchParams(location.search).get('t')||'';
 var S=null, busy={}, qEdit={}, howOpen={}, edits={};
+var FB={status:'',step:0,text:'',assessed:{},sent:false};
+var GSTEPS=['מכינים מראש','כניסה למערכת של רשות המסים','פתיחת תיק ובחירת שנים','הקלדת הנתונים','צירוף המסמכים','חשבון בנק','בדיקה ושידור','אחרי השידור'];
 var FILING_URL='https://secapp.taxes.gov.il/srbksOpentik';
 var LBL={missing:'חסר',wait:'התקבל',fix:'דורש תיקון',ok:'תקין',na:'לא נדרש'};
 function $(i){return document.getElementById(i);}
@@ -377,6 +383,11 @@ async function api(body){
     catch(e){ last=e; await new Promise(function(z){setTimeout(z,1500*(i+1));}); }
   }
   throw last;
+}
+/* אירוע שימוש, בלי להמתין לתשובה. נרשם רק בגרסת הבטא */
+function track(name,o){
+  if(!API||!S||!S.beta) return;
+  try{ var b={a:'ev',t:T,ev:name}; for(var k in (o||{})) b[k]=o[k]; fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),keepalive:true}).catch(function(){}); }catch(e){}
 }
 async function load(){
   if(!API){ $('app').innerHTML='<p class="big">השירות עדיין לא פעיל.</p>'; return; }
@@ -468,7 +479,7 @@ function guideHtml(){
   var G=S.guide, ys=G.map(function(g){return g.y;}), skip=S.years.filter(function(y){return ys.indexOf(y)===-1;});
   var h='<div class="card gd"><h2>הגשה עצמית: המדריך האישי שלכם</h2><p>ההגשה נעשית באתר רשות המסים, בחינם. כל מה שצריך להקליד ולצרף מופיע כאן, לפי המסמכים שלכם. כדאי לפתוח את המדריך במסך אחד ואת אתר רשות המסים במסך שני.</p><ol>';
   h+='<li><b>מכינים מראש</b><ul><li>תעודת זהות וטלפון נייד, לזיהוי.</li><li>כרטיס אשראי. בהרשמה הראשונה לאזור האישי רשות המסים משתמשת בו לאימות הזהות, בלי חיוב.</li><li>הקבצים שהעליתם לכאן, שמורים במחשב או בטלפון. הרשימה לכל שנה מופיעה בשלב 5.</li></ul></li>';
-  h+='<li><b>נכנסים למערכת של רשות המסים</b><p>המערכת נקראת "פתיחת תיק להחזר מס". <a class="btn ghost" href="'+FILING_URL+'" target="_blank" rel="noopener">כניסה למערכת</a></p><p class="muted">מזדהים עם מספר תעודת הזהות והקוד שמגיע בהודעה לטלפון. מי שלא רשום עדיין לאזור האישי עובר הרשמה קצרה: עונים על שתי שאלות זיהוי, ומקבלים קוד.</p></li>';
+  h+='<li><b>נכנסים למערכת של רשות המסים</b><p>המערכת נקראת "פתיחת תיק להחזר מס". <a class="btn ghost" href="'+FILING_URL+'" target="_blank" rel="noopener" data-track="filing_link">כניסה למערכת</a></p><p class="muted">מזדהים עם מספר תעודת הזהות והקוד שמגיע בהודעה לטלפון. מי שלא רשום עדיין לאזור האישי עובר הרשמה קצרה: עונים על שתי שאלות זיהוי, ומקבלים קוד.</p></li>';
   h+='<li><b>פותחים תיק ובוחרים שנים</b><ul><li>מאשרים את הפרטים האישיים שהמערכת מציגה.</li><li>בבחירת השנים מסמנים <b>רק</b>: '+ys.join(', ')+'.</li>'
     +(skip.length?'<li><b>לא מסמנים</b>: '+skip.map(function(y){var v=S.calc[y]?S.calc[y].verdict:'';return y+' ('+(v==='debt'?'החישוב מראה חוב':v==='zero'?'אין החזר':'החישוב לא הושלם')+')';}).join(', ')+'.</li>':'')
     +(G.some(function(g){return g.married;})?'<li>אם המערכת שואלת על שנה שבה השתנה המצב המשפחתי, בוחרים בבקשה משותפת לשני בני הזוג. כך בנוי גם החישוב כאן.</li>':'')
@@ -509,6 +520,33 @@ function cpaHtml(){
   }
   return h+'</div>';
 }
+/* ── בטא: פס הסבר ותיבת משוב ── */
+function betaBar(){
+  return S.beta?'<div class="box yel"><b>גרסת בטא ללקוחות אחיטוב, בלי תשלום.</b> המערכת חדשה. לפני שמשדרים בקשה לרשות המסים, עברו על המספרים מול המסמכים שלכם. בתחתית הדף אפשר לכתוב לנו מה עבד ומה לא.</div>':'';
+}
+function fbHtml(){
+  if(!S.beta) return '';
+  var res=!!(S.confirmed&&S.guide.length);
+  var h='<div class="card fbk" id="fb"><h2>'+(res?'איך הלך?':'משהו לא עובד או לא ברור?')+'</h2>';
+  if(FB.sent) h+='<div class="box grn" role="status">תודה, קיבלנו. המשוב הזה הוא מה שמאפשר לנו לשפר.</div>';
+  if(res){
+    h+='<div class="qo">'+[['filed','הגשתי את הבקשה'],['stuck','נתקעתי בדרך'],['later','עוד לא ניסיתי']].map(function(o){return '<button type="button" class="btn ghost'+(FB.status===o[0]?' on':'')+'" data-fbs="'+o[0]+'" aria-pressed="'+(FB.status===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
+    if(FB.status==='stuck') h+='<p><label for="fb-step">באיזה שלב במדריך?</label><br><select id="fb-step"><option value="0">בחרו שלב</option>'+GSTEPS.map(function(n,i){return '<option value="'+(i+1)+'"'+(FB.step===i+1?' selected':'')+'>'+(i+1)+'. '+n+'</option>';}).join('')+'</select></p>';
+    if(FB.status==='filed'){
+      h+='<p>אם כבר התקבלה הודעת שומה, כמה אושר בה? כך אנחנו בודקים את החישוב. אפשר לחזור לכאן ולמלא גם בהמשך.</p><table class="ft"><tbody>'
+        +S.guide.map(function(g){var v=FB.assessed[g.y]!==undefined?FB.assessed[g.y]:(S.assessed&&S.assessed[g.y]!=null?S.assessed[g.y]:'');return '<tr><td>שנת '+g.y+'<div class="who">חישבנו '+N(g.total)+' ₪</div></td><td><input type="number" inputmode="decimal" min="0" step="any" data-as="'+g.y+'" value="'+E(v)+'" aria-label="הסכום שאושר בשומה לשנת '+g.y+'"></td></tr>';}).join('')+'</tbody></table>';
+    }
+  }
+  h+='<p><label for="fb-text">'+(res?'מה היה לא ברור, לא נכון או חסר?':'כתבו לנו מה קרה')+'</label><textarea id="fb-text" rows="3" maxlength="1500">'+E(FB.text)+'</textarea></p>'
+    +'<div class="it-err" id="fb-err" role="alert"></div><div class="it-act"><button type="button" class="btn" id="do-fb">שליחה</button></div></div>';
+  return h;
+}
+function fbSync(){
+  if($('fb-text')) FB.text=$('fb-text').value;
+  if($('fb-step')) FB.step=+$('fb-step').value||0;
+  [].forEach.call(document.querySelectorAll('[data-as]'),function(x){ FB.assessed[x.getAttribute('data-as')]=x.value; });
+}
+function fbDraw(focusSel){ var el=$('fb'); if(!el) return; el.outerHTML=fbHtml(); if(focusSel){ var f=document.querySelector(focusSel); if(f) f.focus(); } }
 function resultHtml(){
   var ys=S.guide.map(function(g){return g.y;}), total=S.guide.reduce(function(a,g){return a+g.total;},0);
   var h='<div class="card total">'+(ys.length?'<div class="muted">סך הכול להחזר, לשנים '+ys.join(', ')+'</div><div class="big-n">'+N(total)+' ₪</div><p class="muted">לפי המסמכים שהעליתם. הסכום הסופי נקבע בשומה של רשות המסים, ומתווספים אליו הפרשי הצמדה וריבית.</p>'
@@ -516,7 +554,7 @@ function resultHtml(){
   (S.notes||[]).forEach(function(n){ h+='<div class="box blue">'+E(n)+'</div>'; });
   S.years.forEach(function(y){ h+=yearHtml(y); });
   if(S.guide.length&&S.pay==='none') h+=guideHtml();
-  if(S.guide.length) h+=cpaHtml();
+  if(S.guide.length&&!S.beta) h+=cpaHtml();
   if(S.pay==='none') h+='<p><button class="lnk" id="do-reopen">חזרה לתיקון מסמכים או נתונים</button></p>';
   return h;
 }
@@ -527,11 +565,13 @@ function stepsBar(cur){
 function render(){
   $('ttl').textContent='תיק החזר המס של '+S.name;
   var cur=S.confirmed?(S.pay==='none'?3:4):(S.docsDone?2:1);
-  var h=stepsBar(cur);
+  fbSync();
+  var h=stepsBar(cur)+betaBar();
   if(S.confirmed) h+=resultHtml();
   else { if(S.docsDone) h+=confirmHtml(); h+=docsHtml(); }
-  $('app').innerHTML=h;
+  $('app').innerHTML=h+fbHtml();
   $('lede').hidden=!!S.confirmed;
+  $('bnote').hidden=!S.beta;
 }
 function ui(iid){
   var el=$('it-'+iid);
@@ -649,7 +689,21 @@ document.addEventListener('change',function(ev){
 document.addEventListener('click',async function(ev){
   if(!ev.target.closest) return;
   var b;
-  if((b=ev.target.closest('[data-how]'))){ var id=b.getAttribute('data-how'); howOpen[id]=!howOpen[id]; render(); return; }
+  if((b=ev.target.closest('[data-track]'))){ track(b.getAttribute('data-track')); return; }
+  if((b=ev.target.closest('[data-how]'))){ var id=b.getAttribute('data-how'); howOpen[id]=!howOpen[id]; if(howOpen[id]){ var hi=S.items.filter(function(x){return x.iid===id;})[0]; if(hi) track('how',{item:hi.type,yr:hi.yr||''}); } render(); return; }
+  if((b=ev.target.closest('[data-fbs]'))){ fbSync(); var fv=b.getAttribute('data-fbs'); FB.status=FB.status===fv?'':fv; FB.sent=false; fbDraw('[data-fbs="'+fv+'"]'); return; }
+  if(ev.target.id==='do-fb'){
+    fbSync();
+    var as={}, anyAs=false; Object.keys(FB.assessed).forEach(function(y){ if(FB.status==='filed'&&String(FB.assessed[y]).trim()!==''){ as[y]=FB.assessed[y]; anyAs=true; } });
+    if(!FB.status&&!FB.text.trim()&&!anyAs){ $('fb-err').textContent='כתבו כמה מילים, או בחרו אחת מהאפשרויות.'; return; }
+    ev.target.disabled=true; $('fb-err').textContent='';
+    try{
+      var fr=await api({a:'fb',t:T,fb:{status:FB.status,step:FB.status==='stuck'?FB.step:0,text:FB.text,assessed:as}});
+      if(fr.ok){ S.assessed=fr.assessed; S.fbCount=fr.fbCount; FB={status:'',step:0,text:'',assessed:{},sent:true}; fbDraw(); }
+      else { ev.target.disabled=false; $('fb-err').textContent='השליחה לא הצליחה, נסו שוב.'; }
+    }catch(x){ ev.target.disabled=false; $('fb-err').textContent='השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; }
+    return;
+  }
   if((b=ev.target.closest('[data-qe]'))){ qEdit[b.getAttribute('data-qe')]=true; render(); return; }
   if((b=ev.target.closest('[data-chk]'))){ runCheck(b.getAttribute('data-chk')); return; }
   if((b=ev.target.closest('[data-rep]'))){

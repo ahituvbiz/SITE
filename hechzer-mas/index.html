@@ -335,7 +335,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
   <h1>בדיקת זכאות להחזר מס לשכירים</h1>
   <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
-  <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן שלכם, ונשלחות רק אם תבחרו בסוף לפתוח תיק לחישוב מדויק.</p>
+  <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2021 עד 2025, וטווח משוער של הסכום. התשובות נשארות בדפדפן שלכם, ונשלחות רק אם תבחרו בסוף לפתוח תיק לחישוב מדויק. לצורך סטטיסטיקה נשמר סיכום אנונימי של התוצאה בלבד: אילו עילות נמצאו ומה טווח הסכום.</p>
   <p class="note" id="deadline" hidden>שנת המס 2020 נסגרת להגשה ב-31.12.2026, ולכן השאלון לא כולל אותה.</p>
 
   <div id="app" aria-live="polite"></div>
@@ -694,8 +694,27 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 (function () {
   'use strict';
   var T = window.TaxEst, YEARS = T.YEARS;
-  var API = '';
+  var API = 'https://script.google.com/macros/s/AKfycby1-EcsmgcBnAsHK79h_odi8oAzRGxcLa4u3hPSUlxP2b32zqijlE0NFT65kYY06aoDyA/exec';
   var app = document.getElementById('app');
+  /* מזהה אקראי של הדפדפן, כדי לספור כל מי שבדק פעם אחת. קוד הזמנה לבטא מגיע בקישור (?b=). ?nostat=1 מסמן את הדפדפן כבדיקה */
+  var LS = { get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { } } };
+  var QP = new URLSearchParams(window.location.search);
+  if (QP.get('b')) LS.set('hm_b', QP.get('b').trim().toLowerCase().slice(0, 20));
+  if (QP.get('nostat')) LS.set('hm_nostat', '1');
+  var SID = LS.get('hm_sid');
+  if (!/^s[a-z0-9]{11,31}$/.test(SID || '')) { SID = 's' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); LS.set('hm_sid', SID); }
+  var BETA = true, lastStat = '';
+  if (API) fetch(API).then(function (r) { return r.json(); }).then(function (r) { if (r && r.beta === false) { BETA = false; if (S.step === 4) render(); } }).catch(function () { });
+  function sendStat(o) {
+    if (!API) return;
+    o.a = 'qs'; o.sid = SID; if (LS.get('hm_nostat')) o.test = 1;
+    var sig = JSON.stringify(o); if (sig === lastStat) return; lastStat = sig;
+    try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: sig, keepalive: true }).catch(function () { }); } catch (e) { }
+  }
+  function estOut(est) {
+    var y = {}; YEARS.forEach(function (yr) { var r = est.years[yr]; if (r.status === 'ok') y[yr] = [Math.round(r.low), Math.round(r.high)]; });
+    return { lo: Math.round(est.low), hi: Math.round(est.high), y: y };
+  }
   if (new Date() < new Date(2027, 0, 1)) document.getElementById('deadline').hidden = false;
 
   /* ── אפשרויות ── */
@@ -946,26 +965,35 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.g.degree && S.degType === 'prof') docs.push(['לימודי מקצוע', 'הזכאות תלויה בסוג התעודה']);
 
     var okYears = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
-    var big = rangeText(est.low, est.high);
+    var big = rangeText(est.low, est.high), kind;
     var h = '<div class="res-top">';
     if (!okYears.length) {
+      kind = 'out';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">מחוץ לשאלון</div>' +
         '<p class="res-after">בכל השנים שנבדקו יש מצב שהשאלון לא מחשב. זה לא אומר שלא מגיע לכם החזר.</p>';
     } else if (big) {
+      kind = 'range';
       h += '<div class="res-kicker">טווח משוער להחזר מס, לשנים ' + okYears[0] + ' עד ' + okYears[okYears.length - 1] + '</div>' +
         '<div class="res-big">' + big + '</div>' +
         '<p class="res-after">' + (docs.length === 1 ? 'לא כולל עילה אחת, שהסכום שלה ייקבע רק מהמסמכים.' : docs.length ? 'לא כולל ' + docs.length + ' עילות שהסכום שלהן ייקבע רק מהמסמכים.' : 'הערכה בלבד. הסכום המדויק נקבע מהמסמכים.') + '</p>';
     } else if (docs.length) {
+      kind = 'docs';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">נמצאו עילות להחזר</div>' +
         '<p class="res-after">אי אפשר להעריך את הסכום שלהן בלי מסמכים.</p>';
     } else if (okYears.some(function (y) { return basis(y, inp).length > 0; })) {
+      kind = 'notax';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">לא צפוי החזר</div>' +
         '<p class="res-after">בטווח השכר שבחרתם כמעט לא נוכה מס הכנסה, ולכן אין מה להחזיר גם כשיש זכאות להטבה.</p>';
     } else {
+      kind = 'none';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">לא נמצאה עילה להחזר</div>' +
         '<p class="res-after">לפי התשובות, המס שנוכה מהשכר תואם את המס שהגיע מכם.</p>';
     }
     h += '</div>';
+    var gl = Object.keys(S.g).filter(function (k) { return S.g[k]; });
+    if (S.hasKids === 'yes') gl.push('kids');
+    S.other.forEach(function (x) { gl.push('o_' + x); });
+    sendStat({ kind: kind, lo: kind === 'range' ? Math.round(est.low) : 0, hi: kind === 'range' ? Math.round(est.high) : 0, years: okYears, g: gl });
 
     warns.forEach(function (w) { h += '<p class="warn">' + w + '</p>'; });
 
@@ -1027,6 +1055,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var yo = function (arr) { return arr.slice().sort().map(function (y) { return [y, y]; }); };
     var h = '<section class="card open"><h2>רוצים חישוב מדויק?</h2>' +
       '<p class="sub">מעלים את טופסי 106 ועוד כמה אישורים, והמערכת מחשבת לכל שנה את הסכום המדויק. בסוף מקבלים מדריך אישי להגשה, עם כל מה שצריך להקליד ולצרף. הבדיקה בחינם.</p>' +
+      (BETA ? '<p class="note">גרסת בטא: השלב הזה פתוח כרגע ללקוחות אחיטוב שקיבלו קישור אישי, והוא בלי תשלום.</p>' : '') +
       q('אילו שנים לבדוק?', chips('caseYears', yo(ok), true, 'yrs')) +
       q('האם הייתם נשואים באחת מהשנים האלה?', chips('married', [['no', 'לא'], ['yes', 'כן']], false), 'בקשה של בני זוג נשואים כוללת את ההכנסות של שניהם, ולכן נבקש גם את טופסי 106 של בן או בת הזוג');
     if (S.married === 'yes') {
@@ -1037,7 +1066,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       '<label>כתובת מייל<input type="email" data-in="email" autocomplete="email" maxlength="120" dir="ltr" value="' + esc(S.email) + '"></label>' +
       '<input type="text" data-in="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
       '<div class="hint">לכתובת הזאת יישלח הקישור האישי לתיק</div></div>' +
-      '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס. קראתי את <a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
+      '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס.' + (BETA ? ' ידוע לי שזו גרסת בטא: המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקתם בכל זמן.' : '') + ' קראתי את <a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
       (S.openErr ? '<p class="err" role="alert">' + S.openErr + '</p>' : '') +
       '<div class="nav-row"><span></span><button type="button" class="btn btn-cta" data-act="open"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? 'שולח...' : 'פתיחת תיק ושליחת קישור למייל') + '</button></div></section>';
     return h;
@@ -1053,7 +1082,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       other: S.other.slice(), married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
     };
   }
-  var OPEN_ERR = { too_many: 'כבר נפתחו היום כמה תיקים לכתובת הזאת. הקישור נמצא במייל.', busy: 'נפתחו היום הרבה תיקים. נסו שוב מחר.', bad_email: 'כתובת המייל לא תקינה.' };
+  var OPEN_ERR = { too_many: 'כבר נפתחו היום כמה תיקים לכתובת הזאת. הקישור נמצא במייל.', busy: 'נפתחו היום הרבה תיקים. נסו שוב מחר.', bad_email: 'כתובת המייל לא תקינה.', invite: 'בגרסת הבטא פתיחת תיק אפשרית רק מהקישור האישי שקיבלתם מאיתן. פתחו את הדף מהקישור הזה ונסו שוב.' };
   function openCase() {
     var name = S.name.trim(), email = S.email.trim();
     S.openErr = '';
@@ -1065,7 +1094,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.openErr) { render('[data-act="open"]'); return; }
     S.sending = true; render();
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, site: S.site, years: S.caseYears, q: serverQ() }) })
+      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, site: S.site, years: S.caseYears, q: serverQ(), sid: SID, b: LS.get('hm_b') || '', est: estOut(T.estimate(buildInput())) }) })
       .then(function (r) { return r.json(); })
       .then(function (r) { S.sending = false; if (r.ok) S.sent = true; else S.openErr = OPEN_ERR[r.error] || 'פתיחת התיק לא הצליחה. נסו שוב בעוד כמה דקות.'; render(); })
       .catch(function () { S.sending = false; S.openErr = 'פתיחת התיק לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; render(); });
