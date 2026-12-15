@@ -75,6 +75,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .it.fix .chip { background:var(--negative-soft); color:var(--negative); } .it.ok .chip { background:var(--positive-soft); color:#2f5d2d; } .it.wait .chip { background:var(--warning-soft); color:#7a5a00; }
 .it-help { color:var(--text-2); font-size:15px; margin:4px 0 8px; }
 .it-msg { background:var(--negative-soft); border-radius:8px; padding:8px 12px; margin:8px 0; font-size:15px; } .it.ok .it-msg { background:var(--positive-soft); }
+.it-q { background:var(--primary-soft); border-radius:8px; padding:12px 14px; margin:8px 0; } .it-q b { display:block; margin-bottom:10px; font-size:16px; } .qo { display:flex; flex-wrap:wrap; gap:8px; } .qo .btn { background:#fff; border:1px solid var(--primary); }
+.it-ans { font-size:14px; color:var(--text-2); margin:2px 0 6px; }
 .it-files { list-style:none; font-size:14px; color:var(--text-2); margin:6px 0; } .it-files li::before { content:"📄 "; }
 .it-act { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:8px; }
 .btn { display:inline-block; font:inherit; font-weight:600; font-size:16px; padding:10px 18px; border-radius:var(--radius-btn); border:0; cursor:pointer; background:var(--primary); color:#fff; text-decoration:none !important; }
@@ -307,7 +309,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 (function(){
 var API='https://script.google.com/macros/s/AKfycbypRbo4TarJbw-htILijkyFTAG-8gGsyHwkhipK7p2DITryZxOARsZya8_TFgzkXA/exec';
 var T=new URLSearchParams(location.search).get('t')||'';
-var S=null, busy={};
+var S=null, busy={}, qEdit={};
 var LBL={missing:'חסר',wait:'התקבל, בבדיקה',fix:'דורש תיקון',ok:'תקין'};
 function $(i){return document.getElementById(i);}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';';});}
@@ -331,9 +333,14 @@ async function load(){
 function itemHtml(it){
   var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+LBL[c]+'</span></div>';
   h+='<p class="it-help">'+E(it.help)+(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':'')+'</p>';
+  var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
+  if(it.q&&!S.closed){
+    if(needQ) h+='<div class="it-q"><b>'+E(it.q.t)+'</b><div class="qo">'+it.q.o.map(function(o){return '<button class="btn ghost" data-ans="'+it.iid+'" data-v="'+E(o[0])+'">'+E(o[1])+'</button>';}).join('')+'</div></div>';
+    else h+='<p class="it-ans">תשובתכם: '+E(((it.q.o.filter(function(o){return o[0]===it.ans;})[0])||[])[1]||'')+'. <button class="lnk" data-qe="'+it.iid+'">שינוי</button></p>';
+  }
   if(it.msg) h+='<div class="it-msg">'+E(it.msg)+'</div>';
   if(it.files.length) h+='<ul class="it-files">'+it.files.map(function(f){return '<li>'+E(f)+'</li>';}).join('')+'</ul>';
-  if(!S.closed){
+  if(!S.closed&&!needQ){
     h+='<div class="it-act">';
     if(it.type==='hasmacha'){ if(it.st!=='ok') h+='<a class="btn" href="/hasmacha/?t='+encodeURIComponent(T)+'&i='+it.iid+'">מעבר לחתימה דיגיטלית</a>'; }
     else {
@@ -473,6 +480,26 @@ document.addEventListener('click',async function(ev){
   u.busy(true); u.stat('מוחק...');
   try{ var r=await api({a:'replace',t:T,iid:iid}); busy[iid]=false; if(r.ok){ S=r; render(); } else load(); }
   catch(e){ busy[iid]=false; u.busy(false); u.err('הפעולה לא הצליחה, נסו שוב.'); }
+});
+/* ---- שאלות לפריט: ת"ז ביומטרית? כמה מעסיקים? ---- */
+document.addEventListener('click',async function(ev){
+  var e=ev.target.closest&&ev.target.closest('[data-qe]');
+  if(e){ qEdit[e.getAttribute('data-qe')]=true; render(); return; }
+  var b=ev.target.closest&&ev.target.closest('[data-ans]'); if(!b) return;
+  var iid=b.getAttribute('data-ans'), u=ui(iid);
+  u.err(''); u.busy(true); u.stat('שומר...');
+  try{
+    var r=await api({a:'answer',t:T,iid:iid,v:b.getAttribute('data-v')});
+    busy[iid]=false;
+    if(!r.ok){ u.busy(false); u.stat(''); u.err(r.error==='has_files'?'כדי להקטין את מספר המעסיקים, מחקו קודם את הקבצים שהועלו למעסיק הנוסף.':'השמירה לא הצליחה, נסו שוב.'); return; }
+    qEdit[iid]=false; S=r; render();
+    var it=S.items.filter(function(x){return x.iid===iid;})[0];
+    if(it&&it.type==='tz'&&it.files.length&&it.st==='received'){ // התשובה שינתה את הדרישה: בודקים מחדש את מה שכבר הועלה
+      var u2=ui(iid); u2.busy(true); u2.stat('בודק את המסמך מחדש, זה לוקח עד חצי דקה...');
+      try{ var c=await api({a:'check',t:T,iid:iid}); busy[iid]=false; if(c.ok){ S=c; render(); } else load(); }
+      catch(x){ busy[iid]=false; load(); }
+    }
+  }catch(x){ busy[iid]=false; u.busy(false); u.stat(''); u.err('השמירה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
 });
 load();
 })();
