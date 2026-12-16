@@ -151,6 +151,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 .res-big { font-size: clamp(30px, 6vw, 46px); font-weight: 700; color: var(--primary); line-height: 1.2; margin-top: 4px; }
 .res-after { font-size: 15.5px; color: var(--text-2); margin-top: 6px; }
 .res-sec { margin-top: var(--s-md); }
+.res-sec.stuck { background: #fff8ec; border: 1px solid #f0d9a8; border-radius: 12px; padding: 14px 16px; }
+.res-sec.stuck .nav-row { margin-top: 12px; }
 .res-sec h2 { font-size: 20px; margin-bottom: 8px; padding-inline-start: 12px; border-inline-start: 4px solid var(--cta); line-height: 1.2; }
 .tbl { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15.5px; }
 .tbl th, .tbl td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -789,7 +791,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     donYears: [], donAmt: null,
     lifeYears: [], lifeAmt: null,
     pensYears: [],
-    other: [], otherYears: YEARS.slice(),
+    other: [], otherYears: [],
     caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, sent: false, sending: false, openErr: ''
   };
 
@@ -909,7 +911,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         (on ? '<div class="g-body">' + groundBody(g[0]) + '</div>' : '') + '</div>';
     });
     h += q('מצבים נוספים, אם היו', chips('other', OTHER.map(function (o) { return [o[0], o[1]]; }), true), 'המצבים האלה מזוהים כבר עכשיו, והחישוב שלהם יופעל בהמשך');
-    if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'));
+    if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'), 'סמנו רק שנים שבהן באמת הייתה הכנסה כזאת. שנה שתסמנו כאן לא תחושב בשלב הזה.');
     return h + navRow(true, 'הצגת התוצאה') + '</section>';
   }
 
@@ -993,7 +995,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (!okYears.length) {
       kind = 'out';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">מחוץ לשאלון</div>' +
-        '<p class="res-after">בכל השנים שנבדקו יש מצב שהשאלון לא מחשב. זה לא אומר שלא מגיע לכם החזר.</p>';
+        '<p class="res-after">בכל השנים שנבדקו סימנתם הכנסה שהשאלון עוד לא מחשב. זה לא אומר שלא מגיע לכם החזר. למטה מוסבר מה אפשר לעשות.</p>';
     } else if (big) {
       kind = 'range';
       h += '<div class="res-kicker">טווח משוער להחזר מס, לשנים ' + okYears[0] + ' עד ' + okYears[okYears.length - 1] + '</div>' +
@@ -1025,7 +1027,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     YEARS.forEach(function (y) {
       var r = est.years[y], amt, why;
       if (r.status === 'excluded') { amt = '<span class="muted">לא נבדקה</span>'; why = 'נדרש דוח שנתי מלא'; }
-      else if (r.status === 'unsupported') { amt = '<span class="muted">לא מחושבת עדיין</span>'; why = 'הייתה הכנסה שהחישוב שלה עדיין לא הופעל'; }
+      else if (r.status === 'unsupported') { amt = '<span class="muted">לא מחושבת עדיין</span>'; why = 'סימנתם לשנה הזאת: ' + otherIncome().map(function (o) { return o[1]; }).join(', ') + '. את ההכנסה הזאת השאלון עוד לא מחשב'; }
       else {
         var t = rangeText(r.low, r.high), b = basis(y, inp), d = fromDocs(y);
         amt = t || (d.length ? '<span class="muted">ייקבע מהמסמכים</span>' : (b.length ? '<span class="muted">לא צפוי החזר</span>' : '<span class="muted">אין הערכה</span>'));
@@ -1037,12 +1039,24 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     });
     h += '</tbody></table></div>';
 
+    var blocked = YEARS.filter(function (y) { return est.years[y].status === 'unsupported'; });
+    if (blocked.length) {
+      var items = otherIncome().map(function (o) { return '<b>' + o[1] + '</b>'; }).join(', ');
+      h += '<div class="res-sec stuck"><h2>' + (okYears.length ? 'למה ' + (blocked.length === 1 ? 'שנה אחת לא חושבה' : blocked.length + ' שנים לא חושבו') : 'למה אין חישוב') + ', ומה עושים</h2>' +
+        '<p>סימנתם ' + items + ' בשנים ' + blocked.join(', ') + '. את ההכנסה הזאת השאלון עוד לא יודע לחשב, ולכן השנים האלה לא נבדקו' + (okYears.length ? '.' : ', ואין שנה שאפשר לפתוח עליה תיק.') + '</p>' +
+        '<div class="list"><ul>' +
+        '<li><b>סימנתם בטעות, או בשנים לא נכונות?</b> <span>מתקנים את הסימון ולוחצים שוב על הצגת התוצאה.</span></li>' +
+        '<li><b>הסימון נכון?</b> <span>' + (BETA ? 'כתבו לאיתן בוואטסאפ, והוא יבדוק את השנים האלה איתכם.' : 'כתבו לנו בוואטסאפ, ונבדוק את השנים האלה איתכם.') + '</span></li>' +
+        '</ul></div><div class="nav-row"><button type="button" class="btn" data-act="fixother">תיקון הסימון</button>' +
+        '<a class="btn btn-ghost" href="https://wa.me/972527700599?text=' + encodeURIComponent('היי איתן, מילאתי את שאלון החזרי המס ויש לי ' + otherIncome().map(function (o) { return o[1]; }).join(', ') + ' בשנים ' + blocked.join(', ') + '. השאלון לא חישב את השנים האלה.') + '" target="_blank" rel="noopener">כתיבה בוואטסאפ</a></div></div>';
+    }
+
     if (docs.length) {
       h += '<div class="res-sec"><h2>עילות שהסכום שלהן ייקבע מהמסמכים</h2><div class="list"><ul>';
       docs.forEach(function (d) { h += '<li><b>' + d[0] + '.</b> <span>' + d[1] + '.</span></li>'; });
       h += '</ul></div></div>';
     }
-    var later = otherIncome().concat(otherBenefit());
+    var later = (blocked.length ? [] : otherIncome()).concat(otherBenefit());
     if (later.length) {
       h += '<div class="res-sec"><h2>זוהו, והחישוב שלהן עדיין לא הופעל</h2><div class="list"><ul>';
       later.forEach(function (o) { h += '<li><b>' + o[1] + '.</b> <span>' + (o[2] ? 'שנה שהייתה בה הכנסה כזאת לא מחושבת בינתיים.' : 'ייתכן שמגיע בגללה החזר נוסף.') + '</span></li>'; });
@@ -1147,6 +1161,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       if (S.g.multi && !S.multiYears.length) return 'בסעיף המעסיקים חסרות השנים.';
       if (S.g.ni && !S.niYears.length) return 'בסעיף ביטוח לאומי חסרות השנים.';
       if (S.g.town && !S.townYears.length) return 'בסעיף היישוב חסרות השנים.';
+      if (otherIncome().length && !S.otherYears.length) return 'סמנו באילו שנים היו ההכנסות שסימנתם במצבים הנוספים.';
     }
     return '';
   }
@@ -1192,6 +1207,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       S.step++; render(null, true);
     }
     else if (act === 'back') { S.step = S.step === 4 ? 3 : S.step - 1; render(null, true); }
+    else if (act === 'fixother') { S.step = 3; render('[data-key="other"]', false); var t = app.querySelector('[data-key="other"]'); if (t) t.scrollIntoView({ block: 'center' }); }
     else if (act === 'reset') { window.location.reload(); }
     else if (act === 'open') { openCase(); }
   });
