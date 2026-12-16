@@ -295,7 +295,7 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
 <main id="main-content" class="tk">
 <div class="wrap">
   <h1 id="ttl">התיק האישי לבדיקת החזר מס</h1>
-  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 16 בדצמבר 2026</p>
   <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
   <div id="app"><p class="big">טוען את התיק שלכם...</p></div>
   <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
@@ -464,8 +464,8 @@ function yearHtml(y){
   else h+='<span class="yr-amt">החישוב נעצר</span>';
   h+='</div>';
   if(r.verdict==='debt') h+='<div class="box red"><b>אל תגישו בקשה על השנה הזאת.</b> לפי המסמכים, המס שנוכה מכם ב-'+y+' נמוך מהמס שהגיע, בכ-'+N(-r.total)+' ₪. בקשה להחזר היא דוח שנתי לכל דבר: אם תוגש, רשות המסים תדרוש את ההפרש, עם ריבית והצמדה, ואי אפשר למשוך אותה אחרי ההגשה.</div>';
-  if(r.verdict==='zero') h+='<div class="box blue">המס שנוכה תואם את המס שהגיע. אין טעם להגיש בקשה על השנה הזאת.</div>';
-  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה, ולא כדאי להגיש אותה לפי החישוב שלנו.</div>';
+  if(r.verdict==='zero') h+=r.cap?'<div class="box blue">מהמס על השכר אין החזר בשנה הזאת. בגלל שוק ההון כדאי בכל זאת להגיש: מס רווחי הון שנוכה ביתר יכול להחזיר סכום משמעותי, ואותו אפשר לדעת רק מטופסי 867. השנה הזאת נמצאת במדריך.</div>':'<div class="box blue">המס שנוכה תואם את המס שהגיע. אין טעם להגיש בקשה על השנה הזאת.</div>';
+  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה ובמדריך. ייתכן שמגיע עליה החזר, ולכן כדאי לבדוק אותה'+(S.beta?': <a href="https://wa.me/972527700599?text='+encodeURIComponent('היי איתן, בתיק החזר המס שלי (על שם '+(S.name||'')+') שנת '+y+' נעצרה לבדיקה.')+'" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>, והוא יבדוק אותה איתכם.':' עם רואה חשבון.')+'</div>';
   if(r.persons&&r.persons.length){
     h+='<table class="ft"><thead><tr><th></th><th>הכנסה</th><th>מס שנוכה</th><th>מס לפי החישוב</th><th>הפרש</th></tr></thead><tbody>';
     r.persons.forEach(function(p){ h+=personRows(p,p.pid==='p2'?'בן/בת הזוג':S.name); });
@@ -486,9 +486,10 @@ function guideHtml(){
     +'<li>מאשרים את הסיכום ואת ההצהרה. המערכת בודקת כל שנה, ואז שולחת הודעה עם קישור להגשת הדוח.</li></ul></li>';
   h+='<li><b>מקלידים את הנתונים, שנה אחרי שנה</b><p>בכל שנה מקלידים רק את השדות שבטבלה. שדה שלא מופיע כאן נשאר ריק. מספר השדה מודפס ליד כל שורה בטופס. אם הכותרת שליד מספר השדה שונה ממה שכתוב כאן, הולכים לפי הכותרת.</p>';
   G.forEach(function(g,i){
-    h+='<details class="acc"'+(i===0?' open':'')+'><summary>שנת '+g.y+' · החזר צפוי '+N(g.total)+' ₪</summary><div><table class="ft"><thead><tr><th>שדה</th><th>מה מקלידים</th><th>סכום</th></tr></thead><tbody>';
+    h+='<details class="acc"'+(i===0?' open':'')+'><summary>שנת '+g.y+' · '+(g.cap?'החזר מהשכר '+N(g.total)+' ₪, ועוד מה שיחזור משוק ההון':'החזר צפוי '+N(g.total)+' ₪')+'</summary><div><table class="ft"><thead><tr><th>שדה</th><th>מה מקלידים</th><th>סכום</th></tr></thead><tbody>';
     g.rows.forEach(function(r){ h+='<tr><td class="fld">'+E(r.f)+'</td><td>'+E(r.l)+(g.married?'<div class="who">'+E(r.who)+'</div>':'')+(r.h?'<div class="who">'+E(r.h)+'</div>':'')+'</td><td class="num">'+N(r.v)+'</td></tr>'; });
     h+='</tbody></table>'+(g.married?'<p class="muted">לכל שדה יש שני מספרים: הראשון לבן הזוג הרשום והשני לבן או בת הזוג. מקלידים כל סכום בעמודה של האדם שהוא שייך לו, לפי השמות שהמערכת מציגה.</p>':'<p class="muted">לכל שדה יש שני מספרים. מקלידים בעמודה שבה מופיע השם שלכם.</p>');
+    if(g.cap) h+='<p><b>שוק ההון (חלק ו׳ בבקשה):</b> מדווחים לפי טופסי 867 שקיבלתם מכל בנק ובית השקעות, וממלאים נספח ג (טופס 1322). את החלק הזה אנחנו לא מחשבים, וההחזר ממנו מתווסף לסכום שכאן.</p>';
     if(g.personal.length) h+='<p><b>פרטים אישיים ונקודות זיכוי:</b></p><ul>'+g.personal.map(function(x){return '<li>'+E(x)+'</li>';}).join('')+'</ul>';
     h+='</div></details>';
   });
@@ -549,8 +550,8 @@ function fbSync(){
 function fbDraw(focusSel){ var el=$('fb'); if(!el) return; el.outerHTML=fbHtml(); if(focusSel){ var f=document.querySelector(focusSel); if(f) f.focus(); } }
 function resultHtml(){
   var ys=S.guide.map(function(g){return g.y;}), total=S.guide.reduce(function(a,g){return a+g.total;},0);
-  var h='<div class="card total">'+(ys.length?'<div class="muted">סך הכול להחזר, לשנים '+ys.join(', ')+'</div><div class="big-n">'+N(total)+' ₪</div><p class="muted">לפי המסמכים שהעליתם. הסכום הסופי נקבע בשומה של רשות המסים, ומתווספים אליו הפרשי הצמדה וריבית.</p>'
-    :'<div class="big-n">אין שנה להגשה</div><p class="muted">לפי המסמכים, באף אחת מהשנים שנבדקו לא יוצא החזר שאפשר להגיש.</p>')+'</div>';
+  var h='<div class="card total">'+(ys.length?'<div class="muted">'+(S.guide.some(function(g){return g.cap;})?'החזר מהמס על השכר':'סך הכול להחזר')+', לשנים '+ys.join(', ')+'</div><div class="big-n">'+N(total)+' ₪</div>'+(S.guide.some(function(g){return g.cap;})?'<p><b>ועוד ההחזר משוק ההון</b>, שנקבע מטופסי 867 ואי אפשר לחשב מראש. הוא עשוי להיות משמעותי.</p>':'')+'<p class="muted">לפי המסמכים שהעליתם. הסכום הסופי נקבע בשומה של רשות המסים, ומתווספים אליו הפרשי הצמדה וריבית.</p>'
+    :(S.years.some(function(y){return S.calc[y]&&S.calc[y].verdict==='stop';})?'<div class="big-n">צריך בדיקה</div><p class="muted">יש שנים שהמערכת לא יכולה לחשב לבד, וייתכן שמגיע עליהן החזר. הפירוט והדרך להמשיך מופיעים בכל שנה למטה.</p>':'<div class="big-n">אין שנה להגשה</div><p class="muted">לפי המסמכים, באף אחת מהשנים שנבדקו לא יוצא החזר שאפשר להגיש.</p>'))+'</div>';
   (S.notes||[]).forEach(function(n){ h+='<div class="box blue">'+E(n)+'</div>'; });
   S.years.forEach(function(y){ h+=yearHtml(y); });
   if(S.guide.length&&S.pay==='none') h+=guideHtml();

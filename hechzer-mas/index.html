@@ -757,7 +757,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     ['hisht', 'משיכה מקרן השתלמות לפני המועד, שנוכה ממנה מס', true],
     ['milgrant', 'מענק סיוע למשרתי מילואים מרשות המסים, לכם או לבן או בת הזוג', true],
     ['pitz', 'פיצויים, מענק פרישה או משיכה מקופת גמל', true],
-    ['cap', 'רווחים או הפסדים בשוק ההון', true],
+    ['cap', 'רווחים או הפסדים בשוק ההון', false],
     ['rent', 'הכנסה משכר דירה', true],
     ['kitz', 'קצבה (פנסיה)', true],
     ['kidDis', 'ילד עם מוגבלות', false],
@@ -791,7 +791,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     donYears: [], donAmt: null,
     lifeYears: [], lifeAmt: null,
     pensYears: [],
-    other: [], otherYears: [],
+    other: [], otherYears: [], capYears: [],
     caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, sent: false, sending: false, openErr: ''
   };
 
@@ -911,6 +911,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         (on ? '<div class="g-body">' + groundBody(g[0]) + '</div>' : '') + '</div>';
     });
     h += q('מצבים נוספים, אם היו', chips('other', OTHER.map(function (o) { return [o[0], o[1]]; }), true), 'המצבים האלה מזוהים כבר עכשיו, והחישוב שלהם יופעל בהמשך');
+    if (S.other.indexOf('cap') !== -1) h += q('באילו שנים היו לכם רווחים או הפסדים בשוק ההון?', yearChips('capYears'), 'אין צורך לדעת את הסכומים. הם נקבעים מהאישורים השנתיים של הבנקים.');
     if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'), 'סמנו רק שנים שבהן באמת הייתה הכנסה כזאת. שנה שתסמנו כאן לא תחושב בשלב הזה.');
     return h + navRow(true, 'הצגת התוצאה') + '</section>';
   }
@@ -967,6 +968,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (niAll().indexOf(y) !== -1) d.push('ביטוח לאומי');
     if (S.g.town && S.townYears.indexOf(y) !== -1) d.push('יישוב מזכה');
     if (S.g.pens && S.pensYears.indexOf(y) !== -1) d.push('הפקדות עצמאיות');
+    if (S.other.indexOf('cap') !== -1 && S.capYears.indexOf(y) !== -1) d.push('שוק ההון');
+    if (otherIncome().length && S.otherYears.indexOf(y) !== -1) d.push(otherIncome().map(function (o) { return o[1]; }).join(', '));
     return d;
   }
 
@@ -988,14 +991,16 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.g.pens) docs.push(['הפקדות עצמאיות לפנסיה, לגמל ולאובדן כושר עבודה', 'תלוי בתקרות ובמה שכבר הופקד דרך התלוש']);
     if (S.g.life) docs.push(['ביטוח חיים פרטי', 'הגבול העליון בטווח מניח זיכוי מלא של 25%, והוא תלוי בתקרות']);
     if (S.g.degree && S.degType === 'prof') docs.push(['לימודי מקצוע', 'הזכאות תלויה בסוג התעודה']);
+    otherBenefit().filter(function (o) { return o[0] !== 'cap'; }).forEach(function (o) { docs.push([o[1], 'ייתכן שמגיע בגללו החזר נוסף. את הסכום אפשר לקבוע רק מהמסמכים']); });
+    if (S.other.indexOf('cap') !== -1 && S.capYears.length) docs.push(['רווחים או הפסדים בשוק ההון', 'מס רווחי הון שנוכה ביתר, למשל כשיש הפסד בבנק אחד ורווח בבנק אחר, יכול להחזיר סכום משמעותי. אי אפשר להעריך אותו מראש, והוא נקבע מטופסי 867 של הבנקים. כדאי לפתוח תיק גם אם הטווח כאן נמוך']);
 
     var okYears = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
     var big = rangeText(est.low, est.high), kind;
     var h = '<div class="res-top">';
     if (!okYears.length) {
       kind = 'out';
-      h += '<div class="res-kicker">התוצאה</div><div class="res-big">מחוץ לשאלון</div>' +
-        '<p class="res-after">בכל השנים שנבדקו סימנתם הכנסה שהשאלון עוד לא מחשב. זה לא אומר שלא מגיע לכם החזר. למטה מוסבר מה אפשר לעשות.</p>';
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">ייתכן שמגיע לכם החזר</div>' +
+        '<p class="res-after">בשנים שסימנתם יש הכנסה שאת ההשפעה שלה על המס אפשר לדעת רק מהמסמכים. שווה לפתוח תיק ולבדוק.</p>';
     } else if (big) {
       kind = 'range';
       h += '<div class="res-kicker">טווח משוער להחזר מס, לשנים ' + okYears[0] + ' עד ' + okYears[okYears.length - 1] + '</div>' +
@@ -1027,7 +1032,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     YEARS.forEach(function (y) {
       var r = est.years[y], amt, why;
       if (r.status === 'excluded') { amt = '<span class="muted">לא נבדקה</span>'; why = 'נדרש דוח שנתי מלא'; }
-      else if (r.status === 'unsupported') { amt = '<span class="muted">לא מחושבת עדיין</span>'; why = 'סימנתם לשנה הזאת: ' + otherIncome().map(function (o) { return o[1]; }).join(', ') + '. את ההכנסה הזאת השאלון עוד לא מחשב'; }
+      else if (r.status === 'unsupported') { amt = '<span class="muted">ייבדק בתיק</span>'; why = otherIncome().map(function (o) { return o[1]; }).join(', ') + ': אפשר לדעת רק מהמסמכים'; }
       else {
         var t = rangeText(r.low, r.high), b = basis(y, inp), d = fromDocs(y);
         amt = t || (d.length ? '<span class="muted">ייקבע מהמסמכים</span>' : (b.length ? '<span class="muted">לא צפוי החזר</span>' : '<span class="muted">אין הערכה</span>'));
@@ -1042,21 +1047,21 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var blocked = YEARS.filter(function (y) { return est.years[y].status === 'unsupported'; });
     if (blocked.length) {
       var items = otherIncome().map(function (o) { return '<b>' + o[1] + '</b>'; }).join(', ');
-      h += '<div class="res-sec stuck"><h2>' + (okYears.length ? 'למה ' + (blocked.length === 1 ? 'שנה אחת לא חושבה' : blocked.length + ' שנים לא חושבו') : 'למה אין חישוב') + ', ומה עושים</h2>' +
-        '<p>סימנתם ' + items + ' בשנים ' + blocked.join(', ') + '. את ההכנסה הזאת השאלון עוד לא יודע לחשב, ולכן השנים האלה לא נבדקו' + (okYears.length ? '.' : ', ואין שנה שאפשר לפתוח עליה תיק.') + '</p>' +
+      h += '<div class="res-sec stuck"><h2>' + (blocked.length === 1 ? 'שנה שתיבדק רק מהמסמכים' : blocked.length + ' שנים שייבדקו רק מהמסמכים') + '</h2>' +
+        '<p>סימנתם ' + items + ' בשנים ' + blocked.join(', ') + '. ההכנסה הזאת משנה את חישוב המס, ולכן אי אפשר להעריך את השנים האלה מראש. ייתכן מאוד שמגיע עליהן החזר.</p>' +
         '<div class="list"><ul>' +
+        '<li><b>מה עושים?</b> <span>פותחים תיק ומעלים את המסמכים. המערכת קוראת אותם, ' + (BETA ? 'ואם היא לא יכולה לחשב את השנים האלה לבד, איתן בודק אותן איתכם.' : 'ואם היא לא יכולה לחשב את השנים האלה לבד, נפנה אתכם להמשך בדיקה.') + '</span></li>' +
         '<li><b>סימנתם בטעות, או בשנים לא נכונות?</b> <span>מתקנים את הסימון ולוחצים שוב על הצגת התוצאה.</span></li>' +
-        '<li><b>הסימון נכון?</b> <span>' + (BETA ? 'כתבו לאיתן בוואטסאפ, והוא יבדוק את השנים האלה איתכם.' : 'כתבו לנו בוואטסאפ, ונבדוק את השנים האלה איתכם.') + '</span></li>' +
-        '</ul></div><div class="nav-row"><button type="button" class="btn" data-act="fixother">תיקון הסימון</button>' +
-        '<a class="btn btn-ghost" href="https://wa.me/972527700599?text=' + encodeURIComponent('היי איתן, מילאתי את שאלון החזרי המס ויש לי ' + otherIncome().map(function (o) { return o[1]; }).join(', ') + ' בשנים ' + blocked.join(', ') + '. השאלון לא חישב את השנים האלה.') + '" target="_blank" rel="noopener">כתיבה בוואטסאפ</a></div></div>';
+        '</ul></div><div class="nav-row"><button type="button" class="btn btn-ghost" data-act="fixother">תיקון הסימון</button></div></div>';
     }
+    if (docs.length && okYears.length) h += '<p class="note"><b>ייתכן שההחזר גבוה מההערכה.</b> חלק מהעילות שסימנתם אי אפשר לחשב בלי מסמכים, ובחלק מהמקרים הן מוסיפות סכום משמעותי. שווה לפתוח תיק גם אם הטווח נמוך או שלא צפוי החזר.</p>';
 
     if (docs.length) {
       h += '<div class="res-sec"><h2>עילות שהסכום שלהן ייקבע מהמסמכים</h2><div class="list"><ul>';
       docs.forEach(function (d) { h += '<li><b>' + d[0] + '.</b> <span>' + d[1] + '.</span></li>'; });
       h += '</ul></div></div>';
     }
-    var later = (blocked.length ? [] : otherIncome()).concat(otherBenefit());
+    var later = [];
     if (later.length) {
       h += '<div class="res-sec"><h2>זוהו, והחישוב שלהן עדיין לא הופעל</h2><div class="list"><ul>';
       later.forEach(function (o) { h += '<li><b>' + o[1] + '.</b> <span>' + (o[2] ? 'שנה שהייתה בה הכנסה כזאת לא מחושבת בינתיים.' : 'ייתכן שמגיע בגללה החזר נוסף.') + '</span></li>'; });
@@ -1080,7 +1085,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   /* ── פתיחת תיק: העלאת מסמכים וחישוב מדויק ── */
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }); }
   function openHtml(est, inp) {
-    var ok = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
+    var ok = YEARS.filter(function (y) { var st = est.years[y].status; return st === 'ok' || st === 'unsupported'; });
     if (!ok.length) return '';
     if (!API) return '<div class="next"><h2>מה השלב הבא</h2><p>העלאת מסמכים וחישוב מדויק לכל שנת מס. השלב הזה ייפתח בקרוב.</p></div>';
     if (S.sent) return '<div class="next"><h2>שלחנו לכם קישור אישי</h2><p>הקישור נשלח לכתובת <b>' + esc(S.email) + '</b>. פותחים אותו, מעלים את המסמכים, ומקבלים חישוב מדויק ומדריך אישי להגשה. לא הגיע בתוך כמה דקות? בדקו בתיקיית הספאם.</p></div>';
@@ -1117,7 +1122,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       army: (S.g.army && S.armyFull) ? { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full' } : null,
       multi: S.g.multi ? S.multiYears : [], ni: niAll(), town: S.g.town ? S.townYears : [],
       don: S.g.don ? S.donYears : [], life: S.g.life ? S.lifeYears : [], pens: S.g.pens ? S.pensYears : [],
-      other: S.other.slice(), married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
+      other: S.other.slice(), cap: S.other.indexOf('cap') !== -1 ? S.capYears.slice() : [], otherYears: otherIncome().length ? S.otherYears.slice() : [], married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
     };
   }
   var OPEN_ERR = { too_many: 'כבר נפתחו היום כמה תיקים לכתובת הזאת. הקישור נמצא במייל.', busy: 'נפתחו היום הרבה תיקים. נסו שוב מחר.', bad_email: 'כתובת המייל לא תקינה.', invite: 'בגרסת הבטא פתיחת תיק אפשרית רק מהקישור האישי שקיבלתם מאיתן. פתחו את הדף מהקישור הזה ונסו שוב.' };
@@ -1161,6 +1166,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       if (S.g.multi && !S.multiYears.length) return 'בסעיף המעסיקים חסרות השנים.';
       if (S.g.ni && !S.niYears.length) return 'בסעיף ביטוח לאומי חסרות השנים.';
       if (S.g.town && !S.townYears.length) return 'בסעיף היישוב חסרות השנים.';
+      if (S.other.indexOf('cap') !== -1 && !S.capYears.length) return 'סמנו באילו שנים היו לכם רווחים או הפסדים בשוק ההון.';
       if (otherIncome().length && !S.otherYears.length) return 'סמנו באילו שנים היו ההכנסות שסימנתם במצבים הנוספים.';
     }
     return '';
