@@ -334,7 +334,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 <div class="wrap">
 
   <h1>בדיקת זכאות להחזר מס לשכירים</h1>
-  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 16 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף לפתוח תיק לחישוב מדויק.</p>
   <p class="warn" id="deadline" hidden><b>שנת המס 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. אם יש לכם עילה ב-2020, טפלו בה קודם.</p>
 
@@ -607,10 +607,10 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     return d1 + Math.min(rem, 0.07 * s.addl) + Math.min(Math.max(0, rem - 0.12 * s.addl), 0.04 * s.addl);
   }
   /* המס הסופי אחרי החלוקה המיטבית של ההפקדה העצמאית בין ניכוי לזיכוי. b: salary, insured, uninsured, totalTaxable, empOwn, empDep, age50, lifePrem */
-  function depositSplit(y, b, deposit, points, donCredit) {
+  function depositSplit(y, b, deposit, points, donCredit, only) {
     var motav = b.empDep + deposit >= MOTAV[y];
     /* עמית מוטב: רק מסלול 47(ב1). כך מחשב גם הסימולטור של רשות המסים (נבדק 16.12.2026), ומסלול 5% של 47(ב) לא פתוח לו */
-    var cands = motav ? [depScenario(y, b, 'B', 'E')] : [depScenario(y, b, 'A', 'D')];
+    var cands = only ? [only(b)] : (motav ? [depScenario(y, b, 'B', 'E')] : [depScenario(y, b, 'A', 'D')]);
     var best = null, N = deposit > 0 ? 120 : 0, pv = P[y].pv;
     cands.forEach(function (s) {
       for (var i = 0; i <= N; i++) {
@@ -643,6 +643,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       empOwn: sum(src, 'pensEmp'), empDep: sum(src, 'pensEmp') + sum(src, 'pensEr'), age50: !!p.age50, lifePrem: Number(p.lifePrem) || 0 };
     var sp = depositSplit(y, b, Number(p.indep) || 0, tp.total, don);
     var pens = 0.35 * sp.credEmp, due = sp.due;
+    /* עמית מוטב שמגיש דוח 1301 יכול לבקש חישוב כעמית יחיד (47(ב)). בטופס 135 אין את האפשרות, ולכן זה רק מידע: כמה עוד היה מקבל */
+    var alt1301 = 0;
+    if (sp.motav && (Number(p.indep) || 0) > 0) {
+      var spA = depositSplit(y, b, Number(p.indep) || 0, tp.total, don, function (bb) { return depScenario(y, bb, 'A', 'E'); });
+      if (spA && sp.due - spA.due >= 50) alt1301 = sp.due - spA.due;
+    }
     var flags = [];
     src.forEach(function (s, i) {
       var ip = impliedPoints(y, s);
@@ -650,7 +656,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     });
     return { income: income, withheld: withheld, points: tp.total, parts: tp.parts, pens: pens, don: don, donTotal: donTotal,
       ded: sp.ded, rep: sp.rep, credDep: 0.35 * sp.credDep, life: LIFE_RATE * sp.life, lifeElig: sp.life, indep: Number(p.indep) || 0, lifePrem: b.lifePrem,
-      track: sp.track, motav: sp.motav, gross: gross, due: due, diff: withheld - due, flags: flags };
+      track: sp.track, motav: sp.motav, alt1301: alt1301, gross: gross, due: due, diff: withheld - due, flags: flags };
   }
 
   /* verdict: refund | zero | debt | stop */
