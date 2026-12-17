@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>התיק האישי לבדיקת החזר מס | אחיטוב</title>
+<title>בדיקת החזר מס לפי המסמכים | אחיטוב</title>
 <meta name="description" content="דף אישי להעלאת מסמכים ולחישוב מדויק של החזר מס לשכירים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,12 +294,12 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
 
 <main id="main-content" class="tk">
 <div class="wrap">
-  <h1 id="ttl">התיק האישי לבדיקת החזר מס</h1>
-  <p class="page-updated">עודכן: 16 בדצמבר 2026</p>
+  <h1 id="ttl">בדיקת החזר מס לפי המסמכים</h1>
+  <p class="page-updated">עודכן: 17 בדצמבר 2026</p>
   <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
-  <div id="app"><p class="big">טוען את התיק שלכם...</p></div>
+  <div id="app"><p class="big">טוען את הדף שלכם...</p></div>
   <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
-  <p class="note" id="bnote" hidden>גרסת בטא: בתקופה הזאת המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקת התיק בכל זמן, בתיבת המשוב שבדף או במייל.</p>
+  <p class="note" id="bnote" hidden>גרסת בטא: בתקופה הזאת המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש למחוק את המסמכים והנתונים בכל זמן, בתיבת המשוב שבדף או במייל.</p>
 </div>
 </main>
 
@@ -393,7 +393,7 @@ async function load(){
   if(!API){ $('app').innerHTML='<p class="big">השירות עדיין לא פעיל.</p>'; return; }
   if(!T){ $('app').innerHTML='<p class="big">הקישור חסר. פתחו את הקישור האישי שנשלח אליכם במייל.</p>'; return; }
   try{ var r=await fetch(API+'?a=file&t='+encodeURIComponent(T)); S=await r.json(); }catch(e){ S={ok:false}; }
-  if(!S.ok){ $('app').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהקישור שגוי. אפשר לפתוח תיק חדש מ<a href="/hechzer-mas/">שאלון הזכאות</a>.</p>'; return; }
+  if(!S.ok){ $('app').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהקישור שגוי. אפשר להתחיל בדיקה חדשה מ<a href="/hechzer-mas/">שאלון הזכאות</a>.</p>'; return; }
   render();
 }
 
@@ -465,7 +465,7 @@ function yearHtml(y){
   h+='</div>';
   if(r.verdict==='debt') h+='<div class="box red"><b>אל תגישו בקשה על השנה הזאת.</b> לפי המסמכים, המס שנוכה מכם ב-'+y+' נמוך מהמס שהגיע, בכ-'+N(-r.total)+' ₪. בקשה להחזר היא דוח שנתי לכל דבר: אם תוגש, רשות המסים תדרוש את ההפרש, עם ריבית והצמדה, ואי אפשר למשוך אותה אחרי ההגשה.</div>';
   if(r.verdict==='zero') h+=r.cap?'<div class="box blue">מהמס על השכר אין החזר בשנה הזאת. בגלל שוק ההון כדאי בכל זאת להגיש: מס רווחי הון שנוכה ביתר יכול להחזיר סכום משמעותי, ואותו אפשר לדעת רק מטופסי 867. השנה הזאת נמצאת במדריך.</div>':'<div class="box blue">המס שנוכה תואם את המס שהגיע. אין טעם להגיש בקשה על השנה הזאת.</div>';
-  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה ובמדריך. ייתכן שמגיע עליה החזר, ולכן כדאי לבדוק אותה'+(S.beta?': <a href="https://wa.me/972527700599?text='+encodeURIComponent('היי איתן, בתיק החזר המס שלי (על שם '+(S.name||'')+') שנת '+y+' נעצרה לבדיקה.')+'" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>, והוא יבדוק אותה איתכם.':' עם רואה חשבון.')+'</div>';
+  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה ובמדריך. ייתכן שמגיע עליה החזר, ולכן כדאי לבדוק אותה'+(S.beta?': <a href="https://wa.me/972527700599?text='+encodeURIComponent('היי איתן, בבדיקת החזר המס שלי (על שם '+(S.name||'')+') שנת '+y+' נעצרה לבדיקה.')+'" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>, והוא יבדוק אותה איתכם.':' עם רואה חשבון.')+'</div>';
   if(r.persons&&r.persons.length){
     h+='<table class="ft"><thead><tr><th></th><th>הכנסה</th><th>מס שנוכה</th><th>מס לפי החישוב</th><th>הפרש</th></tr></thead><tbody>';
     r.persons.forEach(function(p){ h+=personRows(p,p.pid==='p2'?'בן/בת הזוג':S.name); });
@@ -479,7 +479,7 @@ function guideHtml(){
   var G=S.guide, ys=G.map(function(g){return g.y;}), skip=S.years.filter(function(y){return ys.indexOf(y)===-1;});
   var h='<div class="card gd"><h2>הגשה עצמית: המדריך האישי שלכם</h2><p>ההגשה נעשית באתר רשות המסים, בחינם. כל מה שצריך להקליד ולצרף מופיע כאן, לפי המסמכים שלכם. כדאי לפתוח את המדריך במסך אחד ואת אתר רשות המסים במסך שני.</p><ol>';
   h+='<li><b>מכינים מראש</b><ul><li>תעודת זהות וטלפון נייד, לזיהוי.</li><li>כרטיס אשראי. בהרשמה הראשונה לאזור האישי רשות המסים משתמשת בו לאימות הזהות, בלי חיוב.</li><li>הקבצים שהעליתם לכאן, שמורים במחשב או בטלפון. הרשימה לכל שנה מופיעה בשלב 5.</li></ul></li>';
-  h+='<li><b>נכנסים למערכת של רשות המסים</b><p>המערכת נקראת "פתיחת תיק להחזר מס". <a class="btn ghost" href="'+FILING_URL+'" target="_blank" rel="noopener" data-track="filing_link">כניסה למערכת</a></p><p class="muted">מזדהים עם מספר תעודת הזהות והקוד שמגיע בהודעה לטלפון. מי שלא רשום עדיין לאזור האישי עובר הרשמה קצרה: עונים על שתי שאלות זיהוי, ומקבלים קוד.</p></li>';
+  h+='<li><b>נכנסים למערכת של רשות המסים</b><p>המערכת נקראת "פתיחת תיק להחזר מס". זה השם של רשות המסים לבקשה עצמה, והיא ללא תשלום. <a class="btn ghost" href="'+FILING_URL+'" target="_blank" rel="noopener" data-track="filing_link">כניסה למערכת</a></p><p class="muted">מזדהים עם מספר תעודת הזהות והקוד שמגיע בהודעה לטלפון. מי שלא רשום עדיין לאזור האישי עובר הרשמה קצרה: עונים על שתי שאלות זיהוי, ומקבלים קוד.</p></li>';
   h+='<li><b>פותחים תיק ובוחרים שנים</b><ul><li>מאשרים את הפרטים האישיים שהמערכת מציגה.</li><li>בבחירת השנים מסמנים <b>רק</b>: '+ys.join(', ')+'.</li>'
     +(skip.length?'<li><b>לא מסמנים</b>: '+skip.map(function(y){var v=S.calc[y]?S.calc[y].verdict:'';return y+' ('+(v==='debt'?'החישוב מראה חוב':v==='zero'?'אין החזר':'החישוב לא הושלם')+')';}).join(', ')+'.</li>':'')
     +(G.some(function(g){return g.married;})?'<li>אם המערכת שואלת על שנה שבה השתנה המצב המשפחתי, בוחרים בבקשה משותפת לשני בני הזוג. כך בנוי גם החישוב כאן.</li>':'')
@@ -508,10 +508,10 @@ function cpaHtml(){
       +(S.price?'<p>המחיר: <b>'+N(S.price.per)+' ₪ לשנת מס</b>. אצלכם '+S.price.years+' שנים עם החזר, סך הכול '+N(S.price.total)+' ₪.</p>':'')
       +'<div class="it-err" id="pay-err"></div><div class="it-act"><button class="btn" id="do-pay">אני רוצה שרואה חשבון יגיש עבורי</button></div>';
   } else if(S.pay==='requested'){
-    h+=S.payUrl?'<p>נשאר להשלים את התשלום. אחריו התיק עובר לרואה החשבון.</p><div class="it-act"><a class="btn cta" href="'+E(S.payUrl)+'" target="_blank" rel="noopener">מעבר לתשלום</a></div><p class="muted">אחרי התשלום הדף יתעדכן, ותקבלו מייל.</p>'
+    h+=S.payUrl?'<p>נשאר להשלים את התשלום. אחריו הבקשה עוברת לרואה החשבון.</p><div class="it-act"><a class="btn cta" href="'+E(S.payUrl)+'" target="_blank" rel="noopener">מעבר לתשלום</a></div><p class="muted">אחרי התשלום הדף יתעדכן, ותקבלו מייל.</p>'
       :'<div class="box blue">הבקשה התקבלה. נחזור אליכם במייל עם פרטי התשלום וההמשך.</div>';
   } else {
-    h+='<div class="box grn">התשלום התקבל, והתיק אצל '+E(S.cpa)+'.</div><h3>ייפוי כוח</h3>';
+    h+='<div class="box grn">התשלום התקבל, והבקשה אצל '+E(S.cpa)+'.</div><h3>ייפוי כוח</h3>';
     if(S.poa) h+='<p>אישרתם את ייפוי הכוח. תודה.</p>';
     else h+='<p>כדי להגיש בשמכם, רואה החשבון צריך ייפוי כוח. '+(S.poaSent?'<b>הבקשה כבר נשלחה.</b>':'הוא שולח בקשה ברשות המסים, ותקבלו על כך מייל מאיתנו.')+' מאשרים אותה כך:</p><ol style="padding-inline-start:22px"><li>נכנסים לאזור האישי באתר רשות המסים ומזדהים.</li><li>פותחים את בקשת ייפוי הכוח שמחכה לאישור. היא מופיעה בהודעות, או תחת ייפויי כוח.</li><li>בודקים שהשם הוא של '+E(S.cpa)+', ומאשרים.</li></ol>'
       +(S.poaSent?'<div class="it-err" id="poa-err"></div><div class="it-act"><button class="btn" id="do-poa">אישרתי את ייפוי הכוח</button></div>':'');
@@ -564,7 +564,7 @@ function stepsBar(cur){
   return '<ol class="steps">'+names.map(function(n,i){var c=i+1<cur?'done':(i+1===cur?'cur':'');return '<li class="'+c+'"'+(c==='cur'?' aria-current="step"':'')+'>'+n+'</li>';}).join('')+'</ol>';
 }
 function render(){
-  $('ttl').textContent='תיק החזר המס של '+S.name;
+  $('ttl').textContent='בדיקת החזר המס של '+S.name;
   var cur=S.confirmed?(S.pay==='none'?3:4):(S.docsDone?2:1);
   fbSync();
   var h=stepsBar(cur)+betaBar();
