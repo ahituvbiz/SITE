@@ -112,6 +112,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .skip-link { position:absolute; right:-9999px; } .skip-link:focus { right:8px; top:8px; background:#fff; padding:8px; z-index:999; }
 @media (max-width:600px) { .tk h1 { font-size:23px; } .it { padding:14px 16px; } .sum { top:60px; } }
     .page-updated { font-size: 13px; color: #999999; margin-top: -8px; margin-bottom: 24px; }
+/* טופס פרטים (גלובלנט) */
+.fm .fs { font-weight:700; color:var(--primary); margin:18px 0 6px; font-size:16px; }
+.fm label.fl { display:block; font-weight:500; font-size:15px; margin:10px 0 4px; }
+.fm input[type=text],.fm input[type=tel],.fm input[type=email],.fm input[type=date],.fm select { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-btn); font:inherit; font-size:16px; background:#fff; }
+.fm input:focus,.fm select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(0,125,168,.12); }
+.fm .ltr { direction:ltr; text-align:left; }
+.fm .ro { display:flex; flex-wrap:wrap; gap:8px; } .fm .ro label { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-size:15px; } .fm .ro label.on { border-color:var(--primary); background:var(--primary-soft); }
+.fm .fn { background:var(--primary-soft); border-radius:var(--radius-btn); padding:10px 12px; font-size:15px; margin:8px 0; }
+.fm .bn { border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin:10px 0; } .fm .bn b { font-size:15px; }
+.fm .bg { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; } .fm .bg .w { grid-column:1/-1; }
+.fm .er { background:var(--negative-soft); color:var(--negative); border-radius:var(--radius-btn); padding:10px 12px; font-size:15px; margin-top:10px; } .fm .er ul { margin:4px 18px 0 0; padding:0; }
+.fm .fa { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+@media (max-width:560px){ .fm .bg { grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="/site-chrome.css?v=3">
 <!--@CHROME:HEAD@-->
@@ -263,7 +276,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <main id="main-content" class="tk">
 <div class="wrap">
   <h1 id="ttl">המסמכים לבקשת המשכנתא</h1>
-  <p class="page-updated">עודכן: 15 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 17 בדצמבר 2026</p>
   <p class="lede" id="lede">כאן מעלים את המסמכים שהבנק צריך כדי לתת אישור עקרוני. אפשר להעלות קובצי PDF או לצלם מהטלפון, ואפשר לחזור לדף בכל זמן ולהמשיך מאותה נקודה. כל מסמך נבדק מיד אחרי ההעלאה.</p>
   <p class="docs-link">📂 לא בטוחים איך משיגים מסמך? ב<a href="/mismachim-mashkanta/" target="_blank" rel="noopener">מרכז המסמכים למשכנתא</a> ריכזתי קישורים והנחיות להשגת כל המסמכים.</p>
   <div class="sum" id="sum" hidden><b id="sum-t"></b><div class="bar"><i id="sum-b"></i></div></div>
@@ -334,7 +347,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 (function(){
 var API='https://script.google.com/macros/s/AKfycbypRbo4TarJbw-htILijkyFTAG-8gGsyHwkhipK7p2DITryZxOARsZya8_TFgzkXA/exec';
 var T=new URLSearchParams(location.search).get('t')||'';
-var S=null, busy={}, qEdit={};
+var S=null, busy={}, qEdit={}, FV={}, fEdit={}, fErr={};
 /* ---- הנחיות "איך משיגים את המסמך": התוכן נקרא בזמן אמת מדף מרכז המסמכים, כדי שיהיה מקור אחד ----
    המפתח: סוג המסמך בקטלוג. ids: מזהי הסעיפים (article.doc) בדף /mismachim-mashkanta/ */
 var HOWMAP={tz:{ids:['sefach'],label:'איך מוציאים ספח דיגיטלי?'},roeh:{ids:['roch'],label:'נוסח האישור לרואה החשבון'},zakaut:{ids:['zakaut']},ahim:{ids:['achim']},sherut:{ids:['tzava','leumi']},tabu:{ids:['zchuyot']},tashrit:{ids:['tashrit']},ashrai:{ids:['ashrai']},siluk:{ids:['yitrot']}};
@@ -386,6 +399,7 @@ function itemHtml(it){
   var hm=HOWMAP[it.type], ho=!!howOpen[it.iid];
   h+='<p class="it-help">'+E(it.help)+(hm?' <button type="button" class="lnk how-t" data-how="'+it.iid+'" aria-expanded="'+ho+'">'+(hm.label||'איך משיגים את המסמך?')+' '+(ho?'▴':'▾')+'</button>':(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':''))+'</p>';
   if(hm) h+='<div class="how" id="how-'+it.iid+'"'+(ho?'':' hidden')+'>'+(ho?howHtml(it):'')+'</div>';
+  if(it.form){ h+=formHtml(it)+'<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>'; return h; }
   var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
   if(it.q&&!S.closed){
     if(needQ) h+='<div class="it-q"><b>'+E(it.q.t)+'</b><div class="qo">'+it.q.o.map(function(o){return '<button class="btn ghost" data-ans="'+it.iid+'" data-v="'+E(o[0])+'">'+E(o[1])+'</button>';}).join('')+'</div></div>';
@@ -406,11 +420,85 @@ function itemHtml(it){
   h+='<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>';
   return h;
 }
+/* ---- טופס פרטים: שדות לפי הסכמה שהשרת שולח, שמירה חלקית מותרת ---- */
+function fvals(it){ return FV[it.iid]||JSON.parse(JSON.stringify(it.form.v||{})); }
+function shown(f,v){ return !f.show||f.show[1].indexOf(v[f.show[0]]||'')>=0; }
+function formHtml(it){
+  var F=it.form, v=fvals(it), id=it.iid;
+  F.f.forEach(function(f){ if(f.def&&!v[f.k]) v[f.k]=f.def; });
+  if(S.closed||(it.st==='ok'&&!fEdit[id])){
+    return '<p class="it-ans">'+(S.closed?'הפרטים נשמרו.':'כל הפרטים נשמרו. תודה!')+(S.closed?'':' <button class="lnk" data-fe="'+id+'">צפייה ועריכה</button>')+'</p>';
+  }
+  var h='<div class="fm" data-form="'+id+'">';
+  F.f.forEach(function(f){
+    if(!shown(f,v)) return;
+    if(f.s){ h+='<div class="fs">'+E(f.s)+'</div>'; return; }
+    if(f.t==='note'){ h+='<div class="fn">'+E(f.l)+'</div>'; return; }
+    if(f.t==='radio'){ h+='<label class="fl">'+E(f.l)+'</label><div class="ro">'+f.o.map(function(o){ var on=v[f.k]===o; return '<label class="'+(on?'on':'')+'"><input type="radio" name="'+id+'-'+f.k+'" data-k="'+f.k+'" value="'+E(o)+'"'+(on?' checked':'')+'> '+E(o)+'</label>'; }).join('')+'</div>'; return; }
+    if(f.t==='ben'){
+      h+='<div class="fn">'+E(f.l)+'</div>';
+      var rows=(v.ben||[]).slice(); while(rows.length<1) rows.push({}); var n=Math.min(4,Math.max(rows.length,1));
+      for(var i=0;i<n;i++){ var r=rows[i]||{};
+        h+='<div class="bn"><b>מוטב '+(i+1)+'</b><div class="bg">'+F.ben.map(function(c){
+          var k=c[0], val=r[k]||'', w=(k==='addr')?' w':'';
+          if(k==='rel') return '<div><label class="fl">'+c[1]+'</label><select data-b="'+i+'" data-c="rel"><option value=""></option>'+F.rel.map(function(o){return '<option'+(o===val?' selected':'')+'>'+E(o)+'</option>';}).join('')+'</select></div>';
+          var t=k==='dob'?'date':'text', cl=(k==='id'||k==='pct')?' class="ltr"':'', im=(k==='id'||k==='pct')?' inputmode="numeric"':'';
+          return '<div class="'+w+'"><label class="fl">'+c[1]+(k==='pct'?' (אחוז)':'')+'</label><input type="'+t+'"'+cl+im+' data-b="'+i+'" data-c="'+k+'" value="'+E(val)+'"></div>';
+        }).join('')+'</div></div>';
+      }
+      if(n<4) h+='<button type="button" class="lnk" data-addben="'+id+'">הוספת מוטב</button>';
+      return;
+    }
+    var typ=f.t==='code'?'text':f.t;
+    h+='<label class="fl" for="f-'+id+'-'+f.k+'">'+E(f.l)+'</label><input id="f-'+id+'-'+f.k+'" type="'+typ+'" data-k="'+f.k+'"'+(f.dir==='ltr'?' class="ltr"':'')+(f.ph?' placeholder="'+E(f.ph)+'"':'')+(f.t==='code'?' maxlength="5" autocomplete="off"':'')+' value="'+E(v[f.k]||'')+'">';
+  });
+  var errs=fErr[id]||[];
+  if(errs.length) h+='<div class="er">כדי לסיים חסר עוד:<ul>'+errs.map(function(e){return '<li>'+E(e)+'</li>';}).join('')+'</ul></div>';
+  h+='<div class="fa"><button class="btn" data-fsave="'+id+'">שמירה</button><span style="font-size:14px;color:var(--text-2)">אפשר לשמור באמצע ולחזור להשלים</span></div></div>';
+  return h;
+}
+function collect(id){
+  var box=document.querySelector('[data-form="'+id+'"]'), it=S.items.filter(function(x){return x.iid===id;})[0], v=fvals(it);
+  if(!box) return v;
+  [].forEach.call(box.querySelectorAll('input[data-k]'),function(x){ if(x.type==='radio'){ if(x.checked) v[x.getAttribute('data-k')]=x.value; } else v[x.getAttribute('data-k')]=x.value.trim(); });
+  var ben=[]; [].forEach.call(box.querySelectorAll('[data-b]'),function(x){ var i=+x.getAttribute('data-b'); ben[i]=ben[i]||{}; ben[i][x.getAttribute('data-c')]=x.value.trim(); });
+  if(box.querySelector('[data-b]')) v.ben=ben.filter(Boolean);
+  FV[id]=v; return v;
+}
+function reItem(id){ var it=S.items.filter(function(x){return x.iid===id;})[0], el=$('it-'+id); if(it&&el){ el.outerHTML=itemHtml(it); } }
+document.addEventListener('change',function(ev){
+  var x=ev.target; if(!x.closest) return; var box=x.closest('[data-form]'); if(!box) return;
+  if(x.type==='radio'){ collect(box.getAttribute('data-form')); reItem(box.getAttribute('data-form')); }
+});
+document.addEventListener('click',async function(ev){
+  if(!ev.target.closest) return;
+  var e=ev.target.closest('[data-fe]'); if(e){ fEdit[e.getAttribute('data-fe')]=true; reItem(e.getAttribute('data-fe')); return; }
+  var a=ev.target.closest('[data-addben]'); if(a){ var id0=a.getAttribute('data-addben'), v0=collect(id0); v0.ben=(v0.ben||[]).concat([{}]); FV[id0]=v0; reItem(id0); return; }
+  var b=ev.target.closest('[data-fsave]'); if(!b) return;
+  var id=b.getAttribute('data-fsave'), v=collect(id), u=ui(id);
+  u.err(''); u.busy(true); u.stat('שומר...');
+  try{
+    var r=await api({a:'form',t:T,iid:id,v:v});
+    busy[id]=false;
+    if(!r.ok){ u.busy(false); u.stat(''); u.err('השמירה לא הצליחה, נסו שוב.'); return; }
+    S=r; var it=S.items.filter(function(x){return x.iid===id;})[0];
+    delete FV[id]; fErr[id]=it.form.errs; if(it.st==='ok') fEdit[id]=false;
+    render();
+    var el=$('it-'+id); if(el){ var s=el.querySelector('.it-stat'); if(s) s.textContent=it.st==='ok'?'':'נשמר. אפשר להשלים את החסר עכשיו או אחר כך.'; if(it.st!=='ok') el.scrollIntoView({block:'start'}); }
+  }catch(x){ busy[id]=false; u.busy(false); u.stat(''); u.err('השמירה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
+});
 function render(){
-  $('ttl').textContent='המסמכים לבקשת המשכנתא של '+S.name;
+  var GN=S.kind==='gn';
+  if(GN){
+    $('ttl').textContent='הפרטים והמסמכים להצטרפות לגלובלנט של '+S.name;
+    document.title='פרטים ומסמכים להצטרפות לגלובלנט | אחיטוב';
+    $('lede').textContent='כאן ממלאים את הפרטים שחסרים לי כדי להכין את טופסי ההצטרפות לגלובלנט ולפתיחת החשבון בפסגות, ומעלים את המסמכים. אפשר לשמור באמצע ולחזור לדף בכל זמן.';
+    var dl=document.querySelector('.docs-link'); if(dl) dl.hidden=true;
+    var nt=document.querySelector('.tk .note'); if(nt) nt.innerHTML='🔒 הפרטים והקבצים נשמרים בתיקייה מאובטחת של איתן אחיטוב ומשמשים רק להכנת טופסי ההצטרפות. מסמכים שמעלים נבדקים אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהם המסמך הנכון. בהעלאה אתם מאשרים זאת. פרטים נוספים ב<a href="/privacy/" target="_blank">מדיניות הפרטיות</a>.';
+  } else $('ttl').textContent='המסמכים לבקשת המשכנתא של '+S.name;
   var req=S.items.filter(function(i){return !i.opt;}), ok=req.filter(function(i){return i.st==='ok';}).length, tot=req.length;
   $('sum').hidden=false;
-  $('sum-t').textContent=ok===tot?'כל המסמכים התקבלו ותקינים. תודה! איתן ימשיך מכאן.':(ok+' מתוך '+tot+' מסמכים תקינים');
+  $('sum-t').textContent=ok===tot?(GN?'הכול התקבל. תודה! איתן יכין את הטפסים לחתימה.':'כל המסמכים התקבלו ותקינים. תודה! איתן ימשיך מכאן.'):(ok+' מתוך '+tot+(GN?' פריטים הושלמו':' מסמכים תקינים'));
   $('sum-b').style.width=(tot?Math.round(100*ok/tot):0)+'%';
   var h='';
   S.people.forEach(function(p){
