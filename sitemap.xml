@@ -443,6 +443,13 @@
     <priority>0.6</priority>
     <!-- טפסי אישור מעסיק לכספי פיצויים -->
   </url>
+  <url>
+    <loc>https://pensya.info/bedikat-hechzer-mas/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <!-- רובייקטיבי: בדיקת החזר מס לשכירים -->
+  </url>
 
   <url>
     <loc>https://pensya.info/investment/ai-loop-economy/</loc>

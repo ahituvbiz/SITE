@@ -115,10 +115,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ── תוספות לתיק החזר המס ── */
 .lead { background:#12263A; color:#fff; } .lead h2 { color:#fff; font-size:24px; } .lead p { color:#D9E2EC; } .lead .lead-k { color:#F4B740; font-weight:700; font-size:14px; margin:0; }
-.lead-n { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:12px; } .lead-n div { background:#1C3A57; border-radius:10px; padding:14px 16px; }
-.lead-n b { display:block; font-size:clamp(24px,5vw,32px); color:#F4B740; direction:ltr; unicode-bidi:isolate; text-align:right; } .lead-n span { font-size:14.5px; color:#D9E2EC; }
 .lead label { color:#fff; font-weight:600; } .lead input[type=tel] { font:inherit; font-size:16px; padding:10px 12px; border-radius:8px; border:1px solid #3A5675; width:220px; max-width:100%; margin-top:4px; }
-.lead .it-err { color:#FFB4A8; } .lead .lead-f { font-size:13px; color:#A9B8C8; }
+.lead .it-err { color:#FFB4A8; } .lead h2 { line-height:1.35; } .lead .lead-wa a { color:#F4B740; font-weight:600; }
 .lead .btn.cta { background:#F4B740; color:#12263A; } .lead .btn.cta:hover { background:#E5A82F; }
 .steps { display:flex; gap:8px; margin:var(--s-sm) 0 var(--s-md); padding:0; list-style:none; }
 .steps li { flex:1; font-size:13.5px; color:var(--text-meta); padding-top:8px; border-top:4px solid var(--border); }
@@ -304,7 +302,7 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
   <p class="page-updated">עודכן: 17 בדצמבר 2026</p>
   <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
   <div id="app"><p class="big">טוען את הדף שלכם...</p></div>
-  <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
+  <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/bedikat-hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
   <p class="note" id="bnote" hidden>גרסת בטא: בתקופה הזאת המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש למחוק את המסמכים והנתונים בכל זמן, בתיבת המשוב שבדף או במייל.</p>
 </div>
 </main>
@@ -399,7 +397,7 @@ async function load(){
   if(!API){ $('app').innerHTML='<p class="big">השירות עדיין לא פעיל.</p>'; return; }
   if(!T){ $('app').innerHTML='<p class="big">הקישור חסר. פתחו את הקישור האישי שנשלח אליכם במייל.</p>'; return; }
   try{ var r=await fetch(API+'?a=file&t='+encodeURIComponent(T)); S=await r.json(); }catch(e){ S={ok:false}; }
-  if(!S.ok){ $('app').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהקישור שגוי. אפשר להתחיל בדיקה חדשה מ<a href="/hechzer-mas/">שאלון הזכאות</a>.</p>'; return; }
+  if(!S.ok){ $('app').innerHTML='<p class="big">הדף הזה כבר לא פעיל, או שהקישור שגוי. אפשר להתחיל בדיקה חדשה מ<a href="/bedikat-hechzer-mas/">שאלון הזכאות</a>.</p>'; return; }
   render();
 }
 
@@ -510,14 +508,13 @@ function guideHtml(){
 /* ── גיוס לייעוץ פנסיוני: באנר למי שעבר את סף השכר-גיל (השרת מחליט ומחזיר S.lead) ── */
 function leadHtml(){
   var L=S.lead;
-  var h='<div class="card lead" id="lead"><p class="lead-k">שווה לך לדעת</p><h2>הכסף הגדול לא נמצא בהחזר. הוא נמצא בפנסיה.</h2>'
-    +'<p>לפי הגיל והשכר שלך, הערכנו כמה צפוי להצטבר אצלך בפנסיה עד גיל 67, ומה שווה לך שיפור של 0.3% בשנה בתשואה נטו, בעיקר מדמי ניהול ומסלול השקעה מתאים:</p>'
-    +'<div class="lead-n"><div><b>'+N(L.proj)+' ₪</b><span>צבירה צפויה בפרישה, בלי שינוי</span></div><div><b>'+N(L.gain)+' ₪</b><span>תוספת לצבירה מהשיפור</span></div></div>'
-    +'<p>את זה לא בודקים בהחזר מס. בשביל זה צריך ייעוץ פנסיוני אובייקטיבי.</p>';
+  var h='<div class="card lead" id="lead"><p class="lead-k">שווה לך לדעת</p>'
+    +'<h2>בהתאם להכנסה ולגיל שלך אנחנו מאמינים שייעוץ פנסיוני מקצועי ואובייקטיבי יוכל להגדיל את ההון שלך במאות אלפי שקלים!</h2>'
+    +'<p>זה הרבה יותר משמעותי מהחזר המס שתקבל.</p>';
   if(L.req) h+='<div class="box grn" role="status">קיבלנו. איתן יתקשר אליך'+(L.phone?' למספר '+E(L.phone):'')+'.</div>';
   else h+='<p><label for="lead-phone">טלפון</label><br><input type="tel" id="lead-phone" dir="ltr" autocomplete="tel" maxlength="20" value="'+E(L.phone||'')+'"></p>'
     +'<div class="it-err" id="lead-err" role="alert"></div><div class="it-act"><button class="btn cta" id="do-lead">אשמח שאיתן אחיטוב יתקשר אליי</button></div>';
-  h+='<p class="lead-f">הערכה בלבד, בערכים של היום: הנחנו עבודה רציפה מגיל 25, הפקדות של 18.5% מהשכר המבוטח, עליית שכר של 2% ותשואה של 4% בשנה מעל האינפלציה. אינה התחייבות לתשואה.</p></div>';
+  h+='<p class="lead-wa">מעדיפים לכתוב? <a href="https://wa.me/972527700599?text=%D7%90%D7%97%D7%99%D7%98%D7%95%D7%91%20%D7%A9%D7%9C%D7%95%D7%9D.%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%90%D7%99%D7%9A%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%A4%D7%A0%D7%A1%D7%99%D7%95%D7%A0%D7%99%20%D7%90%D7%95%D7%91%D7%99%D7%99%D7%A7%D7%98%D7%99%D7%91%D7%99%20%D7%99%D7%9B%D7%95%D7%9C%20%D7%9C%D7%94%D7%92%D7%93%D7%99%D7%9C%20%D7%90%D7%AA%20%D7%94%D7%94%D7%95%D7%9F%20%D7%A9%D7%9C%D7%99%20%D7%91%D7%9E%D7%90%D7%95%D7%AA%20%D7%90%D7%9C%D7%A4%D7%99%20%D7%A9%D7%A7%D7%9C%D7%99%D7%9D" target="_blank" rel="noopener" data-track="lead_wa">שלחו הודעת ווצאפ לאיתן</a></p></div>';
   return h;
 }
 /* ── בטא: פס הסבר ותיבת משוב ── */
