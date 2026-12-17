@@ -114,6 +114,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width:600px) { .tk h1 { font-size:23px; } .it { padding:14px 16px; } .sum { top:60px; } }
 
 /* ── תוספות לתיק החזר המס ── */
+.lead { background:#12263A; color:#fff; } .lead h2 { color:#fff; font-size:24px; } .lead p { color:#D9E2EC; } .lead .lead-k { color:#F4B740; font-weight:700; font-size:14px; margin:0; }
+.lead-n { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:12px; } .lead-n div { background:#1C3A57; border-radius:10px; padding:14px 16px; }
+.lead-n b { display:block; font-size:clamp(24px,5vw,32px); color:#F4B740; direction:ltr; unicode-bidi:isolate; text-align:right; } .lead-n span { font-size:14.5px; color:#D9E2EC; }
+.lead label { color:#fff; font-weight:600; } .lead input[type=tel] { font:inherit; font-size:16px; padding:10px 12px; border-radius:8px; border:1px solid #3A5675; width:220px; max-width:100%; margin-top:4px; }
+.lead .it-err { color:#FFB4A8; } .lead .lead-f { font-size:13px; color:#A9B8C8; }
+.lead .btn.cta { background:#F4B740; color:#12263A; } .lead .btn.cta:hover { background:#E5A82F; }
 .steps { display:flex; gap:8px; margin:var(--s-sm) 0 var(--s-md); padding:0; list-style:none; }
 .steps li { flex:1; font-size:13.5px; color:var(--text-meta); padding-top:8px; border-top:4px solid var(--border); }
 .steps li.done { border-color:var(--primary); color:var(--text-2); } .steps li.cur { border-color:var(--cta); color:var(--text-1); font-weight:600; }
@@ -501,25 +507,18 @@ function guideHtml(){
   h+='<p class="muted">המדריך נכתב לפי ההנחיות הרשמיות של רשות המסים. המסכים במערכת עשויים להיראות מעט אחרת.</p></div>';
   return h;
 }
-function cpaHtml(){
-  var h='<div class="card"><h2>הגשה דרך רואה חשבון</h2>';
-  if(S.pay==='none'){
-    h+='<p>מעדיפים לא להגיש לבד? '+E(S.cpa)+' יכול להגיש את הבקשה עבורכם, כמייצג מול רשות המסים, ולטפל בפניות של פקיד השומה.</p>'
-      +(S.price?'<p>המחיר: <b>'+N(S.price.per)+' ₪ לשנת מס</b>. אצלכם '+S.price.years+' שנים עם החזר, סך הכול '+N(S.price.total)+' ₪.</p>':'')
-      +'<div class="it-err" id="pay-err"></div><div class="it-act"><button class="btn" id="do-pay">אני רוצה שרואה חשבון יגיש עבורי</button></div>';
-  } else if(S.pay==='requested'){
-    h+=S.payUrl?'<p>נשאר להשלים את התשלום. אחריו הבקשה עוברת לרואה החשבון.</p><div class="it-act"><a class="btn cta" href="'+E(S.payUrl)+'" target="_blank" rel="noopener">מעבר לתשלום</a></div><p class="muted">אחרי התשלום הדף יתעדכן, ותקבלו מייל.</p>'
-      :'<div class="box blue">הבקשה התקבלה. נחזור אליכם במייל עם פרטי התשלום וההמשך.</div>';
-  } else {
-    h+='<div class="box grn">התשלום התקבל, והבקשה אצל '+E(S.cpa)+'.</div><h3>ייפוי כוח</h3>';
-    if(S.poa) h+='<p>אישרתם את ייפוי הכוח. תודה.</p>';
-    else h+='<p>כדי להגיש בשמכם, רואה החשבון צריך ייפוי כוח. '+(S.poaSent?'<b>הבקשה כבר נשלחה.</b>':'הוא שולח בקשה ברשות המסים, ותקבלו על כך מייל מאיתנו.')+' מאשרים אותה כך:</p><ol style="padding-inline-start:22px"><li>נכנסים לאזור האישי באתר רשות המסים ומזדהים.</li><li>פותחים את בקשת ייפוי הכוח שמחכה לאישור. היא מופיעה בהודעות, או תחת ייפויי כוח.</li><li>בודקים שהשם הוא של '+E(S.cpa)+', ומאשרים.</li></ol>'
-      +(S.poaSent?'<div class="it-err" id="poa-err"></div><div class="it-act"><button class="btn" id="do-poa">אישרתי את ייפוי הכוח</button></div>':'');
-    h+='<h3>מצב ההגשה</h3><table class="ft"><tbody>';
-    S.guide.forEach(function(g){ var f=S.filing[g.y]; h+='<tr><td>שנת '+g.y+'</td><td>'+(f?'<b>הוגשה</b> ב-'+String(f.at).slice(0,10).split('-').reverse().join('.')+(f.note?'<div class="who">'+E(f.note)+'</div>':''):'מחכה להגשה')+'</td></tr>'; });
-    h+='</tbody></table>';
-  }
-  return h+'</div>';
+/* ── גיוס לייעוץ פנסיוני: באנר למי שעבר את סף השכר-גיל (השרת מחליט ומחזיר S.lead) ── */
+function leadHtml(){
+  var L=S.lead;
+  var h='<div class="card lead" id="lead"><p class="lead-k">שווה לך לדעת</p><h2>הכסף הגדול לא נמצא בהחזר. הוא נמצא בפנסיה.</h2>'
+    +'<p>לפי הגיל והשכר שלך, הערכנו כמה צפוי להצטבר אצלך בפנסיה עד גיל 67, ומה שווה לך שיפור של 0.3% בשנה בתשואה נטו, בעיקר מדמי ניהול ומסלול השקעה מתאים:</p>'
+    +'<div class="lead-n"><div><b>'+N(L.proj)+' ₪</b><span>צבירה צפויה בפרישה, בלי שינוי</span></div><div><b>'+N(L.gain)+' ₪</b><span>תוספת לצבירה מהשיפור</span></div></div>'
+    +'<p>את זה לא בודקים בהחזר מס. בשביל זה צריך ייעוץ פנסיוני אובייקטיבי.</p>';
+  if(L.req) h+='<div class="box grn" role="status">קיבלנו. איתן יתקשר אליך'+(L.phone?' למספר '+E(L.phone):'')+'.</div>';
+  else h+='<p><label for="lead-phone">טלפון</label><br><input type="tel" id="lead-phone" dir="ltr" autocomplete="tel" maxlength="20" value="'+E(L.phone||'')+'"></p>'
+    +'<div class="it-err" id="lead-err" role="alert"></div><div class="it-act"><button class="btn cta" id="do-lead">אשמח שאיתן אחיטוב יתקשר אליי</button></div>';
+  h+='<p class="lead-f">הערכה בלבד, בערכים של היום: הנחנו עבודה רציפה מגיל 25, הפקדות של 18.5% מהשכר המבוטח, עליית שכר של 2% ותשואה של 4% בשנה מעל האינפלציה. אינה התחייבות לתשואה.</p></div>';
+  return h;
 }
 /* ── בטא: פס הסבר ותיבת משוב ── */
 function betaBar(){
@@ -555,17 +554,17 @@ function resultHtml(){
   (S.notes||[]).forEach(function(n){ h+='<div class="box blue">'+E(n)+'</div>'; });
   S.years.forEach(function(y){ h+=yearHtml(y); });
   if(S.guide.length&&S.pay==='none') h+=guideHtml();
-  if(S.guide.length&&!S.beta) h+=cpaHtml();
+  if(S.lead) h+=leadHtml();
   if(S.pay==='none') h+='<p><button class="lnk" id="do-reopen">חזרה לתיקון מסמכים או נתונים</button></p>';
   return h;
 }
 function stepsBar(cur){
-  var names=['מסמכים','אישור הנתונים','התוצאה','הגשה'];
+  var names=['מסמכים','אישור הנתונים','התוצאה והמדריך'];
   return '<ol class="steps">'+names.map(function(n,i){var c=i+1<cur?'done':(i+1===cur?'cur':'');return '<li class="'+c+'"'+(c==='cur'?' aria-current="step"':'')+'>'+n+'</li>';}).join('')+'</ol>';
 }
 function render(){
   $('ttl').textContent='בדיקת החזר המס של '+S.name;
-  var cur=S.confirmed?(S.pay==='none'?3:4):(S.docsDone?2:1);
+  var cur=S.confirmed?3:(S.docsDone?2:1);
   fbSync();
   var h=stepsBar(cur)+betaBar();
   if(S.years.indexOf(2020)!==-1&&new Date().getTime()<Date.UTC(2026,11,31,22,0)&&!(S.confirmed&&(!S.calc[2020]||S.calc[2020].verdict!=='refund'))) h+='<div class="box red"><b>שנת 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. '+(S.confirmed?'הגישו אותה ראשונה.':'העלו קודם את המסמכים של 2020.')+'</div>';
@@ -739,8 +738,7 @@ document.addEventListener('click',async function(ev){
     [].forEach.call(document.querySelectorAll('[data-f]'),function(x){ var p=x.getAttribute('data-f').split(':'); edits[p[0]]=edits[p[0]]||{}; edits[p[0]][p[1]]=x.value; });
     act(ev.target,'cf-err',{a:'confirm',t:T,declare:true,edits:edits},{docs_missing:'חסרים מסמכים.'}); return;
   }
-  if(ev.target.id==='do-pay'){ act(ev.target,'pay-err',{a:'pay',t:T}); return; }
-  if(ev.target.id==='do-poa'){ act(ev.target,'poa-err',{a:'poa',t:T}); return; }
+  if(ev.target.id==='do-lead'){ var ph=$('lead-phone')?$('lead-phone').value.trim():''; if(!/^(\+?972|0)[\d\s-]{8,12}$/.test(ph)){ $('lead-err').textContent='כתבו מספר טלפון כדי שאיתן יוכל להתקשר.'; return; } await act(ev.target,'lead-err',{a:'lead',t:T,phone:ph},{phone:'מספר הטלפון לא תקין.'}); var ld=$('lead'); if(ld) ld.scrollIntoView({block:'center'}); return; }
   if(ev.target.id==='do-reopen'){ act(ev.target,null,{a:'reopen',t:T}); return; }
 });
 load();

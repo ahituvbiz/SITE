@@ -792,7 +792,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     lifeYears: [], lifeAmt: null,
     pensYears: [],
     other: [], otherYears: [], capYears: [], kitzYears: [], rentTrack: '', rentYears: [],
-    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, sent: false, sending: false, openErr: ''
+    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, mkt: true, phone: '', sent: false, sending: false, openErr: ''
   };
 
   /* ── עזרי HTML ── */
@@ -1117,6 +1117,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       '<input type="text" data-in="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
       '<div class="hint">לכתובת הזאת יישלח הקישור לדף האישי שלכם, שבו מעלים את המסמכים</div></div>' +
       '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס.' + (BETA ? ' ידוע לי שזו גרסת בטא: המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקתם בכל זמן.' : '') + ' קראתי את <a href="/hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
+      '<label class="consent"><input type="checkbox" data-in="mkt"' + (S.mkt ? ' checked' : '') + '><span>אשמח שאיתן אחיטוב, יועץ פנסיוני אובייקטיבי, יתקשר אליי עם הצעה לבדיקת הפנסיה שלי. אפשר לבטל את הסימון, וזה לא משפיע על בדיקת ההחזר.</span></label>' +
+      '<div class="q"><label>טלפון (לא חובה)<input type="tel" data-in="phone" autocomplete="tel" maxlength="20" dir="ltr" value="' + esc(S.phone) + '"></label></div>' +
       (S.openErr ? '<p class="err" role="alert">' + S.openErr + '</p>' : '') +
       '<div class="nav-row"><span></span><button type="button" class="btn btn-cta" data-act="open"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? 'שולח...' : 'המשך לבדיקת המסמכים') + '</button></div></section>';
     return h;
@@ -1144,7 +1146,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.openErr) { render('[data-act="open"]'); return; }
     S.sending = true; render();
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, site: S.site, years: S.caseYears, q: serverQ(), sid: SID, b: LS.get('hm_b') || '', est: estOut(T.estimate(buildInput())) }) })
+      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, mkt: !!S.mkt, phone: S.phone.trim(), site: S.site, years: S.caseYears, q: serverQ(), sid: SID, b: LS.get('hm_b') || '', est: estOut(T.estimate(buildInput())) }) })
       .then(function (r) { return r.json(); })
       .then(function (r) { S.sending = false; if (r.ok) S.sent = true; else S.openErr = OPEN_ERR[r.error] || 'השליחה לא הצליחה. נסו שוב בעוד כמה דקות.'; render(); })
       .catch(function () { S.sending = false; S.openErr = 'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; render(); });
