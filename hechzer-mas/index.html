@@ -759,7 +759,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     ['pitz', 'פיצויים, מענק פרישה או משיכה מקופת גמל', true],
     ['cap', 'רווחים או הפסדים בשוק ההון', false],
     ['rent', 'הכנסה משכר דירה', true],
-    ['kitz', 'קצבה (פנסיה)', true],
+    ['kitz', 'קצבה (פנסיה)', false],
     ['kidDis', 'ילד עם מוגבלות', false],
     ['exempt', 'פטור ממס בגלל נכות', false],
     ['inst', 'קרוב משפחה במוסד סיעודי', false]
@@ -791,7 +791,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     donYears: [], donAmt: null,
     lifeYears: [], lifeAmt: null,
     pensYears: [],
-    other: [], otherYears: [], capYears: [],
+    other: [], otherYears: [], capYears: [], kitzYears: [], rentTrack: '', rentYears: [],
     caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, sent: false, sending: false, openErr: ''
   };
 
@@ -911,6 +911,9 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         (on ? '<div class="g-body">' + groundBody(g[0]) + '</div>' : '') + '</div>';
     });
     h += q('מצבים נוספים, אם היו', chips('other', OTHER.map(function (o) { return [o[0], o[1]]; }), true), 'המצבים האלה מזוהים כבר עכשיו, והחישוב שלהם יופעל בהמשך');
+    if (S.other.indexOf('kitz') !== -1) h += q('באילו שנים קיבלתם קצבה?', yearChips('kitzYears'), 'הקצבה תיכנס לחישוב מהאישור השנתי של משלם הקצבה.');
+    if (S.other.indexOf('rent') !== -1) h += q('באיזה מסלול מס דיווחתם על שכר הדירה?', chips('rentTrack', [['exempt', 'פטור, לא שילמתי מס'], ['ten', '10% ששילמתי בנפרד'], ['marg', 'מס רגיל עם ניכוי הוצאות'], ['unknown', 'לא יודע/ת']], false));
+    if (S.other.indexOf('rent') !== -1 && S.rentTrack === 'ten') h += q('באילו שנים שילמתם 10% על שכר הדירה?', yearChips('rentYears'));
     if (S.other.indexOf('cap') !== -1) h += q('באילו שנים היו לכם רווחים או הפסדים בשוק ההון?', yearChips('capYears'), 'אין צורך לדעת את הסכומים. הם נקבעים מהאישורים השנתיים של הבנקים.');
     if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'), 'סמנו רק שנים שבהן באמת הייתה הכנסה כזאת. שנה שתסמנו כאן לא תחושב בשלב הזה.');
     return h + navRow(true, 'הצגת התוצאה') + '</section>';
@@ -922,7 +925,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.cov === 'yes') (COV_YEARS.length > 1 ? S.covYears : COV_YEARS).forEach(function (y) { if (a.indexOf(y) === -1) a.push(y); });
     return a.filter(function (y) { return YEARS.indexOf(y) !== -1; }).sort();
   }
-  function otherIncome() { return OTHER.filter(function (o) { return o[2] && S.other.indexOf(o[0]) !== -1; }); }
+  function rentOk() { return S.rentTrack === 'exempt' || S.rentTrack === 'ten'; }
+  function otherIncome() { return OTHER.filter(function (o) { return o[2] && S.other.indexOf(o[0]) !== -1 && !(o[0] === 'rent' && rentOk()); }); }
   function otherBenefit() { return OTHER.filter(function (o) { return !o[2] && S.other.indexOf(o[0]) !== -1; }); }
 
   /* ── בניית הקלט למנוע ── */
@@ -969,6 +973,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.g.town && S.townYears.indexOf(y) !== -1) d.push('יישוב מזכה');
     if (S.g.pens && S.pensYears.indexOf(y) !== -1) d.push('הפקדות עצמאיות');
     if (S.other.indexOf('cap') !== -1 && S.capYears.indexOf(y) !== -1) d.push('שוק ההון');
+    if (S.other.indexOf('kitz') !== -1 && S.kitzYears.indexOf(y) !== -1) d.push('קצבה');
     if (otherIncome().length && S.otherYears.indexOf(y) !== -1) d.push(otherIncome().map(function (o) { return o[1]; }).join(', '));
     return d;
   }
@@ -991,7 +996,9 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.g.pens) docs.push(['הפקדות עצמאיות לפנסיה, לגמל ולאובדן כושר עבודה', 'תלוי בתקרות ובמה שכבר הופקד דרך התלוש']);
     if (S.g.life) docs.push(['ביטוח חיים פרטי', 'הגבול העליון בטווח מניח זיכוי מלא של 25%, והוא תלוי בתקרות']);
     if (S.g.degree && S.degType === 'prof') docs.push(['לימודי מקצוע', 'הזכאות תלויה בסוג התעודה']);
-    otherBenefit().filter(function (o) { return o[0] !== 'cap'; }).forEach(function (o) { docs.push([o[1], 'ייתכן שמגיע בגללו החזר נוסף. את הסכום אפשר לקבוע רק מהמסמכים']); });
+    if (S.other.indexOf('kitz') !== -1 && S.kitzYears.length) docs.push(['קצבה (פנסיה)', 'הקצבה נכנסת לחישוב מהאישור השנתי של משלם הקצבה. היא מעלה את המס על השכר, ולכן ההערכה כאן עלולה להיות גבוהה מדי. החישוב לפי המסמכים יהיה מדויק']);
+    if (S.other.indexOf('rent') !== -1 && S.rentTrack === 'ten') docs.push(['שכר דירה במסלול 10%', 'זה מס סופי ששולם בנפרד, והוא לא משנה את ההחזר מהשכר']);
+    otherBenefit().filter(function (o) { return o[0] !== 'cap' && o[0] !== 'kitz'; }).forEach(function (o) { docs.push([o[1], 'ייתכן שמגיע בגללו החזר נוסף. את הסכום אפשר לקבוע רק מהמסמכים']); });
     if (S.other.indexOf('cap') !== -1 && S.capYears.length) docs.push(['רווחים או הפסדים בשוק ההון', 'מס רווחי הון שנוכה ביתר, למשל כשיש הפסד בבנק אחד ורווח בבנק אחר, יכול להחזיר סכום משמעותי. אי אפשר להעריך אותו מראש, והוא נקבע מטופסי 867 של הבנקים. כדאי להמשיך לבדיקת המסמכים גם אם הטווח כאן נמוך']);
 
     var okYears = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
@@ -1122,7 +1129,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       army: (S.g.army && S.armyFull) ? { year: S.armyYear, month: S.armyMonth, full: S.armyFull === 'full' } : null,
       multi: S.g.multi ? S.multiYears : [], ni: niAll(), town: S.g.town ? S.townYears : [],
       don: S.g.don ? S.donYears : [], life: S.g.life ? S.lifeYears : [], pens: S.g.pens ? S.pensYears : [],
-      other: S.other.slice(), cap: S.other.indexOf('cap') !== -1 ? S.capYears.slice() : [], otherYears: otherIncome().length ? S.otherYears.slice() : [], married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
+      other: S.other.slice(), cap: S.other.indexOf('cap') !== -1 ? S.capYears.slice() : [], kitz: S.other.indexOf('kitz') !== -1 ? S.kitzYears.slice() : [], rentTrack: S.other.indexOf('rent') !== -1 ? S.rentTrack : '', rentYears: (S.other.indexOf('rent') !== -1 && S.rentTrack === 'ten') ? S.rentYears.slice() : [], otherYears: otherIncome().length ? S.otherYears.slice() : [], married: S.married === 'yes' ? S.marriedYears.slice() : [], spouseGender: S.spouseGender
     };
   }
   var OPEN_ERR = { too_many: 'כבר נשלחו היום כמה קישורים לכתובת הזאת. הקישור נמצא במייל.', busy: 'נשלחו היום הרבה קישורים. נסו שוב מחר.', bad_email: 'כתובת המייל לא תקינה.', invite: 'בגרסת הבטא בדיקת המסמכים פתוחה רק מהקישור האישי שקיבלתם מאיתן. פתחו את הדף מהקישור הזה ונסו שוב.' };
@@ -1166,6 +1173,9 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       if (S.g.multi && !S.multiYears.length) return 'בסעיף המעסיקים חסרות השנים.';
       if (S.g.ni && !S.niYears.length) return 'בסעיף ביטוח לאומי חסרות השנים.';
       if (S.g.town && !S.townYears.length) return 'בסעיף היישוב חסרות השנים.';
+      if (S.other.indexOf('kitz') !== -1 && !S.kitzYears.length) return 'סמנו באילו שנים קיבלתם קצבה.';
+      if (S.other.indexOf('rent') !== -1 && !S.rentTrack) return 'סמנו באיזה מסלול מס דיווחתם על שכר הדירה.';
+      if (S.other.indexOf('rent') !== -1 && S.rentTrack === 'ten' && !S.rentYears.length) return 'סמנו באילו שנים שילמתם 10% על שכר הדירה.';
       if (S.other.indexOf('cap') !== -1 && !S.capYears.length) return 'סמנו באילו שנים היו לכם רווחים או הפסדים בשוק ההון.';
       if (otherIncome().length && !S.otherYears.length) return 'סמנו באילו שנים היו ההכנסות שסימנתם במצבים הנוספים.';
     }
