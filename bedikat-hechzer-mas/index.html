@@ -914,17 +914,17 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         '<span><span class="g-ttl">' + g[1] + '</span><span class="g-sub">' + g[2] + '</span></span></button>' +
         (on ? '<div class="g-body">' + groundBody(g[0]) + '</div>' : '') + '</div>';
     });
-    if (COV_YEARS.length) {
-      h += '<h3 class="cov-h">ושאלה אחת על שנות הקורונה (' + COV_YEARS.join(' ו-') + ')</h3>';
-      h += q('קיבלתם דמי אבטלה ב-' + COV_YEARS.join(' או ב-') + '?', chips('cov', [['no', 'לא'], ['yes', 'כן']], false), 'כולל חל"ת בתקופת הקורונה. דמי אבטלה חייבים במס, ולכן הם חלק מהחישוב');
-      if (S.cov === 'yes' && COV_YEARS.length > 1) h += q('באילו שנים?', chips('covYears', COV_YEARS.map(function (y) { return [y, y]; }), true, 'yrs'));
-    }
     h += q('מצבים נוספים, אם היו', chips('other', OTHER.map(function (o) { return [o[0], o[1]]; }), true), 'המצבים האלה מזוהים כבר עכשיו, והחישוב שלהם יופעל בהמשך');
     if (S.other.indexOf('kitz') !== -1) h += q('באילו שנים קיבלתם קצבה?', yearChips('kitzYears'), 'הקצבה תיכנס לחישוב מהאישור השנתי של משלם הקצבה.');
     if (S.other.indexOf('rent') !== -1) h += q('באיזה מסלול מס דיווחתם על שכר הדירה?', chips('rentTrack', [['exempt', 'פטור, לא שילמתי מס'], ['ten', '10% ששילמתי בנפרד'], ['marg', 'מס רגיל עם ניכוי הוצאות'], ['unknown', 'לא יודע/ת']], false));
     if (S.other.indexOf('rent') !== -1 && S.rentTrack === 'ten') h += q('באילו שנים שילמתם 10% על שכר הדירה?', yearChips('rentYears'));
     if (S.other.indexOf('cap') !== -1) h += q('באילו שנים היו לכם רווחים או הפסדים בשוק ההון?', yearChips('capYears'), 'אין צורך לדעת את הסכומים. הם נקבעים מהאישורים השנתיים של הבנקים.');
     if (otherIncome().length) h += q('באילו שנים היו ההכנסות האלה?', yearChips('otherYears'), 'סמנו רק שנים שבהן באמת הייתה הכנסה כזאת. שנה שתסמנו כאן לא תחושב בשלב הזה.');
+    if (COV_YEARS.length) {
+      h += '<h3 class="cov-h">ושאלה אחת על שנות הקורונה (' + COV_YEARS.join(' ו-') + ')</h3>';
+      h += q('קיבלתם דמי אבטלה ב-' + COV_YEARS.join(' או ב-') + '?', chips('cov', [['no', 'לא'], ['yes', 'כן']], false), 'כולל חל"ת בתקופת הקורונה. דמי אבטלה חייבים במס, ולכן הם חלק מהחישוב');
+      if (S.cov === 'yes' && COV_YEARS.length > 1) h += q('באילו שנים?', chips('covYears', COV_YEARS.map(function (y) { return [y, y]; }), true, 'yrs'));
+    }
     return h + navRow(true, 'הצגת התוצאה') + '</section>';
   }
 
