@@ -343,7 +343,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
   <span class="kicker">רובייקטיבי · חינמי · בלי הרשמה לשאלון</span>
   <h1>בדיקת החזר מס לשכירים</h1>
-  <p class="page-updated">עודכן: 17 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 20 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
   <p class="warn" id="deadline" hidden><b>שנת המס 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. אם יש לכם עילה ב-2020, טפלו בה קודם.</p>
 
@@ -786,7 +786,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   /* ── מצב ── */
   var S = {
     step: 1, err: '',
-    excl: [], exclYears: YEARS.slice(),
+    excl: [], exclYears: [],
     gender: null, salary: null, hasKids: null, kids: [], custody: 'no', kidsEmp: null,
     g: {},
     monthsYears: [], months: {},
@@ -847,11 +847,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   function step1() {
     var any = S.excl.length && S.excl.indexOf('none') === -1;
     var h = '<section class="card"><h2>לפני שמתחילים</h2>' +
-      '<p class="sub">בקשה להחזר מס בטופס המקוצר מתאימה לשכירים שאינם חייבים בדוח שנתי.</p>' +
+      '<p class="sub">בקשה להחזר מס בטופס המקוצר מתאימה לשכירים שאינם חייבים בדוח שנתי. עצמאים היום? אפשר לבדוק את השנים שבהן הייתם שכירים בלבד.</p>' +
       q('האם אחד מאלה היה נכון לגביכם בשנים ' + YR_RANGE + '?', chips('excl', EXCL, true), 'אפשר לסמן יותר מאחד');
     if (any) {
-      h += q('באילו שנים?', yearChips('exclYears')) +
-        '<p class="note">בשנים האלה נדרש דוח שנתי מלא (טופס 1301), והשאלון לא מחשב אותן. שאר השנים ייבדקו כרגיל.</p>';
+      h += q('באילו שנים?', yearChips('exclYears'), 'סמנו רק את השנים שבהן זה היה נכון') +
+        '<p class="note">בשנים שתסמנו נדרש דוח שנתי מלא (טופס 1301), והשאלון לא מחשב אותן. שאר השנים ייבדקו כרגיל.' +
+        (S.excl.indexOf('biz') !== -1 ? ' מי שהיה שכיר בחלק מהשנים ועצמאי באחרות מסמן רק את השנים שבהן הייתה הכנסה מהעסק.' : '') + '</p>';
     }
     return h + navRow(false, 'המשך') + '</section>';
   }
@@ -1013,7 +1014,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var okYears = YEARS.filter(function (y) { return est.years[y].status === 'ok'; });
     var big = rangeText(est.low, est.high), kind;
     var h = '<div class="res-top">';
-    if (!okYears.length) {
+    var allEx = YEARS.every(function (y) { return est.years[y].status === 'excluded'; });
+    if (allEx) {
+      kind = 'out';
+      h += '<div class="res-kicker">התוצאה</div><div class="res-big">השנים שסימנתם לא נבדקות בשאלון</div>' +
+        '<p class="res-after">סימנתם שבכל השנים נדרש דוח שנתי מלא. בשנים כאלה ההחזר, אם מגיע, מתקבל דרך הדוח השנתי ולא בבקשה נפרדת.</p>';
+    } else if (!okYears.length) {
       kind = 'out';
       h += '<div class="res-kicker">התוצאה</div><div class="res-big">ייתכן שמגיע לכם החזר</div>' +
         '<p class="res-after">בשנים שסימנתם יש הכנסה שאת ההשפעה שלה על המס אפשר לדעת רק מהמסמכים. שווה להמשיך לבדיקת המסמכים, שהיא ללא תשלום.</p>';
@@ -1043,6 +1049,11 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     sendStat({ kind: kind, lo: kind === 'range' ? Math.round(est.low) : 0, hi: kind === 'range' ? Math.round(est.high) : 0, years: okYears, g: gl });
 
     warns.forEach(function (w) { h += '<p class="warn">' + w + '</p>'; });
+    if (allEx) {
+      h += '<div class="res-sec stuck"><h2>הייתם שכירים בלבד בחלק מהשנים?</h2>' +
+        '<p>חזרו לשאלה הראשונה והשאירו מסומנות רק את השנים שבהן זה היה נכון, למשל רק השנים שבהן הייתה הכנסה מעסק. שאר השנים ייבדקו כרגיל.</p>' +
+        '<div class="nav-row"><button type="button" class="btn btn-ghost" data-act="fixexcl">תיקון השנים</button></div></div>';
+    }
 
     h += '<div class="res-sec"><h2>פירוט לפי שנה</h2><table class="tbl"><thead><tr><th scope="col">שנת מס</th><th scope="col">הערכה</th><th scope="col">על מה היא נשענת</th></tr></thead><tbody>';
     YEARS.forEach(function (y) {
@@ -1164,6 +1175,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   /* ── בדיקות לפני מעבר ── */
   function validate() {
     if (S.step === 1 && !S.excl.length) return 'סמנו תשובה אחת לפחות. אם שום דבר לא מתאים, סמנו "אף אחד מאלה".';
+    if (S.step === 1 && S.excl.indexOf('none') === -1 && !S.exclYears.length) return 'סמנו באילו שנים זה היה נכון.';
     if (S.step === 2) {
       if (!S.gender) return 'חסרה תשובה: מין.';
       if (S.salary === null) return 'חסרה תשובה: טווח השכר.';
@@ -1234,6 +1246,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       S.step++; render(null, true);
     }
     else if (act === 'back') { S.step = S.step === 4 ? 3 : S.step - 1; render(null, true); }
+    else if (act === 'fixexcl') { S.step = 1; render('[data-key="exclYears"]', true); }
     else if (act === 'fixother') { S.step = 3; render('[data-key="other"]', false); var t = app.querySelector('[data-key="other"]'); if (t) t.scrollIntoView({ block: 'center' }); }
     else if (act === 'reset') { window.location.reload(); }
     else if (act === 'open') { openCase(); }
