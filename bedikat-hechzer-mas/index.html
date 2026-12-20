@@ -93,6 +93,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hm .wrap { max-width: 820px; margin: 0 auto; padding: 0 var(--s-md); }
 .hm h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 10px; }
 .hm .lede { font-size: 18px; color: var(--text-2); max-width: 720px; }
+.hm .lede-ai { font-size: 16px; color: var(--text-2); max-width: 720px; margin-top: 10px; }
 .note { margin-top: 14px; background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
 .warn { margin-top: 14px; background: var(--warning-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: #6B5210; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-btn); font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background .15s, transform .15s; text-decoration: none !important; font-family: inherit; }
@@ -356,6 +357,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   <h1>בדיקת החזר מס לשכירים</h1>
   <p class="page-updated">עודכן: 20 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
+  <p class="lede-ai">את הבקשה לרשות המסים תוכלו להגיש בעצמכם, לפי מדריך אישי, או בעזרת סוכן AI (Grok, ChatGPT ודומיהם) שמקבל מאיתנו הנחיות מוכנות.</p>
   </div>
   <figure class="hm-video">
     <video controls playsinline preload="none" width="720" height="1280" poster="/bedikat-hechzer-mas/hechzer-mas-intro.jpg?v=3" aria-label="סרטון: רובייקטיבי מסביר בדקה איך בדיקת החזר המס עובדת">
@@ -1135,7 +1137,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     var ok = YEARS.filter(function (y) { var st = est.years[y].status; return st === 'ok' || st === 'unsupported'; });
     if (!ok.length) return '';
     if (!API) return '<div class="next"><h2>מה השלב הבא</h2><p>העלאת מסמכים וחישוב מדויק לכל שנת מס. השלב הזה ייפתח בקרוב.</p></div>';
-    if (S.sent) return '<div class="next"><h2>שלחנו לכם קישור אישי</h2><p>הקישור נשלח לכתובת <b>' + esc(S.email) + '</b>. פותחים אותו, מעלים את המסמכים, ומקבלים חישוב מדויק ומדריך אישי להגשה. לא הגיע בתוך כמה דקות? בדקו בתיקיית הספאם.</p></div>';
+    if (S.sent) return '<div class="next"><h2>שלחנו לכם קישור אישי</h2><p>הקישור נשלח לכתובת <b>' + esc(S.email) + '</b>. פותחים אותו, מעלים את המסמכים, ומקבלים חישוב מדויק ומדריך אישי להגשה, עצמית או בעזרת סוכן AI. לא הגיע בתוך כמה דקות? בדקו בתיקיית הספאם.</p></div>';
     if (S.caseYears === null) {
       S.caseYears = ok.filter(function (y) { return basis(y, inp).length || fromDocs(y).length; });
       if (!S.caseYears.length) S.caseYears = ok.slice();
@@ -1144,7 +1146,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     S.marriedYears = S.marriedYears.filter(function (y) { return S.caseYears.indexOf(y) !== -1; });
     var yo = function (arr) { return arr.slice().sort().map(function (y) { return [y, y]; }); };
     var h = '<section class="card open"><h2>רוצים חישוב מדויק?</h2>' +
-      '<p class="sub">מעלים את טופסי 106 ועוד כמה אישורים, והמערכת מחשבת לכל שנה את הסכום המדויק. בסוף מקבלים מדריך אישי להגשה, עם כל מה שצריך להקליד ולצרף.</p><p class="sub"><b>בדיקת המסמכים ללא תשלום, והמעבר אליה לא מחייב אתכם בכלום.</b></p>' +
+      '<p class="sub">מעלים את טופסי 106 ועוד כמה אישורים, והמערכת מחשבת לכל שנה את הסכום המדויק. בסוף מקבלים מדריך אישי להגשה, עם כל מה שצריך להקליד ולצרף, והנחיות מוכנות למי שמעדיף להגיש בעזרת סוכן AI.</p><p class="sub"><b>בדיקת המסמכים ללא תשלום, והמעבר אליה לא מחייב אתכם בכלום.</b></p>' +
       (BETA ? '<p class="note">גרסת בטא: השלב הזה פתוח כרגע ללקוחות אחיטוב שקיבלו קישור אישי, והוא בלי תשלום.</p>' : '') +
       q('אילו שנים לבדוק?', chips('caseYears', yo(ok), true, 'yrs')) +
       q('האם הייתם נשואים באחת מהשנים האלה?', chips('married', [['no', 'לא'], ['yes', 'כן']], false), 'בקשה של בני זוג נשואים כוללת את ההכנסות של שניהם, ולכן נבקש גם את טופסי 106 של בן או בת הזוג');
