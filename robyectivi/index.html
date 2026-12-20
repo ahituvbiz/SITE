@@ -139,6 +139,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .btn-wa { background: #25D366; color: #fff; }
 .btn-wa:hover { background: #1EBE5A; transform: translateY(-1px); }
 .disclaimer { margin-top: var(--s-lg); font-size: 14px; color: var(--text-meta); max-width: 780px; }
+.rb-hero { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: var(--s-lg); align-items: center; }
+.rb-video { margin: 0; }
+.rb-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-card); background: #12365A; box-shadow: var(--shadow-card); }
+.rb-video figcaption { margin-top: 8px; font-size: 14px; color: var(--text-meta); text-align: center; }
+@media (max-width: 760px) {
+  .rb-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s-md); }
+  .rb-video { width: min(240px, 68vw); margin: 0 auto; }
+}
 </style>
   <link rel="stylesheet" href="/site-chrome.css?v=3">
 <!--@CHROME:HEAD@-->
@@ -289,10 +297,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 <main id="main-content" class="rb">
 <div class="wrap">
 
-  <span class="kicker">אובייקטיבי · חינמי · מיידי</span>
-  <h1>רובייקטיבי: מעלים דוח, מקבלים ניתוח AI אובייקטיבי</h1>
-  <p class="sub">בוט לא הולך למכולת. הוא לא צריך להרוויח כסף. הוא יכול לחוות דעה בלי שום אינטרס.</p>
-  <p class="lede">הבוטים שבנינו מאפשרים לכם לקבל חוות דעת אובייקטיבית וללא עלות על הפנסיה והמשכנתא שלכם, ולבדוק אם מגיע לכם החזר מס.</p>
+  <div class="rb-hero">
+    <div class="rb-hero-text">
+      <span class="kicker">אובייקטיבי · חינמי · מיידי</span>
+      <h1>רובייקטיבי: מעלים דוח, מקבלים ניתוח AI אובייקטיבי</h1>
+      <p class="sub">בוט לא הולך למכולת. הוא לא צריך להרוויח כסף. הוא יכול לחוות דעה בלי שום אינטרס.</p>
+      <p class="lede">הבוטים שבנינו מאפשרים לכם לקבל חוות דעת אובייקטיבית וללא עלות על הפנסיה והמשכנתא שלכם, ולבדוק אם מגיע לכם החזר מס.</p>
+    </div>
+    <figure class="rb-video">
+      <video controls playsinline preload="none" width="720" height="1280" poster="/robyectivi/robyectivi-intro.jpg" aria-label="סרטון: רובייקטיבי מסביר בדקה מה הוא בודק">
+        <source src="/robyectivi/robyectivi-intro.mp4" type="video/mp4">
+        <track kind="captions" src="/robyectivi/robyectivi-intro.vtt" srclang="he" label="עברית">
+      </video>
+      <figcaption>רובייקטיבי מסביר בדקה מה הוא בודק</figcaption>
+    </figure>
+  </div>
 
   <div class="bots">
     <section class="bot" aria-labelledby="bot-pension">
