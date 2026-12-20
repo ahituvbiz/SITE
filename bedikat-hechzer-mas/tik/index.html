@@ -114,10 +114,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width:600px) { .tk h1 { font-size:23px; } .it { padding:14px 16px; } .sum { top:60px; } }
 
 /* ── תוספות לתיק החזר המס ── */
-.lead { background:#12263A; color:#fff; } .lead h2 { color:#fff; font-size:24px; } .lead p { color:#D9E2EC; } .lead .lead-k { color:#F4B740; font-weight:700; font-size:14px; margin:0; }
+.card.lead { background:#12263A; color:#fff; } .lead h2 { color:#fff; font-size:24px; } .lead p { color:#D9E2EC; } .lead .lead-k { color:#F4B740; font-weight:700; font-size:14px; margin:0; }
 .lead label { color:#fff; font-weight:600; } .lead input[type=tel] { font:inherit; font-size:16px; padding:10px 12px; border-radius:8px; border:1px solid #3A5675; width:220px; max-width:100%; margin-top:4px; }
 .lead .it-err { color:#FFB4A8; } .lead h2 { line-height:1.35; } .lead .lead-wa a { color:#F4B740; font-weight:600; }
 .lead .btn.cta { background:#F4B740; color:#12263A; } .lead .btn.cta:hover { background:#E5A82F; }
+.lead .lead-n { white-space:nowrap; color:#F4B740; } .lead .lead-o { color:#F4B740; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.lead .lead-b { font-size:19px; color:#fff; } .lead .lead-s { font-size:13.5px; color:#9FB3C8; }
 .steps { display:flex; gap:8px; margin:var(--s-sm) 0 var(--s-md); padding:0; list-style:none; }
 .steps li { flex:1; font-size:13.5px; color:var(--text-meta); padding-top:8px; border-top:4px solid var(--border); }
 .steps li.done { border-color:var(--primary); color:var(--text-2); } .steps li.cur { border-color:var(--cta); color:var(--text-1); font-weight:600; }
@@ -619,9 +621,15 @@ function agDownload(){
 /* ── גיוס לייעוץ פנסיוני: באנר למי שעבר את סף השכר-גיל (השרת מחליט ומחזיר S.lead) ── */
 function leadHtml(){
   var L=S.lead;
+  /* נוסח של איתן (20.12.26). הסכום: הפקדות העובד והמעסיק לקצבה והפקדת המעסיק לקרן השתלמות, לפי טופס 106 של השנה האחרונה שהועלתה (L.year).
+     שרת ישן שלא מחזיר dep: הבאנר מוצג בלי משפט הסכום */
+  var yr=L.year===new Date().getFullYear()?'השנה':'בשנת '+L.year;
   var h='<div class="card lead" id="lead"><p class="lead-k">שווה לך לדעת</p>'
-    +'<h2>בהתאם להכנסה ולגיל שלך אנחנו מאמינים שייעוץ פנסיוני מקצועי ואובייקטיבי יוכל להגדיל את ההון שלך במאות אלפי שקלים!</h2>'
-    +'<p>זה הרבה יותר משמעותי מהחזר המס שתקבל.</p>';
+    +(L.dep>0?'<h2>'+yr+' הופקדו לך '+(L.hisht?'לפנסיה ולהשתלמות':'לפנסיה')+' <span class="lead-n">'+N(L.dep)+' ₪</span>.</h2>'
+        +'<p class="lead-b">קח יועץ פנסיוני <b class="lead-o">אובייקטיבי</b> ותמקסם את התועלת מההפקדות הללו.</p>'
+      :'<h2>קח יועץ פנסיוני <b class="lead-o">אובייקטיבי</b> ותמקסם את התועלת מההפקדות שלך לפנסיה.</h2>')
+    +'<p class="lead-b">ייעוץ מקצועי אובייקטיבי צפוי לשפר את הפנסיה שלך במאות אלפי שקלים עד הפנסיה!</p>'
+    +(L.dep>0?'<p class="lead-s">הסכום לפי טופס 106 שהעלית.</p>':'');
   if(L.req) h+='<div class="box grn" role="status">קיבלנו. איתן יתקשר אליך'+(L.phone?' למספר '+E(L.phone):'')+'.</div>';
   else h+='<p><label for="lead-phone">טלפון</label><br><input type="tel" id="lead-phone" dir="ltr" autocomplete="tel" maxlength="20" value="'+E(L.phone||'')+'"></p>'
     +'<div class="it-err" id="lead-err" role="alert"></div><div class="it-act"><button class="btn cta" id="do-lead">אשמח שאיתן אחיטוב יתקשר אליי</button></div>';
@@ -677,7 +685,7 @@ function render(){
   var h=stepsBar(cur)+betaBar();
   if(S.years.indexOf(2020)!==-1&&new Date().getTime()<Date.UTC(2026,11,31,22,0)&&!(S.confirmed&&(!S.calc[2020]||S.calc[2020].verdict!=='refund'))) h+='<div class="box red"><b>שנת 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. '+(S.confirmed?'הגישו אותה ראשונה.':'העלו קודם את המסמכים של 2020.')+'</div>';
   if(S.confirmed) h+=resultHtml();
-  else { if(S.docsDone) h+=confirmHtml(); h+=docsHtml(); }
+  else { if(S.docsDone) h+=confirmHtml(); h+=docsHtml(); if(S.lead) h+=leadHtml(); }   /* הבאנר מופיע כבר אחרי קריאת טופסי 106 */
   $('app').innerHTML=h+fbHtml();
   $('lede').hidden=!!S.confirmed;
   $('bnote').hidden=!S.beta;
