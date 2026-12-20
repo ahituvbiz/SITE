@@ -182,6 +182,15 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 .consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .btn[disabled] { opacity: .6; pointer-events: none; }
 
+.hm-hero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: var(--s-lg); align-items: center; margin-bottom: var(--s-md); }
+.hm-video { margin: 0; }
+.hm-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--radius-card); background: #12365A; box-shadow: var(--shadow-card); }
+.hm-video figcaption { margin-top: 8px; font-size: 14px; color: var(--text-meta); text-align: center; }
+@media (max-width: 760px) {
+  .hm-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s-md); }
+  .hm-video { width: min(210px, 60vw); margin: 0 auto; }
+}
+
 @media (max-width: 640px) {
   .hm { padding-top: var(--s-md); }
   .card { padding: 18px 16px; }
@@ -341,10 +350,21 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 <main id="main-content" class="hm">
 <div class="wrap">
 
+  <div class="hm-hero">
+  <div class="hm-hero-text">
   <span class="kicker">רובייקטיבי · חינמי · בלי הרשמה לשאלון</span>
   <h1>בדיקת החזר מס לשכירים</h1>
   <p class="page-updated">עודכן: 20 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
+  </div>
+  <figure class="hm-video">
+    <video controls playsinline preload="none" width="720" height="1280" poster="/bedikat-hechzer-mas/hechzer-mas-intro.jpg" aria-label="סרטון: רובייקטיבי מסביר בדקה איך בדיקת החזר המס עובדת">
+      <source src="/bedikat-hechzer-mas/hechzer-mas-intro.mp4" type="video/mp4">
+      <track kind="captions" src="/bedikat-hechzer-mas/hechzer-mas-intro.vtt" srclang="he" label="עברית">
+    </video>
+    <figcaption>רובייקטיבי מסביר בדקה איך הבדיקה עובדת</figcaption>
+  </figure>
+  </div>
   <p class="warn" id="deadline" hidden><b>שנת המס 2020 נסגרת להגשה ב-31.12.2026.</b> אחרי התאריך הזה אי אפשר לבקש עליה החזר. אם יש לכם עילה ב-2020, טפלו בה קודם.</p>
 
   <div id="app" aria-live="polite"></div>
