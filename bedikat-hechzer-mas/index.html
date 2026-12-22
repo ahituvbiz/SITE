@@ -355,7 +355,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   <div class="hm-hero-text">
   <span class="kicker">רובייקטיבי · חינמי · בלי הרשמה לשאלון</span>
   <h1>בדיקת החזר מס לשכירים</h1>
-  <p class="page-updated">עודכן: 20 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 22 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
   <p class="lede-ai">את הבקשה לרשות המסים תוכלו להגיש בעצמכם, לפי מדריך אישי, או בעזרת סוכן AI (Grok, ChatGPT ודומיהם) שמקבל מאיתנו הנחיות מוכנות.</p>
   </div>
@@ -821,7 +821,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     lifeYears: [], lifeAmt: null,
     pensYears: [],
     other: [], otherYears: [], capYears: [], kitzYears: [], rentTrack: '', rentYears: [],
-    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', site: '', consent: false, mkt: true, phone: '', sent: false, sending: false, openErr: ''
+    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', birth: '', site: '', consent: false, mkt: true, phone: '', sent: false, sending: false, openErr: ''
   };
 
   /* ── עזרי HTML ── */
@@ -1156,6 +1156,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     }
     h += '<div class="q"><div class="row"><label>שם מלא<input type="text" data-in="name" autocomplete="name" maxlength="60" value="' + esc(S.name) + '"></label>' +
       '<label>כתובת מייל<input type="email" data-in="email" autocomplete="email" maxlength="120" dir="ltr" value="' + esc(S.email) + '"></label>' +
+      '<label>שנת לידה<input type="text" inputmode="numeric" data-in="birth" autocomplete="bday-year" maxlength="4" size="6" dir="ltr" value="' + esc(S.birth) + '"></label>' +
       '<input type="text" data-in="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
       '<div class="hint">לכתובת הזאת יישלח הקישור לדף האישי שלכם, שבו מעלים את המסמכים</div></div>' +
       '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס.' + (BETA ? ' ידוע לי שזו גרסת בטא: המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקתם בכל זמן.' : '') + ' קראתי את <a href="/bedikat-hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
@@ -1184,11 +1185,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     else if (S.married === 'yes' && !S.marriedYears.length) S.openErr = 'סמנו באילו שנים הייתם נשואים.';
     else if (name.length < 2) S.openErr = 'חסר שם מלא.';
     else if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) S.openErr = 'כתובת המייל לא תקינה.';
+    else if (!/^\d{4}$/.test(S.birth.trim()) || Number(S.birth) < 1940 || Number(S.birth) > 2008) S.openErr = 'חסרה שנת לידה, בארבע ספרות.';
     else if (!S.consent) S.openErr = 'כדי להמשיך צריך לסמן את האישור.';
     if (S.openErr) { render('[data-act="open"]'); return; }
     S.sending = true; render();
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, mkt: !!S.mkt, phone: S.phone.trim(), site: S.site, years: S.caseYears, q: serverQ(), sid: SID, b: LS.get('hm_b') || '', est: estOut(T.estimate(buildInput())) }) })
+      body: JSON.stringify({ a: 'open', name: name, email: email, consent: true, mkt: !!S.mkt, phone: S.phone.trim(), birth: Number(S.birth.trim()), site: S.site, years: S.caseYears, q: serverQ(), sid: SID, b: LS.get('hm_b') || '', est: estOut(T.estimate(buildInput())) }) })
       .then(function (r) { return r.json(); })
       .then(function (r) { S.sending = false; if (r.ok) S.sent = true; else S.openErr = OPEN_ERR[r.error] || 'השליחה לא הצליחה. נסו שוב בעוד כמה דקות.'; render(); })
       .catch(function () { S.sending = false; S.openErr = 'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'; render(); });
