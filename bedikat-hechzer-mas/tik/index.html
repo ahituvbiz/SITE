@@ -149,6 +149,8 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
 .fbk textarea, .fbk select { font:inherit; font-size:16px; width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fff; color:inherit; margin-top:6px; }
 .fbk select { width:auto; max-width:100%; } .fbk label { font-weight:600; }
 .qo .btn.on { background:var(--primary); color:#fff; }
+.agn h2 { font-size:18px; margin:0 0 6px; } .agn ul { padding-inline-start:20px; font-size:15px; color:var(--text-2); } .agn ul li { margin:4px 0; }
+.shr { background:var(--primary-soft); } .shr h2 { margin:0 0 6px; }
 .ag { border:2px solid var(--primary); } .ag-act { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
 .ag-ok { font-size:15px; font-weight:600; color:#2f5d2d; } .ag ol { padding-inline-start:22px; margin-top:12px; font-size:15.5px; } .ag ol li { margin:4px 0; }
 .ag ul { padding-inline-start:20px; margin-top:12px; font-size:14.5px; color:var(--text-2); } .ag ul li { margin:4px 0; }
@@ -306,9 +308,20 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
 <main id="main-content" class="tk">
 <div class="wrap">
   <h1 id="ttl">בדיקת החזר מס לפי המסמכים</h1>
-  <p class="page-updated">עודכן: 20 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 22 בדצמבר 2026</p>
   <p class="lede" id="lede">כאן מעלים את המסמכים ומקבלים חישוב מדויק לכל שנת מס. אפשר להעלות קובצי PDF או לצלם מהטלפון, ולחזור לדף בכל זמן ולהמשיך מאותה נקודה.</p>
   <div id="app"><p class="big">טוען את הדף שלכם...</p></div>
+  <section class="card agn" id="agent-note" aria-labelledby="agn-h">
+    <h2 id="agn-h">נעזרים בסוכן AI? ההנחיות בשבילו</h2>
+    <ul>
+      <li>מעלים כל מסמך לפריט שלו. כותרת הפריט מציינת את סוג המסמך, את השנה, ואם הוא של בן/בת הזוג.</li>
+      <li>כל מסמך נבדק אוטומטית מיד אחרי ההעלאה. אם הוא נדחה, ההסבר מופיע בפריט ומעלים קובץ מתאים. אם מופיע "בדיקה חוזרת", לוחצים עליו.</li>
+      <li>שאלה בראש פריט, למשל אם התקבל תשלום מביטוח לאומי: שואלים את המשתמש ולא מנחשים.</li>
+      <li>את תעודת הזהות והספח המשתמש מצלם בעצמו.</li>
+      <li>אישור הנתונים בסוף, ובקשה לשיחה עם היועץ, נשארים למשתמש.</li>
+      <li>להגשת הבקשה לרשות המסים יש הנחיות נפרדות, בכרטיס "הגשה בעזרת סוכן AI" שמופיע אחרי התוצאה.</li>
+    </ul>
+  </section>
   <p class="note">🔒 הקבצים נשמרים בתיקייה מאובטחת של אחיטוב תכנון פיננסי ומשמשים רק לבדיקת החזר המס. כל מסמך נקרא אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic) כדי לוודא שהוא המסמך הנכון ולקרוא ממנו את המספרים. פרטים נוספים ב<a href="/bedikat-hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>
   <p class="note" id="bnote" hidden>גרסת בטא: בתקופה הזאת המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש למחוק את המסמכים והנתונים בכל זמן, בתיבת המשוב שבדף או במייל.</p>
 </div>
@@ -601,6 +614,17 @@ function agentHtml(){
     +'<li>הבקשה מוגשת בשמכם ובאחריותכם, בדיוק כמו בהגשה עצמית. לפני השידור עברו על המספרים מול הטבלה שבמדריך.</li>'
     +'<li>ההנחיות כוללות את השם שלכם ואת נתוני השכר והמס, ולכן מוסרים אותן רק לסוכן שאתם סומכים עליו. הן נוצרות כאן בדפדפן ולא נשלחות מהדף לשום מקום.</li></ul></div>';
 }
+/* ── שיתוף (22.12.26): הודעת וואטסאפ מוכנה, בלי שום נתון אישי ── */
+var SHARE_TXT='ייתכן שמגיע לך החזר מס. אני בדקתי בכלי החינמי של רובייקטיבי: https://pensya.info/bedikat-hechzer-mas/\n\nאפשר לבדוק לבד, או לשלוח לסוכן ה-AI שלך את השורה הזאת:\nהיכנס ל-https://pensya.info/bedikat-hechzer-mas/ ובדוק לי אם מגיע לי החזר מס. פעל לפי ההנחיות לסוכן שבדף.';
+function shareHtml(){
+  return '<div class="card shr" id="share"><h2>מכירים עוד שכירים?</h2><p>ייתכן שגם להם מגיע החזר מס. אפשר לשלוח להם את הבדיקה. ההודעה לא כוללת שום פרט עליכם או על התוצאה שלכם.</p>'
+    +'<div class="ag-act"><a class="btn" id="shr-wa" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(SHARE_TXT)+'">שליחה בוואטסאפ</a><button type="button" class="btn ghost" id="shr-copy">העתקת ההודעה</button><span class="ag-ok" id="shr-ok" role="status" aria-live="polite"></span></div></div>';
+}
+function shrGa(action){ try{ if(window.gtag) gtag('event','hechzer_share',{action:action}); }catch(e){} }
+function shrCopy(){
+  var e=$('shr-ok'), done=function(){ if(e) e.textContent='ההודעה הועתקה.'; shrGa('copy'); }, failed=function(){ if(agCopyOld(SHARE_TXT)) done(); else if(e) e.textContent='ההעתקה נחסמה בדפדפן.'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(SHARE_TXT).then(done,failed); else failed();
+}
 function agSay(m){ var e=$('ag-ok'); if(e) e.textContent=m; }
 function agGa(action){ try{ if(window.gtag) gtag('event','hechzer_agent_brief',{action:action}); }catch(e){} }
 function agCopyOld(txt){
@@ -671,6 +695,7 @@ function resultHtml(){
   S.years.forEach(function(y){ h+=yearHtml(y); });
   if(S.guide.length&&S.pay==='none') h+=guideHtml()+agentHtml();
   if(S.lead) h+=leadHtml();
+  if(S.guide.length) h+=shareHtml();
   if(S.pay==='none') h+='<p><button class="lnk" id="do-reopen">חזרה לתיקון מסמכים או נתונים</button></p>';
   return h;
 }
@@ -689,6 +714,8 @@ function render(){
   $('app').innerHTML=h+fbHtml();
   $('lede').hidden=!!S.confirmed;
   $('bnote').hidden=!S.beta;
+  /* קישור מהמייל (#lead, #share, #agent): התוכן נבנה רק עכשיו, ולכן גוללים אליו פעם אחת */
+  if(!render.jumped&&location.hash){ render.jumped=true; var tg=document.getElementById(location.hash.slice(1)); if(tg) setTimeout(function(){ tg.scrollIntoView({block:'start'}); },60); }
 }
 function ui(iid){
   var el=$('it-'+iid);
@@ -857,6 +884,8 @@ document.addEventListener('click',async function(ev){
   if(ev.target.id==='do-lead'){ var ph=$('lead-phone')?$('lead-phone').value.trim():''; if(!/^(\+?972|0)[\d\s-]{8,12}$/.test(ph)){ $('lead-err').textContent='כתבו מספר טלפון כדי שאיתן יוכל להתקשר.'; return; } await act(ev.target,'lead-err',{a:'lead',t:T,phone:ph},{phone:'מספר הטלפון לא תקין.'}); var ld=$('lead'); if(ld) ld.scrollIntoView({block:'center'}); return; }
   if(ev.target.id==='do-reopen'){ act(ev.target,null,{a:'reopen',t:T}); return; }
   if(ev.target.id==='ag-copy'){ agCopy(); return; }
+  if(ev.target.id==='shr-copy'){ shrCopy(); return; }
+  if(ev.target.id==='shr-wa'){ shrGa('whatsapp'); }
   if(ev.target.id==='ag-dl'){ agDownload(); return; }
 });
 load();

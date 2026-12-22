@@ -94,6 +94,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hm h1 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 10px; }
 .hm .lede { font-size: 18px; color: var(--text-2); max-width: 720px; }
 .hm .lede-ai { font-size: 18px; color: var(--text-2); max-width: 720px; margin-top: 10px; }
+.agent-guide { margin-top: 40px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-card); padding: 22px 24px; scroll-margin-top: 90px; }
+.agent-guide h2 { font-size: 22px; margin: 0 0 8px; } .agent-guide h3 { font-size: 17px; margin: 22px 0 6px; }
+.agent-guide ol { padding-inline-start: 22px; font-size: 15.5px; } .agent-guide ol li { margin: 6px 0; }
+.agent-msg { background: var(--primary-soft); border-radius: 12px; padding: 12px 16px; font-weight: 600; margin-top: 12px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.agent-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; } .agent-ok { font-size: 15px; font-weight: 600; color: #2f5d2d; }
+@media (max-width: 600px) { .agent-guide { padding: 18px 16px; } .agent-act .btn { flex: 1 1 100%; justify-content: center; } }
 .note { margin-top: 14px; background: var(--primary-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
 .warn { margin-top: 14px; background: var(--warning-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; color: #6B5210; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-btn); font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: background .15s, transform .15s; text-decoration: none !important; font-family: inherit; }
@@ -357,7 +363,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   <h1>בדיקת החזר מס לשכירים</h1>
   <p class="page-updated">עודכן: 22 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
-  <p class="lede-ai">את הבקשה לרשות המסים תוכלו להגיש בעצמכם, לפי מדריך אישי, או בעזרת סוכן AI (Grok, ChatGPT ודומיהם) שמקבל מאיתנו הנחיות מוכנות.</p>
+  <p class="lede-ai">את הבקשה לרשות המסים תוכלו להגיש בעצמכם, לפי מדריך אישי, או בעזרת סוכן AI (Muse, Grok, ChatGPT ודומיהם) שמקבל מאיתנו הנחיות מוכנות. יש לכם סוכן AI אישי? הוא יכול גם לאסוף את המסמכים ולמלא את השאלון: <a href="#agent">ההנחיות בשבילו</a>.</p>
   </div>
   <figure class="hm-video">
     <video controls playsinline preload="none" width="720" height="1280" poster="/bedikat-hechzer-mas/hechzer-mas-intro.jpg?v=3" aria-label="סרטון: רובייקטיבי מסביר בדקה איך בדיקת החזר המס עובדת">
@@ -371,6 +377,25 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
   <div id="app" aria-live="polite"></div>
   <noscript><p class="warn">השאלון פועל בדפדפן ודורש JavaScript.</p></noscript>
+
+  <section class="agent-guide" id="agent" aria-labelledby="agent-h">
+    <h2 id="agent-h">משתמשים בסוכן AI? ההנחיות בשבילו</h2>
+    <p>סוכן AI אישי שגולש ומבצע פעולות (למשל Muse, Grok או ChatGPT במצב סוכן) יכול לעשות בשבילכם את רוב העבודה: להוריד את המסמכים, למלא את השאלון ולהעלות את המסמכים לבדיקה. שולחים לו את ההודעה הזאת:</p>
+    <p class="agent-msg" id="agent-msg" dir="rtl">היכנס ל-https://pensya.info/bedikat-hechzer-mas/ ובדוק לי אם מגיע לי החזר מס. פעל לפי ההנחיות לסוכן שבדף.</p>
+    <div class="agent-act"><button type="button" class="btn btn-cta" id="agent-copy">העתקת ההודעה</button><span class="agent-ok" id="agent-ok" role="status" aria-live="polite"></span></div>
+    <h3>הנחיות לסוכן</h3>
+    <ol>
+      <li><b>המטרה.</b> לבדוק אם למשתמש, שכיר או שכירה, מגיע החזר מס לשנים 2020 עד 2025, ולהכין את המסמכים לבדיקה. הבדיקה ללא תשלום.</li>
+      <li><b>מה נשאר למשתמש.</b> התחברות לאתרים ממשלתיים, קודי אימות ובדיקות "אני לא רובוט". מילוי השם, המייל, הטלפון ושנת הלידה. סימון תיבות ההסכמה. אישור הנתונים בסוף. בשלבים האלה עוצרים ומבקשים ממנו.</li>
+      <li><b>באתרים ממשלתיים רק קוראים ומורידים.</b> לא מגישים שם דבר, לא משנים ולא מוחקים.</li>
+      <li><b>טופסי 106.</b> באזור האישי באתר רשות המסים מורידים את טופסי 106 של כל המעסיקים, לכל שנה מ-2020 עד 2025. קובץ PDF נפרד לכל מעסיק ולכל שנה.</li>
+      <li><b>ביטוח לאומי.</b> אם המשתמש או בן/בת הזוג קיבלו באחת השנים דמי אבטלה, דמי לידה, תגמולי מילואים או דמי פגיעה, מורידים מהאתר האישי של הביטוח הלאומי את האישור השנתי למס הכנסה על הגמלה, לכל שנה כזאת. "ריכוז תשלומים שנתי" אינו המסמך הנדרש.</li>
+      <li><b>השאלון.</b> ממלאים את השאלון שבדף הזה לפי המסמכים: באילו שנים היו כמה מעסיקים, חודשים בלי עבודה או תשלום מביטוח לאומי. בשאלון לא מקלידים סכומים. מה שלא מופיע במסמכים (ילדים, תואר, שירות צבאי, תרומות, מצב משפחתי) שואלים את המשתמש ולא מנחשים.</li>
+      <li><b>המעבר לבדיקה לפי מסמכים.</b> אחרי התוצאה המשוערת המשתמש ממלא בעצמו את פרטיו, ומקבל במייל קישור לדף אישי. שדה שאינו מוצג למשתמש על המסך נשאר ריק.</li>
+      <li><b>העלאת המסמכים.</b> בדף האישי מעלים כל מסמך לפריט שלו. כל פריט מציין את סוג המסמך, את השנה, ואם הוא של בן/בת הזוג. את תעודת הזהות והספח המשתמש מצלם בעצמו. כל מסמך נבדק אוטומטית מיד אחרי ההעלאה, ואם הוא נדחה ההסבר מופיע בפריט.</li>
+      <li><b>בסוף.</b> מדווחים למשתמש מה הועלה, מה חסר ומה נדחה, ומשאירים לו לאשר את הנתונים. את התוצאה ואת המדריך להגשה הוא מקבל בדף האישי.</li>
+    </ol>
+  </section>
 
 </div>
 </main>
@@ -1274,6 +1299,14 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     else if (act === 'fixother') { S.step = 3; render('[data-key="other"]', false); var t = app.querySelector('[data-key="other"]'); if (t) t.scrollIntoView({ block: 'center' }); }
     else if (act === 'reset') { window.location.reload(); }
     else if (act === 'open') { openCase(); }
+  });
+  /* העתקת ההודעה לסוכן (22.12.26) */
+  var agBtn = document.getElementById('agent-copy');
+  if (agBtn) agBtn.addEventListener('click', function () {
+    var txt = document.getElementById('agent-msg').textContent, ok = document.getElementById('agent-ok');
+    var done = function () { ok.textContent = 'ההודעה הועתקה. עכשיו שולחים אותה לסוכן.'; try { if (window.gtag) gtag('event', 'hechzer_agent_msg', { action: 'copy' }); } catch (e) { } };
+    var failed = function () { ok.textContent = 'ההעתקה נחסמה בדפדפן. סמנו והעתיקו את ההודעה שלמעלה.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, failed); else failed();
   });
   app.addEventListener('input', function (e) {
     var k = e.target.dataset && e.target.dataset.in; if (!k) return;
