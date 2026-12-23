@@ -317,7 +317,8 @@ details.acc { border:1px solid var(--border); border-radius:10px; margin-top:8px
       <li>מעלים כל מסמך לפריט שלו. כותרת הפריט מציינת את סוג המסמך, את השנה, ושל מי מבני הזוג הוא.</li>
       <li>כל מסמך נבדק אוטומטית מיד אחרי ההעלאה. אם הוא נדחה, ההסבר מופיע בפריט ומעלים קובץ מתאים. אם מופיע "בדיקה חוזרת", לוחצים עליו.</li>
       <li>שאלה בראש פריט, למשל אם התקבל תשלום מביטוח לאומי: שואלים את המשתמש ולא מנחשים.</li>
-      <li>אישור של ביטוח לאומי שאי אפשר להשיג: אומרים זאת למשתמש, ואם הוא מאשר, בוחרים בראש הפריט "כן, אבל אי אפשר להשיג את האישור". הבדיקה ממשיכה בלי הגמלה הזאת, עם הערה בתוצאה.</li>
+      <li>מסמך שאי אפשר להשיג: אומרים זאת למשתמש, ואם הוא מאשר, לוחצים בפריט על "אי אפשר להשיג את המסמך". ההטבה שתלויה בו לא תיכלל בחישוב. תעודת זהות וטופסי 106 הם חובה.</li>
+      <li>ביטוח לאומי: אם אין אישור שנתי למס הכנסה, מעלים במקומו "ריכוז תשלומים שנתי" של אותה שנה. השנה הזאת תקבל הערכה בלבד, בלי מדריך הגשה, עד שיועלה האישור למס הכנסה.</li>
       <li>את תעודת הזהות והספח המשתמש מצלם בעצמו.</li>
       <li>אישור הנתונים בסוף, ובקשה לשיחה עם היועץ, נשארים למשתמש.</li>
       <li>להגשת הבקשה לרשות המסים יש הנחיות נפרדות, בכרטיס "הגשה בעזרת סוכן AI" שמופיע אחרי התוצאה.</li>
@@ -425,8 +426,10 @@ async function load(){
 /* ── שלב המסמכים ── */
 function itemHtml(it){
   var c=cls(it.st), h='<div class="it '+c+(busy[it.iid]?' busy':'')+'" id="it-'+it.iid+'"><div class="it-h"><span class="it-t">'+E(it.title)+'</span><span class="chip">'+LBL[c]+'</span></div>';
-  var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
-  if(it.q){
+  /* q.skip (23.12.26): מסמך של הטבה שאפשר לוותר עליו. אין שאלה בראש הפריט, רק קישור "אי אפשר להשיג את המסמך" */
+  var skp=!!(it.q&&it.q.skip), needQ=!!it.q&&!skp&&(!it.ans||qEdit[it.iid]);
+  if(skp&&it.st==='na') h+='<p class="it-ans">סימנתם שאי אפשר להשיג את המסמך. הבדיקה ממשיכה בלעדיו, והתוצאה תציין מה לא נכלל בה. <button class="lnk" data-ans="'+it.iid+'" data-v="1">יש לי את המסמך בכל זאת</button></p>';
+  if(it.q&&!skp){
     if(needQ) h+='<div class="it-q"><b>'+E(it.q.t)+'</b><div class="qo">'+it.q.o.map(function(o){return '<button class="btn ghost" data-ans="'+it.iid+'" data-v="'+E(o[0])+'">'+E(o[1])+'</button>';}).join('')+'</div></div>';
     else h+='<p class="it-ans">'+E(((it.q.o.filter(function(o){return o[0]===it.ans;})[0])||[])[1]||'')+'. <button class="lnk" data-qe="'+it.iid+'">שינוי</button></p>';
   }
@@ -439,6 +442,7 @@ function itemHtml(it){
     h+='<div class="it-act"><label class="btn'+(it.files.length?' ghost':'')+'">'+(it.files.length?'הוספת קובץ':'בחירת קבצים או צילום')+'<input type="file" multiple accept="application/pdf,image/*" hidden data-up="'+it.iid+'"></label>';
     if(it.files.length&&it.st==='received') h+='<button class="btn ghost" data-chk="'+it.iid+'">בדיקה חוזרת</button>';
     if(it.files.length) h+='<button class="lnk" data-rep="'+it.iid+'">מחיקה והעלאה מחדש</button>';
+    if(skp&&it.st!=='ok') h+='<button class="lnk" data-ans="'+it.iid+'" data-v="2"'+(it.files.length?' data-warn="1"':'')+'>אי אפשר להשיג את המסמך</button>';
     h+='</div>';
   }
   h+='<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>';
@@ -486,11 +490,12 @@ function yearHtml(y){
   if(r.verdict==='refund') h+='<span class="yr-amt">החזר של '+N(r.total)+' ₪</span>';
   else if(r.verdict==='debt') h+='<span class="yr-amt">לא להגיש</span>';
   else if(r.verdict==='zero') h+='<span class="yr-amt">אין החזר</span>';
-  else h+='<span class="yr-amt">החישוב נעצר</span>';
+  else h+='<span class="yr-amt">'+(r.approx?'הערכה בלבד':'החישוב נעצר')+'</span>';
   h+='</div>';
   if(r.verdict==='debt') h+='<div class="box red"><b>אל תגישו בקשה על השנה הזאת.</b> לפי המסמכים, המס שנוכה מכם ב-'+y+' נמוך מהמס שהגיע, בכ-'+N(-r.total)+' ₪. בקשה להחזר היא דוח שנתי לכל דבר: אם תוגש, רשות המסים תדרוש את ההפרש, עם ריבית והצמדה, ואי אפשר למשוך אותה אחרי ההגשה.</div>';
   if(r.verdict==='zero') h+=r.cap?'<div class="box blue">מהמס על השכר אין החזר בשנה הזאת. בגלל שוק ההון כדאי בכל זאת להגיש: מס רווחי הון שנוכה ביתר יכול להחזיר סכום משמעותי, ואותו אפשר לדעת רק מטופסי 867. השנה הזאת נמצאת במדריך.</div>':'<div class="box blue">המס שנוכה תואם את המס שהגיע. אין טעם להגיש בקשה על השנה הזאת.</div>';
-  if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה ובמדריך. ייתכן שמגיע עליה החזר, ולכן כדאי לבדוק אותה'+(S.beta?': <a href="https://wa.me/972527700599?text='+encodeURIComponent('היי איתן, בבדיקת החזר המס שלי (על שם '+(S.name||'')+') שנת '+y+' נעצרה לבדיקה.')+'" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>, והוא יבדוק אותה איתכם.':' עם רואה חשבון.')+'</div>';
+  if(r.verdict==='stop'&&r.approx) h+='<div class="box yel">'+E(r.reason)+' עד אז השנה הזאת לא נכללת בתוצאה ובמדריך.</div>';
+  else if(r.verdict==='stop') h+='<div class="box yel">'+E(r.reason)+' השנה הזאת לא נכללת בתוצאה ובמדריך. ייתכן שמגיע עליה החזר, ולכן כדאי לבדוק אותה'+(S.beta?': <a href="https://wa.me/972527700599?text='+encodeURIComponent('היי איתן, בבדיקת החזר המס שלי (על שם '+(S.name||'')+') שנת '+y+' נעצרה לבדיקה.')+'" target="_blank" rel="noopener">כתבו לאיתן בוואטסאפ</a>, והוא יבדוק אותה איתכם.':' עם רואה חשבון.')+'</div>';
   if(r.persons&&r.persons.length){
     h+='<table class="ft"><thead><tr><th></th><th>הכנסה</th><th>מס שנוכה</th><th>מס לפי החישוב</th><th>הפרש</th></tr></thead><tbody>';
     r.persons.forEach(function(p){ h+=personRows(p,p.pid==='p2'?'בן/בת הזוג':S.name); });
@@ -861,6 +866,7 @@ document.addEventListener('click',async function(ev){
   }
   if((b=ev.target.closest('[data-ans]'))){
     var i2=b.getAttribute('data-ans'), u2=ui(i2);
+    if(b.getAttribute('data-warn')&&!b.getAttribute('data-sure')){ b.setAttribute('data-sure','1'); b.textContent='לחיצה נוספת מוותרת על המסמך ומוחקת את הקבצים שהועלו לפריט'; return; }
     u2.err(''); u2.busy(true); u2.stat('שומר...');
     try{
       var r2=await api({a:'answer',t:T,iid:i2,v:b.getAttribute('data-v')});
