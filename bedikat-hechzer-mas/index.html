@@ -185,7 +185,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 .next p { font-size: 15.5px; margin-top: 4px; }
 
 .open { margin-top: var(--s-md); border-color: var(--primary); }
-.row input[type=text], .row input[type=email] { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-1); width: 250px; max-width: 100%; }
+.row input[type=text], .row input[type=email], .row input[type=tel] { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-1); width: 250px; max-width: 100%; }
 .row input.hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); overflow: hidden; opacity: 0; pointer-events: none; }
 .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14.5px; color: var(--text-2); }
 .consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
@@ -1199,7 +1199,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       '<div class="hint">לכתובת הזאת יישלח הקישור לדף האישי שלכם, שבו מעלים את המסמכים</div></div>' +
       '<label class="consent"><input type="checkbox" data-in="consent"' + (S.consent ? ' checked' : '') + '><span>אני מאשר/ת שהמסמכים שאעלה והתשובות שסימנתי יישמרו בתיקייה מאובטחת של אחיטוב תכנון פיננסי, ושהמסמכים ייקראו אוטומטית בעזרת בינה מלאכותית (Claude של חברת Anthropic), לצורך בדיקת החזר המס.' + (BETA ? ' ידוע לי שזו גרסת בטא: המסמכים והנתונים נשמרים גם אחרי הבדיקה, ואיתן אחיטוב עשוי לעיין בהם, גם בעזרת Claude, כדי לבדוק את החישוב ולשפר את השירות. אפשר לבקש את מחיקתם בכל זמן.' : '') + ' קראתי את <a href="/bedikat-hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</span></label>' +
       '<label class="consent"><input type="checkbox" data-in="mkt"' + (S.mkt ? ' checked' : '') + '><span>אשמח שאיתן אחיטוב, יועץ פנסיוני אובייקטיבי, יתקשר אליי עם הצעה לבדיקת הפנסיה שלי. אפשר לבטל את הסימון, וזה לא משפיע על בדיקת ההחזר.</span></label>' +
-      '<div class="q"><label>טלפון (לא חובה)<input type="tel" data-in="phone" autocomplete="tel" maxlength="20" dir="ltr" value="' + esc(S.phone) + '"></label></div>' +
+      '<div class="q"><div class="row"><label>טלפון (לא חובה)<input type="tel" data-in="phone" autocomplete="tel" maxlength="20" dir="ltr" value="' + esc(S.phone) + '"></label></div></div>' +
       (S.openErr ? '<p class="err" role="alert">' + S.openErr + '</p>' : '') +
       '<div class="nav-row"><span></span><button type="button" class="btn btn-cta" data-act="open"' + (S.sending ? ' disabled' : '') + '>' + (S.sending ? 'שולח...' : 'המשך לבדיקת המסמכים') + '</button></div></section>';
     return h;
