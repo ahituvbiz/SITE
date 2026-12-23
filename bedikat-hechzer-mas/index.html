@@ -185,7 +185,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 
 .open { margin-top: var(--s-md); border-color: var(--primary); }
 .row input[type=text], .row input[type=email] { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-1); width: 250px; max-width: 100%; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.row input.hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; clip: rect(0 0 0 0); overflow: hidden; opacity: 0; pointer-events: none; }
 .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14.5px; color: var(--text-2); }
 .consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .btn[disabled] { opacity: .6; pointer-events: none; }
@@ -362,7 +362,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   <div class="hm-hero-text">
   <span class="kicker">רובייקטיבי · חינמי · בלי הרשמה לשאלון</span>
   <h1>בדיקת החזר מס לשכירים</h1>
-  <p class="page-updated">עודכן: 22 בדצמבר 2026</p>
+  <p class="page-updated">עודכן: 23 בדצמבר 2026</p>
   <p class="lede">כמה שאלות קצרות, בלי להקליד אף מספר. בסוף תראו אילו עילות להחזר מס נמצאו לשנים 2020 עד 2025, וטווח משוער של הסכום. השאלון אנונימי: שם ומייל מתבקשים רק אם תבחרו בסוף להמשיך לבדיקה לפי המסמכים, שהיא ללא תשלום.</p>
   <p class="lede-ai">את הבקשה לרשות המסים תוכלו להגיש בעצמכם, לפי מדריך אישי, או בעזרת סוכן AI (Muse, Grok, ChatGPT ודומיהם) שמקבל מאיתנו הנחיות מוכנות. יש לכם סוכן AI אישי? הוא יכול גם לאסוף את המסמכים ולמלא את השאלון: <a href="#agent">ההנחיות בשבילו</a>.</p>
   </div>
@@ -399,7 +399,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       <li><b>בני זוג.</b> בשנים שבהן המשתמש היה נשוי נדרש אותו סט גם לבן/בת הזוג, מהאזורים האישיים שלו או שלה ובהתחברות שלו או שלה.</li>
       <li><b>השאלון.</b> ממלאים את השאלון שבדף הזה לפי הסט: באילו שנים היו כמה מעסיקים, חודשים בלי עבודה או תשלום מביטוח לאומי. בשאלון לא מקלידים סכומים. מה שלא מופיע במסמכים (תואר, שירות צבאי או לאומי, תרומות, ביטוח חיים, הפקדות עצמאיות לפנסיה, שוק ההון, שכר דירה) שואלים את המשתמש ולא מנחשים. אם לא הצלחתם להשיג את המסמכים, שואלים את המשתמש על הכול וממשיכים.</li>
       <li><b>המעבר לבדיקה לפי מסמכים.</b> אחרי התוצאה המשוערת המשתמש ממלא בעצמו את פרטיו, ומקבל במייל קישור לדף אישי. שדה שאינו מוצג למשתמש על המסך נשאר ריק.</li>
-      <li><b>העלאת המסמכים.</b> בדף האישי מעלים כל מסמך לפריט שלו. כל פריט מציין את סוג המסמך, את השנה, ואם הוא של בן/בת הזוג. את תעודת הזהות והספח המשתמש מצלם בעצמו. כל מסמך נבדק אוטומטית מיד אחרי ההעלאה, ואם הוא נדחה ההסבר מופיע בפריט.</li>
+      <li><b>העלאת המסמכים.</b> בדף האישי מעלים כל מסמך לפריט שלו. כל פריט מציין את סוג המסמך, את השנה, ושל מי מבני הזוג הוא. את תעודת הזהות והספח המשתמש מצלם בעצמו. כל מסמך נבדק אוטומטית מיד אחרי ההעלאה, ואם הוא נדחה ההסבר מופיע בפריט.</li>
       <li><b>בסוף.</b> מדווחים למשתמש מה הועלה, מה חסר ומה נדחה, ומשאירים לו לאשר את הנתונים. את התוצאה ואת המדריך להגשה הוא מקבל בדף האישי.</li>
     </ol>
   </section>
@@ -1184,7 +1184,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
       q('האם הייתם נשואים באחת מהשנים האלה?', chips('married', [['no', 'לא'], ['yes', 'כן']], false), 'בקשה של בני זוג נשואים כוללת את ההכנסות של שניהם, ולכן נבקש גם את טופסי 106 של בן או בת הזוג');
     if (S.married === 'yes') {
       h += q('באילו שנים?', chips('marriedYears', yo(S.caseYears), true, 'yrs')) +
-        q('בן או בת הזוג', chips('spouseGender', [['m', 'גבר'], ['f', 'אישה']], false));
+        q('בן או בת הזוג', chips('spouseGender', [['m', 'גבר'], ['f', 'אישה']], false)) +
+        '<p class="note"><b>בדיקה אחת לשניכם.</b> הבדיקה הזאת כוללת גם את בן או בת הזוג, ואין צורך לפתוח בשבילו או בשבילה בדיקה נפרדת. השם ושנת הלידה שלמטה הם של מי שענה על השאלון. בדף האישי כל מסמך מסומן של מי הוא.</p>';
     }
     h += '<div class="q"><div class="row"><label>שם מלא<input type="text" data-in="name" autocomplete="name" maxlength="60" value="' + esc(S.name) + '"></label>' +
       '<label>כתובת מייל<input type="email" data-in="email" autocomplete="email" maxlength="120" dir="ltr" value="' + esc(S.email) + '"></label>' +
