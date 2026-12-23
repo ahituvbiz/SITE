@@ -180,6 +180,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
 .list li span { color: var(--text-2); }
 .small-print { margin-top: 18px; font-size: 13.5px; color: var(--text-meta); }
 .next { margin-top: var(--s-md); background: var(--primary-soft); border-radius: var(--radius-card); padding: 18px 22px; }
+.qm .row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; margin-top: 10px; } .qm h2 { margin-top: 0; }
 .next h2 { font-size: 19px; }
 .next p { font-size: 15.5px; margin-top: 4px; }
 
@@ -398,7 +399,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
         </ul></li>
       <li><b>בני זוג.</b> בשנים שבהן המשתמש היה נשוי נדרש אותו סט גם לבן/בת הזוג, מהאזורים האישיים שלו או שלה ובהתחברות שלו או שלה.</li>
       <li><b>השאלון.</b> ממלאים את השאלון שבדף הזה לפי הסט: באילו שנים היו כמה מעסיקים, חודשים בלי עבודה או תשלום מביטוח לאומי. בשאלון לא מקלידים סכומים. מה שלא מופיע במסמכים (תואר, שירות צבאי או לאומי, תרומות, ביטוח חיים, הפקדות עצמאיות לפנסיה, שוק ההון, שכר דירה) שואלים את המשתמש ולא מנחשים. אם לא הצלחתם להשיג את המסמכים, שואלים את המשתמש על הכול וממשיכים.</li>
-      <li><b>המעבר לבדיקה לפי מסמכים.</b> אחרי התוצאה המשוערת המשתמש ממלא בעצמו את פרטיו, ומקבל במייל קישור לדף אישי. שדה שאינו מוצג למשתמש על המסך נשאר ריק.</li>
+      <li><b>המעבר לבדיקה לפי מסמכים.</b> אחרי התוצאה המשוערת המשתמש ממלא בעצמו את פרטיו, ומקבל במייל קישור לדף אישי. ההצעה לקבל את האומדן במייל היא רשות, וגם שם המשתמש מוסר את הכתובת בעצמו. שדה שאינו מוצג למשתמש על המסך נשאר ריק.</li>
       <li><b>העלאת המסמכים.</b> בדף האישי מעלים כל מסמך לפריט שלו. כל פריט מציין את סוג המסמך, את השנה, ושל מי מבני הזוג הוא. את תעודת הזהות והספח המשתמש מצלם בעצמו. כל מסמך נבדק אוטומטית מיד אחרי ההעלאה, ואם הוא נדחה ההסבר מופיע בפריט.</li>
       <li><b>בסוף.</b> מדווחים למשתמש מה הועלה, מה חסר ומה נדחה, ומשאירים לו לאשר את הנתונים. את התוצאה ואת המדריך להגשה הוא מקבל בדף האישי.</li>
     </ol>
@@ -776,11 +777,12 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
   if (QP.get('nostat')) LS.set('hm_nostat', '1');
   var SID = LS.get('hm_sid');
   if (!/^s[a-z0-9]{11,31}$/.test(SID || '')) { SID = 's' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12); LS.set('hm_sid', SID); }
-  var BETA = true, lastStat = '';
+  var BETA = true, lastStat = '', lastPayload = null;
   if (API) fetch(API).then(function (r) { return r.json(); }).then(function (r) { if (r && r.beta === false) { BETA = false; if (S.step === 4) render(); } }).catch(function () { });
   function sendStat(o) {
     if (!API) return;
     o.a = 'qs'; o.sid = SID; if (LS.get('hm_nostat')) o.test = 1;
+    lastPayload = o;
     var sig = JSON.stringify(o); if (sig === lastStat) return; lastStat = sig;
     try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: sig, keepalive: true }).catch(function () { }); } catch (e) { }
   }
@@ -853,7 +855,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     lifeYears: [], lifeAmt: null,
     pensYears: [],
     other: [], otherYears: [], capYears: [], kitzYears: [], rentTrack: '', rentYears: [],
-    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', birth: '', site: '', consent: false, mkt: true, phone: '', sent: false, sending: false, openErr: ''
+    caseYears: null, married: 'no', marriedYears: [], spouseGender: null, name: '', email: '', birth: '', site: '', consent: false, mkt: true, phone: '', sent: false, sending: false, openErr: '',
+    qEmail: '', qMkt: true, qSent: '', qBusy: false, qErr: ''
   };
 
   /* ── עזרי HTML ── */
@@ -1101,6 +1104,8 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     if (S.cov === 'yes') gl.push('cov');
     S.other.forEach(function (x) { gl.push('o_' + x); });
     sendStat({ kind: kind, lo: kind === 'range' ? Math.round(est.low) : 0, hi: kind === 'range' ? Math.round(est.high) : 0, years: okYears, g: gl });
+    saveAnswers();
+    if (kind === 'range' || kind === 'docs' || (kind === 'out' && !allEx)) h += mailCard();
 
     warns.forEach(function (w) { h += '<p class="warn">' + w + '</p>'; });
     if (allEx) {
@@ -1262,6 +1267,43 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     return '';
   }
 
+  /* ── האומדן במייל (23.12.26): רשות. מי שרוצה משאיר כתובת, מקבל את האומדן וקישור להמשך, ותזכורת אחת ── */
+  function mailCard() {
+    if (!API || S.sent) return '';
+    if (S.qSent === 'ok') return '<section class="next qm" tabindex="-1"><h2>האומדן נשלח</h2><p>שלחנו אותו לכתובת <b>' + esc(S.qEmail.trim()) + '</b>, עם קישור להמשך הבדיקה. לא הגיע בתוך כמה דקות? בדקו בתיקיית הספאם.</p></section>';
+    if (S.qSent === 'fail') return '<section class="next qm" tabindex="-1"><h2>המייל לא נשלח</h2><p>לא הצלחנו לשלוח את האומדן כרגע. הוא מופיע כאן למעלה, ואפשר להמשיך מכאן לבדיקת המסמכים.</p></section>';
+    return '<section class="next qm"><h2>לשלוח לכם את האומדן במייל?</h2>' +
+      '<p>לא חובה. נשלח את האומדן עם קישור, כדי שתוכלו להמשיך לבדיקת המסמכים מתי שנוח.</p>' +
+      '<div class="row"><label>כתובת מייל<input type="email" data-in="qEmail" autocomplete="email" maxlength="120" dir="ltr" value="' + esc(S.qEmail) + '"></label>' +
+      '<button type="button" class="btn btn-ghost" data-act="qmail"' + (S.qBusy ? ' disabled' : '') + '>' + (S.qBusy ? 'שולח...' : 'שלחו לי את האומדן') + '</button></div>' +
+      '<label class="consent"><input type="checkbox" data-in="qMkt"' + (S.qMkt ? ' checked' : '') + '><span>אשמח שאיתן אחיטוב, יועץ פנסיוני אובייקטיבי, יפנה אליי במייל עם הצעה לבדיקת הפנסיה שלי. אפשר לבטל את הסימון, וזה לא משפיע על האומדן.</span></label>' +
+      '<p class="hint">הכתובת משמשת לשליחת האומדן ולתזכורת אחת. <a href="/bedikat-hechzer-mas/privacy/" target="_blank">מדיניות הפרטיות</a>.</p>' +
+      (S.qErr ? '<p class="err" role="alert">' + S.qErr + '</p>' : '') + '</section>';
+  }
+  function sendMail() {
+    var em = S.qEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(em)) { S.qErr = 'כתובת המייל לא תקינה.'; render('[data-in="qEmail"]'); return; }
+    if (S.qBusy || !lastPayload) return;
+    S.qErr = ''; S.qBusy = true; render('[data-act="qmail"]');
+    var o = {}; for (var k in lastPayload) o[k] = lastPayload[k];
+    o.email = em; o.mkt = !!S.qMkt;
+    var done = function (r) { S.qBusy = false; S.qSent = r && r.ok && r.mailed ? 'ok' : (r && r.error === 'bad_email' ? '' : 'fail'); if (r && r.error === 'bad_email') S.qErr = 'כתובת המייל לא תקינה.'; if (S.qSent === 'ok' && !S.email) S.email = em; try { if (S.qSent === 'ok' && window.gtag) gtag('event', 'hechzer_est_mail'); } catch (e) { } render('.qm'); };
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }).then(done, function () { done(null); });
+  }
+  /* התשובות לשאלון נשמרות בדפדפן בלבד, כדי שהקישור שבמייל האומדן יחזיר לתוצאה באותו מכשיר. פרטים אישיים לא נשמרים */
+  var KEEP_OUT = { name: 1, email: 1, birth: 1, phone: 1, site: 1, consent: 1, sent: 1, sending: 1, openErr: 1, err: 1, qEmail: 1, qSent: 1, qBusy: 1, qErr: 1 };
+  function saveAnswers() {
+    try { var o = {}; for (var k in S) if (!KEEP_OUT[k]) o[k] = S[k]; LS.set('hm_state', JSON.stringify({ v: 1, at: Date.now(), s: o })); } catch (e) { }
+  }
+  function restoreAnswers() {
+    try {
+      var j = JSON.parse(LS.get('hm_state') || 'null');
+      if (!j || j.v !== 1 || !j.s || Date.now() - j.at > 30 * 86400000 || j.s.step !== 4) return false;
+      for (var k in j.s) if (!KEEP_OUT[k] && k in S && (S[k] === null || j.s[k] === null || typeof j.s[k] === typeof S[k])) S[k] = j.s[k];
+      S.step = 4; return true;
+    } catch (e) { return false; }
+  }
+
   /* ── ציור ── */
   function render(focusSel, scroll) {
     var body = S.step === 1 ? step1() : S.step === 2 ? step2() : S.step === 3 ? step3() : result();
@@ -1307,6 +1349,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     else if (act === 'fixother') { S.step = 3; render('[data-key="other"]', false); var t = app.querySelector('[data-key="other"]'); if (t) t.scrollIntoView({ block: 'center' }); }
     else if (act === 'reset') { window.location.reload(); }
     else if (act === 'open') { openCase(); }
+    else if (act === 'qmail') { sendMail(); }
   });
   /* העתקת ההודעה לסוכן (22.12.26) */
   var agBtn = document.getElementById('agent-copy');
@@ -1328,6 +1371,7 @@ select { font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid va
     else if (s.dataset.key) S[s.dataset.key] = Number(s.value);
   });
 
+  if (QP.get('r')) restoreAnswers();
   render();
 })();
 </script>
