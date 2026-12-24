@@ -15,6 +15,8 @@
 # כתובות עבריות מהאתר הישן (נוסף 10.8.26)
 /למה-לשלם    /articles/why-pay/   301
 /למה-לשלם/   /articles/why-pay/   301
+/אודות/למה-לשלם    /articles/why-pay/   301
+/אודות/למה-לשלם/   /articles/why-pay/   301
 
 # בדיקת החזר מס עברה למבנה של רובייקטיבי (17.12.26)
 /hechzer-mas/*   /bedikat-hechzer-mas/:splat   301
