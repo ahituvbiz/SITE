@@ -908,6 +908,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
        1. צבירה קיימת בכלי קצר טווח
        2. צבירה קיימת בכלי ארוך טווח
        3. קרנות השתלמות — רק אחרי שנגמרו 1+2, ורק אם היעד אחרי מועד הנזילות.
+          3 שנים לפני היעד עובר לסולידי רק החלק בקרן שמיועד לו.
           הפקדה מעל התקרה המוטבת: החלק שמעליה חייב במס רווחי הון (ראו khPool)
        4. הפקדה חודשית חדשה (זו התוצאה של המחשבון)
    ═══════════════════════════════════════════════════════════════════════ */
@@ -917,6 +918,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
   var TAX = 0.25;                // הנחת מערכת - לא נתון לשינוי המשתמש
   var SHORT_WINDOW = 3;          // שנים לפני היעד שבהן הכסף בכלי קצר טווח
   var KH_CEIL = 1571;            // תקרת ההפקדה החודשית המוטבת לקרן השתלמות - החלק שמעליה חייב במס רווחי הון
+  var MOVE_MIN = 500;             // מעבר בקרן השתלמות קטן מזה אינו מוצג בלוח
   var KH_LOCK = 72;              // חודשי נעילה של קרן השתלמות חדשה (6 שנים)
   var MAX_GOALS = 20, MAX_FUNDS = 10;
   var IS_LITE = (MAX_FUNDS === 0);
@@ -1024,6 +1026,12 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
         this.Vt = this.Vt * gL + (withDeposits ? this.Mt * aL : 0);
         this.Bt = this.Bt * Math.pow(1 + im, n) + (withDeposits ? this.Mt * ann(im, n) : 0);
       },
+      /* הוצאת סכום ברוטו מהחלק המנייתי (מעבר למסלול הסולידי בתוך הקרן, בלי מס) */
+      out: function (G) {
+        var tot = this.Ve + this.Vt, f = tot > 1e-9 ? Math.min(1, G / tot) : 0;
+        this.Ve *= 1 - f; this.Vt *= 1 - f; this.Bt *= 1 - f;
+        return tot * f;
+      },
       /* מקדם נטו: כמה ₪ נטו מתקבלים על כל ₪ ברוטו שנמשך מהמאגר */
       k: function () {
         var tot = this.Ve + this.Vt;
@@ -1060,31 +1068,44 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
     return s;
   }
 
-  function ladderSimGen(gen, demands, startIdx, funded, rmL, im) {
-    var EPS = 1e-6, recs = [], curM = gen.openMonth;
-    var pool = khPool(gen.startVe, gen.startVt, gen.startBt, gen.Me, gen.Mt, rmL, im);
-    function adv(toM) {
-      var dep = Math.max(0, Math.min(toM, gen.freezeMonth) - curM);
-      var nd  = Math.max(0, toM - Math.max(curM, gen.freezeMonth));
-      pool.grow(dep, true);
-      pool.grow(nd, false);
-      curM = toM;
-    }
+  /* ═══ מעבר חלקי של קרן ההשתלמות למסלול סולידי (25.12.2026) ═══
+     3 שנים לפני כל יעד עובר למסלול סולידי רק החלק בקרן שמיועד ליעד הזה; השאר נשאר מנייתי.
+     המעבר בתוך הקרן אינו אירוע מס. כל הפקדה היא "מקור" נפרד: גדלה בתשואה המנייתית עד מועד
+     המעבר, ומשם בתשואה הסולידית עד היעד. קודם משתמשים בכסף שכבר נצבר, ורק אם הוא לא מספיק
+     גם בהפקדות שנכנסות אחרי המעבר (והן נכנסות ישר לסולידי). */
+  function ladderSimGen(gen, demands, startIdx, funded, rmL, im, rmS) {
+    var EPS = 1e-6, W = SHORT_WINDOW * 12, recs = [], src = [];
+    if (gen.startVe + gen.startVt > EPS) src.push({ t: gen.openMonth, e: gen.startVe, x: gen.startVt, b: gen.startBt, left: 1 });
+    var lastD = demands.length ? demands[demands.length - 1].m : 0;
+    if (gen.Me + gen.Mt > EPS) for (var t = gen.openMonth + 1; t <= Math.min(gen.freezeMonth, lastD); t++) src.push({ t: t, e: gen.Me, x: gen.Mt, b: gen.Mt, left: 1 });
     for (var i = startIdx; i < demands.length; i++) {
       var d = demands[i];
       if (d.m < gen.liqMonth) return { recs: recs, stopIdx: i };
       var residual = d.need - (funded[d.gid] || 0);
       if (residual <= EPS) continue;
-      adv(d.m);
-      var got = pool.take(residual);
-      if (got >= residual - EPS) { recs.push({ gid: d.gid, amount: residual }); }
-      else { if (got > EPS) recs.push({ gid: d.gid, amount: got }); return { recs: recs, stopIdx: i }; }
+      var sw = Math.max(gen.openMonth, d.m - W), want = residual, moved = 0, late = 0, pool = 0, parts = [];
+      src.forEach(function (q) { if (q.t <= sw) pool += q.left * (q.e + q.x) * Math.pow(1 + rmL, sw - q.t); });
+      for (var j = 0; j < src.length && want > EPS; j++) {
+        var q = src[j];
+        if (q.t > d.m) break;
+        if (q.left <= 1e-12) continue;
+        var s0 = Math.max(q.t, sw), g = Math.pow(1 + rmL, s0 - q.t) * Math.pow(1 + rmS, d.m - s0);
+        var V = q.x * g, B = q.b * Math.pow(1 + im, d.m - q.t);
+        var full = q.e * g + (V > B ? V - TAX * (V - B) : V);      /* נטו אם מושכים את כל המקור */
+        if (full <= 0) continue;
+        var part = Math.min(q.left, want / full);
+        q.left -= part; want -= part * full;
+        if (q.t <= sw) moved += part * (q.e + q.x) * Math.pow(1 + rmL, sw - q.t); else { late += part * (q.e + q.x); parts.push({ t: q.t, v: part * (q.e + q.x) }); }
+      }
+      var got = residual - Math.max(0, want);
+      if (got > EPS) recs.push({ gid: d.gid, amount: want <= EPS ? residual : got, sw: sw, moved: moved, pool: pool, late: late, open: gen.openMonth, parts: parts });
+      if (want > EPS) return { recs: recs, stopIdx: i };
     }
     return { recs: recs, stopIdx: demands.length };
   }
   /* הרצה אחת של סולם הדורות (המנגנון המקורי, ללא שינוי) על רשימת ביקושים נתונה */
-  function runLadderGreedy(pool0, liq0, demands, rmL, im) {
-    var EPS = 1e-6, gens = [], funded = {};
+  function runLadderGreedy(pool0, liq0, demands, rmL, im, rmS) {
+    var EPS = 1e-6, gens = [], funded = {}, shifts = [];
     demands.forEach(function (d) { funded[d.gid] = 0; });
     var di = 0, openMonth = 0, liqMonth = liq0, prevOpen = -1, guard = 0;
     var startVe = pool0.Ve, startVt = pool0.Vt, startBt = pool0.Bt;
@@ -1092,16 +1113,16 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       if (demands[di].m < liqMonth) { di++; continue; }
       var Fw = demands[di].m;
       var freeze = Fw;
-      var sim = ladderSimGen({ openMonth: openMonth, liqMonth: liqMonth, startVe: startVe, startVt: startVt, startBt: startBt, Me: pool0.Me, Mt: pool0.Mt, freezeMonth: freeze }, demands, di, funded, rmL, im);
+      var sim = ladderSimGen({ openMonth: openMonth, liqMonth: liqMonth, startVe: startVe, startVt: startVt, startBt: startBt, Me: pool0.Me, Mt: pool0.Mt, freezeMonth: freeze }, demands, di, funded, rmL, im, rmS);
       if (sim.stopIdx > di && sim.stopIdx < demands.length) {
         var earlier = Math.max(openMonth, Math.min(Fw, demands[sim.stopIdx].m - KH_LOCK));
         if (earlier < freeze) {
-          var sim2 = ladderSimGen({ openMonth: openMonth, liqMonth: liqMonth, startVe: startVe, startVt: startVt, startBt: startBt, Me: pool0.Me, Mt: pool0.Mt, freezeMonth: earlier }, demands, di, funded, rmL, im);
+          var sim2 = ladderSimGen({ openMonth: openMonth, liqMonth: liqMonth, startVe: startVe, startVt: startVt, startBt: startBt, Me: pool0.Me, Mt: pool0.Mt, freezeMonth: earlier }, demands, di, funded, rmL, im, rmS);
           if (sim2.stopIdx > di) { freeze = earlier; sim = sim2; }
         }
       }
       var genFunded = 0;
-      for (var r = 0; r < sim.recs.length; r++) { funded[sim.recs[r].gid] += sim.recs[r].amount; genFunded += sim.recs[r].amount; }
+      for (var r = 0; r < sim.recs.length; r++) { funded[sim.recs[r].gid] += sim.recs[r].amount; genFunded += sim.recs[r].amount; shifts.push(sim.recs[r]); }
       gens.push({ openMonth: openMonth, liqMonth: liqMonth, funded: genFunded, isSuccessor: gens.length > 0 });
       if (sim.stopIdx >= demands.length) break;
       var nextOpen = Math.max(freeze, prevOpen + 1, 0);
@@ -1109,7 +1130,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       prevOpen = openMonth; openMonth = nextOpen; liqMonth = nextLiq; startVe = 0; startVt = 0; startBt = 0;
       di = (demands[sim.stopIdx].m < nextLiq) ? sim.stopIdx + 1 : sim.stopIdx;
     }
-    return { funded: funded, gens: gens };
+    return { funded: funded, gens: gens, shifts: shifts };
   }
 
   /* funds: [{balance,monthly,liq}] ; demands: [{gid,m,need}] ממויין לפי m.
@@ -1118,10 +1139,10 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
      יכולים לקבל ממנה (אחרת היה נשאר בקרן עודף לא מנוצל, או שהיו "נשרפים"
      שקלים פטורי-מס שהיעדים המאוחרים זקוקים להם). את היתרה של היעד המוקדם
      מממן החיסכון השוטף. מיושם כחיפוש תקרה פר-יעד מעל מנגנון הדורות המקורי. */
-  function runFundLadder(fundsIn, demands, rmL, im) {
+  function runFundLadder(fundsIn, demands, rmL, im, rmS) {
     var valid = fundsIn.filter(function (f) { return (f.balance > 0 || f.monthly > 0); });
     var funded = {}; demands.forEach(function (d) { funded[d.gid] = 0; });
-    if (!valid.length || !demands.length) return { funded: funded, opens: [], shortfall: {}, totalKH: 0 };
+    if (!valid.length || !demands.length) return { funded: funded, opens: [], shifts: [], shortfall: {}, totalKH: 0 };
     var pool0 = khSplit(valid);
     var liq0 = Math.max(0, Math.min.apply(null, valid.map(function (f) { return (f.liq == null ? 0 : Math.max(0, f.liq)); })));
     var EPS = 1e-6;
@@ -1136,7 +1157,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       return list;
     }
     function laterFunded(afterIdx) {
-      var r = runLadderGreedy(pool0, liq0, capped(), rmL, im);
+      var r = runLadderGreedy(pool0, liq0, capped(), rmL, im, rmS);
       var s = 0;
       demands.forEach(function (d, i) { if (i > afterIdx) s += r.funded[d.gid] || 0; });
       return s;
@@ -1158,7 +1179,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       caps[i] = lo;
     }
 
-    var fin = runLadderGreedy(pool0, liq0, capped(), rmL, im);
+    var fin = runLadderGreedy(pool0, liq0, capped(), rmL, im, rmS);
     var opens = [], MEANINGFUL = 500, totalKH = 0;
     fin.gens.forEach(function (g) { if (g.isSuccessor && g.funded > MEANINGFUL) opens.push({ openMonth: g.openMonth, liqMonth: g.liqMonth }); });
     var shortfall = {};
@@ -1168,7 +1189,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       totalKH += funded[d.gid];
       if (funded[d.gid] < d.need - 1) shortfall[d.gid] = d.need - funded[d.gid];
     });
-    return { funded: funded, opens: opens, shortfall: shortfall, totalKH: totalKH };
+    return { funded: funded, opens: opens, shifts: fin.shifts, shortfall: shortfall, totalKH: totalKH };
   }
 
   /* קיבוץ לוח ההפקדות לתקופות רציפות בעלות אותה חלוקה בין הכלים */
@@ -1364,8 +1385,31 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       .map(function (g) { return { gid: g.id, m: res[g.id].months, need: res[g.id].needAfterExisting }; });
     var ladder = runFundLadder(
       fs.filter(function (f) { return f.valid; }).map(function (f) { return { balance: f.balance, monthly: f.monthly, liq: f.liq }; }),
-      demands, rmL, im);
+      demands, rmL, im, rmS);
     var fundOpens = ladder.opens;
+
+    /* ── לוח המעברים בקרן ההשתלמות: כמה אחוז עובר לסולידי ומתי ── */
+    var khMoves = [];
+    (function () {
+      var by = {};
+      var sig = ladder.shifts.filter(function (q) { return q.amount > MOVE_MIN; });
+      sig.forEach(function (q) {
+        var z = by[q.sw] || (by[q.sw] = { m: q.sw, moved: 0, late: 0, pools: {}, names: [] });
+        z.moved += q.moved; z.late += q.late;
+        z.pools[q.open] = Math.max(z.pools[q.open] || 0, q.pool);
+        var g = sorted.filter(function (x) { return x.id === q.gid; })[0], nm = (g && g.name) || 'יעד';
+        if (z.names.indexOf(nm) < 0) z.names.push(nm);
+      });
+      Object.keys(by).forEach(function (k) {
+        var z = by[k], pool = 0;
+        Object.keys(z.pools).forEach(function (o) { pool += z.pools[o]; });
+        z.pct = pool > 0 ? Math.min(100, Math.ceil(z.moved / pool * 100 - 1e-6)) : 100;
+        /* יעד קודם שכבר עבר לסולידי ועוד לא נמשך: האחוז הוא מהחלק המנייתי שנותר */
+        z.overlap = sig.some(function (q) { return q.sw < z.m && res[q.gid].months > z.m; });
+        khMoves.push(z);
+      });
+      khMoves.sort(function (a, b) { return a.m - b.m; });
+    })();
 
     /* ── מעבר 2: קרן השתלמות → הצורך הסופי → הפקדה חודשית חדשה ── */
     sorted.forEach(function (g) {
@@ -1551,18 +1595,25 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       var khSp = khSplit(fs.filter(function (f) { return f.valid; }));
       var khMon = khSp.monthly;
       var kp = khPool(khSp.Ve, khSp.Vt, khSp.Bt, khSp.Me, khSp.Mt, rmL, im);
-      var wd = {};
-      sorted.forEach(function (g) {
-        var r = res[g.id];
-        if (!(r.fromKH > 0) || r.months > N) return;
-        wd[r.months] = (wd[r.months] || 0) + r.fromKH;
-      });
-      out.balK[0] = kp.gross();
+      /* מה שעבר לסולידי מוחזק בנפרד לכל יעד עד מועדו, ואז נמשך */
+      var solid = [];
+      function moveAt(t) {
+        ladder.shifts.forEach(function (q) {
+          var G = q.sw === t ? q.moved : 0;
+          q.parts.forEach(function (x) { if (x.t === t) G += x.v; });
+          if (G > 0) solid.push({ end: res[q.gid].months, v: kp.out(G) });
+        });
+      }
+      function solidSum() { return solid.reduce(function (a, x) { return a + x.v; }, 0); }
+      moveAt(0);
+      out.balK[0] = kp.gross() + solidSum();
       for (t = 1; t <= N; t++) {
         kp.grow(1, true);
+        solid.forEach(function (x) { x.v *= 1 + rmS; });
         out.depK[t] = khMon;
-        if (wd[t]) kp.take(wd[t]);   /* wd[t] הוא הסכום נטו שהיעד קיבל — המשיכה ברוטו גדולה ממנו כשיש חלק חייב במס */
-        out.balK[t] = kp.gross();
+        moveAt(t);
+        solid = solid.filter(function (x) { return x.end > t; });
+        out.balK[t] = kp.gross() + solidSum();
       }
       return out;
     }
@@ -1587,7 +1638,7 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
 
     return {
       p: p, all: all, valid: valid, sorted: sorted, res: res, funds: fs, level: level,
-      horizonY: horizon, horizonAuto: oneTimeMax > 0, fundOpens: fundOpens,
+      horizonY: horizon, horizonAuto: oneTimeMax > 0, fundOpens: fundOpens, khMoves: khMoves,
       tlStepped: tlStepped, tlLevel: tlLevel,
       existLong0: existLong0, existShort0: existShort0,
       leftoverExisting: stRemain + ltRemain, khLeft: khLeft, lastMonth: lastMonth,
@@ -1925,13 +1976,26 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
   }
 
   /* לוח פתיחת קרנות השתלמות + התראות על יעדים שהקרן לא תספיק להם בזמן */
+  /* ניסוח מעבר בקרן ההשתלמות למסלול סולידי: כותרת ופירוט */
+  function khMoveText(z) {
+    var rest = 100 - z.pct;
+    return {
+      t: rest <= 0 ? 'להעביר את כל קרן ההשתלמות למסלול סולידי'
+         : 'להעביר ' + z.pct + '% ' + (z.overlap ? 'מהחלק המנייתי שנותר בקרן ההשתלמות' : 'מקרן ההשתלמות') + ' למסלול סולידי',
+      d: (z.moved > MOVE_MIN ? 'כ-' + nis(Math.round(z.moved / 100) * 100) : 'ההפקדות החדשות') + ' עבור ' + z.names.join(', ') +
+         (rest > 0 ? '. ' + rest + '% הנותרים נשארים במסלול מנייתי' : '') +
+         (z.late > MOVE_MIN && z.moved > MOVE_MIN ? '. גם ההפקדות החדשות עוברות למסלול הסולידי' : '')
+    };
+  }
+
   function renderFundPlan(c) {
     var el = document.getElementById('sg-fundplan');
     if (!el) return;
     var hasFunds = c.funds.some(function (f) { return f.valid; });
     var opens = (c.fundOpens || []);
     var shorts = c.sorted.filter(function (g) { return c.res[g.id].fundShort; });
-    if (!hasFunds || (!opens.length && !shorts.length)) { el.hidden = true; el.innerHTML = ''; return; }
+    var moves = c.khMoves || [];
+    if (!hasFunds || (!opens.length && !shorts.length && !moves.length)) { el.hidden = true; el.innerHTML = ''; return; }
     var html = '<h4>💼 לוח קרנות ההשתלמות</h4>' +
       '<div class="sg-fp-sub">כדי להשתמש בקרן השתלמות למימון יעד היא חייבת להיות נזילה (6 שנים מפתיחתה), ' +
       'ואחרי משיכה אי אפשר להפקיד אליה עוד — צריך לפתוח קרן חדשה. כדי שתהיה קרן נזילה בדיוק כשצריך, ' +
@@ -1943,6 +2007,16 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       }).join('') + '</ul>';
     } else {
       html += '<div class="sg-fp-none">אין צורך לפתוח קרנות חדשות — הקרנות הקיימות מספיקות לפי לוח הזמנים.</div>';
+    }
+    if (moves.length) {
+      html += '<div class="sg-fp-sub" style="margin-top:12px">' + SHORT_WINDOW + ' שנים לפני כל יעד עובר למסלול סולידי רק החלק בקרן שמיועד ליעד. ' +
+        'השאר ממשיך במסלול המנייתי. המעבר בתוך הקרן אינו אירוע מס.' +
+        (c.funds.filter(function (f) { return f.valid; }).length > 1 ? ' האחוז מחושב מכל הקרנות יחד.' : '') + '</div>' +
+        '<ul>' + moves.map(function (z) {
+          var x = khMoveText(z);
+          return '<li><span class="sg-fp-open">🔄 ' + (z.m > 0 ? esc(monthLabel(z.m)) : 'עכשיו') + ': ' + esc(x.t) + '</span>' +
+            '<span class="sg-fp-liq">' + esc(x.d) + '</span></li>';
+        }).join('') + '</ul>';
     }
     if (shorts.length) {
       var liqArr = c.funds.filter(function (f) { return f.valid; }).map(function (f) { return f.liq == null ? 0 : f.liq; });
@@ -2004,8 +2078,9 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
       'כלל ה-' + SHORT_WINDOW + ' שנים חל על הצבירות הקיימות בדיוק כמו על ההפקדות החדשות: צבירה שמיועדת ליעד ' +
       'רחוק יותר מ-' + SHORT_WINDOW + ' שנים מחושבת כמושקעת בכלי הארוך עד נקודת המעבר - גם אם היא יושבת היום בקרן כספית - ' +
       'וצבירה שמיועדת ליעד קרוב יותר מחושבת כבר עכשיו בכלי הקצר. כלומר המחשבון מניח שתעבירו את הכסף בהתאם למועד היעד. ' +
-      '<br><br><strong>קרנות השתלמות:</strong> הונח שהקרן משוקעת במסלול מנייתי עד המשיכה, ולכן היא צומחת ' +
-      'בתשואה ארוכת הטווח (' + (c.p.rLong * 100).toFixed(1) + '%) לכל אורך התקופה - גם בשלוש השנים שלפני היעד. ' +
+      '<br><br><strong>קרנות השתלמות:</strong> הקרן מושקעת במסלול מנייתי וצומחת בתשואה ארוכת הטווח (' + (c.p.rLong * 100).toFixed(1) + '%). ' +
+      SHORT_WINDOW + ' שנים לפני כל יעד שהקרן מממנת, רק החלק שמיועד ליעד עובר למסלול סולידי (' + (c.p.rShort * 100).toFixed(1) + '%), והשאר נשאר במסלול המנייתי. ' +
+      'המעבר בתוך הקרן אינו אירוע מס. אם הצבירה אינה מספיקה ליעד, כל הקרן עוברת וגם ההפקדות החדשות מופנות למסלול הסולידי. ' +
       'המשיכה מקרן השתלמות מתבצעת רק לאחר שנוצלו כל שאר החסכונות, ורק אם הקרן נזילה במועד היעד. ' +
       '<strong>נעילת 6 שנים ופתיחת קרן חדשה:</strong> אפשר למשוך מקרן רק לאחר 6 שנים מפתיחתה, ולאחר משיכה ' +
       'אי אפשר להפקיד אליה עוד — ההפקדות עוברות לקרן חדשה שנעולה 6 שנים. המחשבון מתזמן פתיחת קרנות חדשות ' +
@@ -2464,6 +2539,12 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
           fpOpens.map(function (o) { return '<tr><td>' + esc(monthLabel(o.openMonth)) + '</td><td>' + esc(monthLabel(o.liqMonth)) + '</td></tr>'; }).join('') +
           '</tbody></table>';
       }
+      if ((c.khMoves || []).length) {
+        fundsHtml += '<h3>מעבר למסלול סולידי בקרן ההשתלמות</h3>' +
+          '<table class="sgr-table"><thead><tr><th>מתי</th><th>מה לעשות</th><th>פירוט</th></tr></thead><tbody>' +
+          c.khMoves.map(function (z) { var x = khMoveText(z); return '<tr><td>' + (z.m > 0 ? esc(monthLabel(z.m)) : 'עכשיו') + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.d) + '</td></tr>'; }).join('') +
+          '</tbody></table>';
+      }
       if (fpShorts.length) {
         var fpLiq = c.funds.filter(function (f) { return f.valid; }).map(function (f) { return f.liq == null ? 0 : f.liq; });
         var fpMinLiq = fpLiq.length ? Math.min.apply(null, fpLiq) : 0;
@@ -2806,6 +2887,13 @@ button.sg-modal-go{font-family:inherit;font-size:15px;cursor:pointer;border:none
                 'ומכאן גם להפנות לשם את ההפקדה החודשית עבורו. ' +
                 'היעד עצמו: ' + nis(g.amount) + ' בערכי היום, בעוד ' + monthsLabel(r.months) +
                 ' (' + monthLabel(r.months) + '). שימו לב: במעבר הזה משולם מס רווחי הון על הרווח שנצבר.' });
+      }
+    });
+    (c.khMoves || []).forEach(function (z) {
+      if (z.m > 0 && z.m <= 12) {
+        var x = khMoveText(z);
+        ev.push({ m: z.m, title: 'יעדי החיסכון: מעבר למסלול סולידי בקרן ההשתלמות',
+          line: '🔄 ' + x.t + '. ' + x.d + '. המעבר בתוך הקרן אינו אירוע מס.' });
       }
     });
     (c.fundOpens || []).forEach(function (o) {
