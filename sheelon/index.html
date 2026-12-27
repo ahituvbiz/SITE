@@ -428,7 +428,7 @@ const act=()=>S.filter(s=>!s.on||s.on());
 let saveT=null,saving=false,dirty=false,lastSave='';
 const body=()=>{A.step=step;return JSON.parse(JSON.stringify(A))};
 const mark=(t,c)=>{const e=$('sv');if(e){e.textContent=t;e.className=c||''}};
-function later(){dirty=true;clearTimeout(saveT);saveT=setTimeout(save,1300)}
+function later(ms){dirty=true;clearTimeout(saveT);saveT=setTimeout(save,ms||900)}
 async function save(){
   clearTimeout(saveT);if(!A||SRV.sent||sending)return;if(saving){saveT=setTimeout(save,700);return}
   const a=body(),s=JSON.stringify(a);if(s===lastSave){dirty=false;return}
@@ -471,9 +471,10 @@ async function upload(p,files){
     ref[last]=files.length>1?files.length+' קבצים':files[0].name.slice(0,60);
     let wrong=false;
     if(kind){st('קורא את הפרטים, עד חצי דקה. אפשר להמשיך בינתיים.');
-      try{const q=await api({a:'qread',t:T,iid:r.iid,kind,n:lst.length});if(q.ok&&q.f){wrong=!!q.f.wrong;merge(kind,ref,q.f,key)}}catch(e){console.warn('read',e)}}
+      try{const q=await api({a:'qread',t:T,iid:r.iid,kind,path:last,n:lst.length});if(q.ok&&q.f){wrong=!!q.f.wrong;merge(kind,ref,q.f,key)}}catch(e){console.warn('read',e)}}
+    else{st('בודק את המסמך, עד חצי דקה. אפשר להמשיך בינתיים.');try{await api({a:'check',t:T,iid:r.iid})}catch(e){console.warn('check',e)}}
     st('',wrong?'נראה שזה לא המסמך הנכון. בדקו, ואם צריך הוסיפו קובץ אחר.':'');
-    refresh();later();
+    refresh();later(100);
   }catch(e){st('',e&&e.user?e.message:'ההעלאה לא הצליחה. נסו שוב, או שלחו את המסמך לאיתן בווצאפ.');if(!(e&&e.user))console.error(e)}
   pendingUp--}
 /* אחרי קריאה: אם מקלידים עכשיו, משלימים רק שדות ריקים בלי לצייר מחדש */
@@ -518,8 +519,8 @@ const redraw=()=>{const y=scrollY;draw();scrollTo(0,y)};
 document.addEventListener('input',e=>{const t=e.target,p=t.dataset?.p;if(!p||!A)return;if('n' in t.dataset){const v=t.value.replace(/[^\d]/g,'').slice(0,12);t.value=v?(+v).toLocaleString('en-US'):''}set(p,t.value);const m=p.match(/^(a|b|gs\.\d+)\.(exp|iss)$/);if(m)document.querySelector(`[data-idb="${m[1]}"]`).innerHTML=idBox(m[1]);later()});
 document.addEventListener('change',e=>{const t=e.target;if(!t.files||!t.files.length)return;const fs=[...t.files];t.value='';if(t.dataset.f)upload(t.dataset.f,fs);else if(t.dataset.e)endUp(t.dataset.e,fs)});
 document.addEventListener('click',e=>{const b=e.target.closest?.('#q [data-s],#q [data-add],#q [data-del],#q [data-next],#q [data-back]');if(!b||!A||SRV.sent||sending)return;const d=b.dataset;
-if(d.s){set(d.s,d.v);if(d.s==='ga'&&d.v==='כן'&&!A.gs.length)A.gs.push({gid:gid()});redraw();document.querySelector(`[data-s="${d.s}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true});later()}
-else if(d.add){A[d.add].push(d.add==='gs'?{gid:gid()}:{});redraw();later()}
+if(d.s){set(d.s,d.v);if(d.s==='ga'&&d.v==='כן'&&!A.gs.length)A.gs.push({gid:gid()});redraw();document.querySelector(`[data-s="${d.s}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true});later(150)}
+else if(d.add){A[d.add].push(d.add==='gs'?{gid:gid()}:{});redraw();later(150)}
 else if(d.del){if(pendingUp){$('er').textContent='רגע, קובץ עוד נטען.';return}const[k,i]=d.del.split('.');A[k].splice(+i,1);Object.keys(UP).forEach(u=>{if(u.indexOf(k+'.')===0)delete UP[u]});redraw();later()}
 else if('back' in d){step--;draw(1);later()}
 else if('next' in d){const s=act()[step],m=s.c?.();if(m){$('er').textContent=m;return}if(step===act().length-1)return send();step++;draw(1);save()}});
