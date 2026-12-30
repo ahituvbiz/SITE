@@ -78,6 +78,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .qz .al{border:2px solid var(--red);border-radius:14px;padding:16px 18px;margin-top:16px}.qz .al h2{color:var(--red)}.qz .al p{margin-top:6px}
 .qz .ls{margin:20px 0 0;padding:0;list-style:none}.qz .ls li{padding:12px 0;border-top:1px solid var(--border)}.qz .note{font-size:14px;color:var(--text-2);margin-top:26px}.qz .big{text-align:center;padding:60px 10px}
 .qz .up span.b{white-space:nowrap}
+.qz .sg{position:relative;height:190px;margin-top:14px;border:2px dashed #9fb4bf;border-radius:14px;background:#fff}.qz .sg canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;border-radius:12px}
+.qz .sg i{position:absolute;inset:auto 24px 44px;border-bottom:1px solid #c5c9ce;pointer-events:none}.qz .sg em{position:absolute;inset:auto 0 12px;text-align:center;font-style:normal;font-size:14px;color:var(--text-2);pointer-events:none}
 </style>
 <link rel="stylesheet" href="/site-chrome.css?v=3">
 <!--@CHROME:HEAD@-->
@@ -430,8 +432,55 @@ const S=[
 {t:'המשכנתא',on:mort,v:()=>`<h1>המשכנתא שאתם מתכננים</h1><div class="g">${seg('mk','מה המטרה?',['דירה ראשונה','החלפת דירה','דירה להשקעה','מיחזור משכנתא','שיפוץ הדירה','אחר'])}</div>${A.mk==='מיחזור משכנתא'?(hasM()?'':'<p class="lead">חזרו למסך הקודם, הוסיפו הלוואה מסוג משכנתא וצרפו את היתרות לסילוק.</p>'):reno()?renoV():`<div class="g">${inp('mc','באיזו עיר?')+nis('mp','מחיר הדירה')+nis('me','הון עצמי')+nis('mx','כסף נוסף שיוכל להגיע','ממשפחה, ממכירת נכס וכדומה')+inp('md','מתי נכנסים לדירה?',{t:'month',h:'אם ידוע'})}${A.mk==='דירה להשקעה'?nis('mr','שכר דירה צפוי'):''}</div>`}<div class="g">${nis('mm','החזר חודשי שנוח לכם')+inp('bank','לאיזה בנק נכנסת המשכורת?')+seg('mv','הסיכוי שתמכרו את הדירה ב-15 השנים הקרובות',['נמוך','בינוני','גבוה'])}${A.mk==='דירה ראשונה'?seg('own','הייתה לכם דירה בעבר?',['לא','כן']):''}${seg('bad','ב-3 השנים האחרונות היו חזרות של צ\'קים, עיקול, הגבלת חשבון או פיגור במשכנתא?',['לא','כן'],'הבנק יבדוק את זה, ועדיף שנדע מראש.')}</div>${A.bad==='כן'?area('badt','כמה מילים על מה שהיה'):''}${A.mk==='דירה ראשונה'&&A.own!=='כן'?zak():''}<div class="g">${A.gs.some(g=>g.lock)?'':seg('ga','מישהו יערוב למשכנתא?',['לא','כן','עוד לא יודעים'],'למשל בן, בת או הורה.')}</div>${SRV.mode==='mortgage'?`<div class="box">${seg('wantpen','רוצים שנבדוק גם את הפנסיה והביטוחים?',['כן','לא'])}</div>`:''}`,c:()=>A.mk?'':'בחרו את מטרת המשכנתא.'},
 {t:'ערבים',on:()=>mort()&&A.ga==='כן',v:()=>`<h1>מי ערב למשכנתא?</h1><p class="lead">הבנק בודק גם את הערב. כאן צריך רק שם וטלפון: איתן ישלח לערב קישור אישי, ושם הערב ימלא את הפרטים ויעלה את המסמכים.</p>${list('gs','הוספת ערב/ה',{t:i=>E(nm('gs.'+i)),b:i=>guaB('gs.'+i)})}`,c:()=>{if(!A.gs.length)return 'הוסיפו ערב, או חזרו למסך הקודם ובחרו "לא".';return A.gs.some(g=>!g.on&&(!g.n||!g.tel))?'חסרים שם או טלפון של הערב.':''}},
 {t:'בריאות',on:pen,v:()=>`<h1>בריאות</h1><p class="lead">משפיע על האפשרות לקנות ביטוח ועל המחיר.</p>${ppl().map(k=>`<div class="box"><h2>${E(nm(k))}</h2><div class="g">${seg(k+'.sm','עישון',['לא','כן'])+seg(k+'.he','יש מצב רפואי שעלול להקשות על קבלת ביטוח?',['לא','כן','לא בטוח/ה'],'אין צורך לפרט כאן.')}</div></div>`).join('')}`},
+{t:'הרשאה למסלקה',on:pen,v:()=>`<h1>הרשאה למסלקה הפנסיונית</h1>${mTxt}${mar()?'<p class="lead"><b>כל אחד חותם בעצמו.</b> אם אחד מכם לא לידכם, אפשר לפתוח את אותו קישור גם בטלפון שלו.</p>':''}${ppl().map(mBox).join('')}`,c:()=>{const b=ppl().filter(k=>!mOk(k)),s=b.join();if(!b.length||mskip===s)return '';if(b.some(k=>MS[k]?.busy))return 'רגע, הטופס עוד נשמר.';mskip=s;return b.some(k=>PAD[k]?.length)?'החתימה עוד לא נשמרה. לחצו על "אישור החתימה".':'חסרה חתימה: '+b.map(nm).join(', ')+'. בלי הרשאה אי אפשר לקבל את הנתונים. אם תרצו לחתום מאוחר יותר, לחצו שוב על "המשך".'}},
 {t:'מה חשוב לכם',v:()=>`<h1>מה חשוב לכם?</h1>${pen()?`<div class="g">${nis('ret','איזו הכנסה חודשית תספיק לכם בפרישה?','במחירים של היום'+(mar()?', לשניכם יחד':''))}</div>`:''}${area('goal','מה הייתם רוצים להשיג בייעוץ?')}${area('more','יש משהו נוסף שכדאי שאדע?')}<div class="g">${inp('src','איך הגעתם אליי?')}</div>`}];
 const act=()=>(SRV.g?SG:S).filter(s=>!s.on||s.on());
+/* ── הרשאה למסלקה: כל אחד מבני הזוג חותם, וה-PDF החתום עולה לתיק. PAD[k]: k = a/b בשאלון, i:<iid> אחרי השליחה ── */
+const PAD={},MS={};let penDown=false,mskip='';
+const mCtx=k=>k[0]==='i'?{n:MS[k]?.n||'',tz:MS[k]?.tz||'',ad:MS[k]?.ad||''}:{n:(()=>{const f=String(A[k]?.n||'').trim(),l=String(A.ln||'').trim();return f&&l&&!f.includes(l)?f+' '+l:f})(),tz:String(A[k]?.tz||'').replace(/\D/g,''),ad:String(A.addr||'').trim()};
+const mKey=x=>[x.n,x.tz,x.ad].join('|'),mOk=k=>!!A[k]?.msl&&A[k].mslf===mKey(mCtx(k));
+const mBtn=k=>MS[k]?.busy?`<p class="st mt" role="status">${E(MS[k].busy)}</p>`:'';
+const padV=k=>`<div class="sg"><canvas data-pad="${k}" role="img" aria-label="מקום לחתימה עם האצבע או העכבר"></canvas><i></i><em>חותמים כאן</em></div><div class="hd mt"><button type="button" class="b t" data-pclr="${k}">ניקוי</button><button type="button" class="b" data-psgn="${k}" ${MS[k]?.busy?'disabled':''}>אישור החתימה</button></div>${mBtn(k)}<p class="err" data-per="${k}" role="alert">${E(MS[k]?.err||'')}</p>`;
+const mPdf=k=>MS[k]?.url?` <a href="${MS[k].url}" target="_blank" rel="noopener" style="display:block">לצפייה בטופס החתום</a>`:'';
+const mTxt=`<p class="lead">בחתימה אתם מאשרים לאיתן אחיטוב בע"מ, כיועץ פנסיוני, לקבל מהגופים המוסדיים מידע על כל החסכונות הפנסיוניים ותוכניות הביטוח שלכם, גם דרך המסלקה הפנסיונית. ההרשאה תקפה 3 חודשים מיום החתימה.</p><p class="lead"><a href="/hasmacha/forms/maslaka.pdf" target="_blank" rel="noopener">לקריאת הטופס המלא</a></p>`;
+const mBox=k=>{const x=mCtx(k);return `<div class="box"><h2>${E(x.n||nm(k))}</h2>${mOk(k)?`<p class="ok mt">נחתם ב-${H(new Date(A[k].msl))}${mPdf(k)}</p><button type="button" class="b t" data-pre="${k}">חתימה מחדש</button>`:`${A[k]?.msl?'<p class="er mt">הפרטים השתנו מאז החתימה, ולכן צריך לחתום שוב.</p>':''}<div class="g">${inp(k+'.tz','מספר זהות')+inp('addr','כתובת',{ac:'street-address'})}</div>${padV(k)}`}</div>`};
+const mEnd=x=>{const k='i:'+x.iid,f=(q,t,a)=>`<label class="l">${t}<input data-ms="${k}" data-q="${q}" maxlength="120" ${a||''} value="${E(MS[k]?.[q])}"></label>`;return `<div class="box"><h2>${E(x.title)}</h2>${mTxt}<div class="g">${f('n','שם פרטי ושם משפחה')+f('tz','מספר זהות','inputmode="numeric"')+f('ad','כתובת')}</div>${padV(k)}</div>`};
+function pads(){document.querySelectorAll('canvas[data-pad]').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.max(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);ink(g,PAD[c.dataset.pad]||[],r.width,r.height)})}
+function ink(g,ss,w,h){g.lineCap=g.lineJoin='round';g.lineWidth=2.6;g.strokeStyle=g.fillStyle='#0E1F6B';ss.forEach(s=>{g.beginPath();if(s.length<2){g.arc(s[0][0]*w,s[0][1]*h,1.6,0,7);g.fill();return}s.forEach((p,i)=>i?g.lineTo(p[0]*w,p[1]*h):g.moveTo(p[0]*w,p[1]*h));g.stroke()})}
+const padLen=k=>(PAD[k]||[]).reduce((t,s)=>t+s.slice(1).reduce((u,p,i)=>u+Math.hypot(p[0]-s[i][0],(p[1]-s[i][1])/3),0),0);
+document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('canvas[data-pad]');if(!c||MS[c.dataset.pad]?.busy)return;e.preventDefault();c.setPointerCapture(e.pointerId);const k=c.dataset.pad,r=c.getBoundingClientRect(),pt=v=>[(v.clientX-r.left)/r.width,(v.clientY-r.top)/r.height],s=[pt(e)];penDown=true;(PAD[k]??=[]).push(s);pads();
+  const mv=v=>{if(v.pointerId===e.pointerId){s.push(pt(v));const g=c.getContext('2d');ink(g,[s.slice(-2)],r.width,r.height)}},up=v=>{if(v.pointerId!==e.pointerId)return;penDown=false;c.removeEventListener('pointermove',mv);c.removeEventListener('pointerup',up);c.removeEventListener('pointercancel',up)};
+  c.addEventListener('pointermove',mv);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)});
+addEventListener('resize',()=>{if(!penDown)pads()});
+let mLib=null;const script=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(new Error('load '+u));document.head.appendChild(s)});
+const bin=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer()};
+const mLoad=()=>mLib??=Promise.all([script('/hasmacha/lib/fontkit.umd.min.js'),script('/hasmacha/pama/pama-fill.js'),bin('/hasmacha/forms/maslaka.pdf'),bin('/hasmacha/heebo-pdf.ttf')]).catch(e=>{mLib=null;throw e});
+/* מידות בנקודות, מהפינה השמאלית התחתונה של הדף */
+async function mFill(x,strokes,now){
+  const [,,tpl,ttf]=await mLoad(),L=PDFLib,doc=await L.PDFDocument.load(tpl);doc.registerFontkit(window.fontkit);
+  const F=await doc.embedFont(ttf,{subset:true}),p=doc.getPages()[0],color=L.rgb(.05,.12,.45),V=window.Hasmacha.visual;
+  const line=(t,x0,x1,y,z,mid)=>{t=V(t);let w=F.widthOfTextAtSize(t,z);while(w>x1-x0&&z>6){z-=.5;w=F.widthOfTextAtSize(t,z)}p.drawText(t,{x:mid?(x0+x1-w)/2:x1-w,y,size:z,font:F,color})};
+  line(x.n,280,516,683,11);line(x.ad,103,503,665,11);
+  [...x.tz.padStart(9,'0')].forEach((d,i)=>line(d,112.9+i*12.04,124.9+i*12.04,684.5,11,1));
+  const two=n=>String(n).padStart(2,'0'),day=two(now.getDate())+'/'+two(now.getMonth()+1)+'/'+now.getFullYear();
+  line(day,113,234,318,11,1);
+  const xs=strokes.flat().map(q=>q[0]*600),ys=strokes.flat().map(q=>q[1]*190),a=Math.min(...xs)-6,b=Math.min(...ys)-6,w=Math.max(...xs)-a+6,h=Math.max(...ys)-b+6,c=document.createElement('canvas');c.width=w*3;c.height=h*3;const g=c.getContext('2d');g.scale(3,3);g.translate(-a,-b);ink(g,strokes,600,190);
+  const im=await doc.embedPng(c.toDataURL('image/png')),z=Math.min(116/w,42/h);p.drawImage(im,{x:386.5-w*z/2,y:317,width:w*z,height:h*z});
+  line('נחתם דיגיטלית מרחוק ב-'+day+' בשעה '+two(now.getHours())+':'+two(now.getMinutes()),100,540,262,8);
+  doc.setTitle('הרשאה חד פעמית לקבלת מידע (נספח א)');doc.setCreator('pensya.info');return doc.save()}
+async function mSign(k){
+  const x=mCtx(k),m=MS[k]??={},end=k[0]==='i',show=()=>{if(end)drawEnd();else redraw()},er=t=>{m.err=t;const e=document.querySelector(`[data-per="${k}"]`);if(e)e.textContent=t};
+  if(m.busy)return;er('');x.n=x.n.trim();x.ad=x.ad.trim();x.tz=x.tz.replace(/\D/g,'');
+  if(!x.n)return er(end?'חסר שם.':'חסר שם. חזרו למסך "בדיקת הפרטים" והשלימו.');if(!tzOk(x.tz))return er('מספר הזהות חסר או לא תקין.');if(!x.ad)return er('חסרה כתובת.');if(padLen(k)<.12)return er('חתמו במסגרת, ואז לחצו שוב על "אישור החתימה".');
+  m.busy='שומר את הטופס החתום...';pendingUp++;show();
+  try{const now=new Date,pdf=await mFill(x,PAD[k],now);let iid=k.slice(2);
+    if(!end){const r=await api({a:'qitem',t:T,type:'maslaka',key:k,v:body()});if(!r.ok)throw new Error(r.error);iid=r.iid}
+    const rp=await api({a:'replace',t:T,iid});if(!rp.ok)throw new Error(rp.error);
+    await sendOne(iid,pdf,()=>{},'signed');
+    if(m.url)URL.revokeObjectURL(m.url);m.url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));delete PAD[k];
+    if(end){const it=SRV.items.find(z=>z.iid===iid);it.st='ok';it.msg=''}else{A[k].msl=now.toISOString();A[k].mslf=mKey(x);later(100)}
+  }catch(e){console.error(e);m.err='השמירה לא הצליחה. בדקו את החיבור לאינטרנט ולחצו שוב על "אישור החתימה".'}
+  m.busy='';pendingUp--;show()}
 /* ── שמירה ── */
 let saveT=null,saving=false,dirty=false,lastSave='';
 const body=()=>{A.step=step;return JSON.parse(JSON.stringify(A))};
@@ -486,15 +535,15 @@ async function upload(p,files){
   }catch(e){st('',e&&e.user?e.message:'ההעלאה לא הצליחה. נסו שוב, או שלחו את המסמך לאיתן בווצאפ.');if(!(e&&e.user))console.error(e)}
   pendingUp--}
 /* אחרי קריאה: אם מקלידים עכשיו, משלימים רק שדות ריקים בלי לצייר מחדש */
-function refresh(){const f=document.activeElement;if(f&&f.dataset&&f.dataset.p&&$('m').contains(f)){document.querySelectorAll('#m [data-p]').forEach(x=>{if(!x.value&&get(x.dataset.p))x.value=get(x.dataset.p)})}else redraw()}
+function refresh(){if(penDown)return void setTimeout(refresh,600);const f=document.activeElement;if(f&&f.dataset&&f.dataset.p&&$('m').contains(f)){document.querySelectorAll('#m [data-p]').forEach(x=>{if(!x.value&&get(x.dataset.p))x.value=get(x.dataset.p)})}else redraw()}
 /* ── סיום ── */
 const DOC={missing:'חסר',received:'בבדיקה',review:'התקבל',fix:'צריך תיקון',ok:'תקין'};
 let checking=false;
 function endV(){
-  const it=SRV.items,miss=it.filter(x=>x.st==='missing'||x.st==='fix'),tik=SRV.tik;
-  return `<h1>תודה, קיבלתי</h1><p class="lead">${checking?'המסמכים שצירפתם נבדקים עכשיו. זה לוקח עד חצי דקה למסמך.':miss.length?(tik?'השאלון הושלם. השלב הבא: שאר המסמכים שהבנק צריך.':'השאלון הושלם. נשארו כמה מסמכים, ואפשר לחזור לקישור הזה מתי שנוח.'):'יש לי כל מה שצריך. אצור איתכם קשר בהמשך.'}</p>
-  ${it.length?`<ul class="ls">${it.map(x=>`<li><div class="hd"><span>${E(x.title)}</span><b class="${x.st==='ok'?'ok':x.st==='fix'?'red':''}">${DOC[x.st]||''}</b></div>${x.st==='fix'&&x.msg?`<span class="red">${E(x.msg)}</span>`:''}${!tik&&(x.st==='missing'||x.st==='fix')?`<div class="up"><span data-us="i:${x.iid}" role="status">${upEnd(x.iid)}</span><label><input type="file" accept="image/*,application/pdf" multiple data-e="${x.iid}"><span class="b">צילום או קובץ</span></label></div>`:''}</li>`).join('')}</ul>`:''}
-  ${tik&&miss.length?`<p class="mt2"><a class="b p" href="${tik}">להעלאת שאר המסמכים</a></p>`:''}<p class="lead mt2">שכחתם משהו או טעיתם בתשובה? <a href="${WA}" target="_blank" rel="noopener">כתבו לי בווצאפ</a>. איתן</p>`}
+  const it=SRV.items,miss=it.filter(x=>x.st==='missing'||x.st==='fix'),sgn=miss.some(x=>x.type==='maslaka'),tik=SRV.tik;
+  return `<h1>תודה, קיבלתי</h1><p class="lead">${checking?'המסמכים שצירפתם נבדקים עכשיו. זה לוקח עד חצי דקה למסמך.':sgn?'השאלון הושלם. חסרה עוד חתימה על ההרשאה למסלקה, ואפשר לחתום כאן.':miss.length?(tik?'השאלון הושלם. השלב הבא: שאר המסמכים שהבנק צריך.':'השאלון הושלם. נשארו כמה מסמכים, ואפשר לחזור לקישור הזה מתי שנוח.'):'יש לי כל מה שצריך. אצור איתכם קשר בהמשך.'}</p>
+  ${it.filter(x=>x.type==='maslaka'&&(x.st==='missing'||x.st==='fix')).map(mEnd).join('')}${it.length?`<ul class="ls">${it.map(x=>`<li><div class="hd"><span>${E(x.title)}</span><b class="${x.st==='ok'?'ok':x.st==='fix'?'red':''}">${DOC[x.st]||''}</b></div>${x.st==='fix'&&x.msg?`<span class="red">${E(x.msg)}</span>`:''}${x.type==='maslaka'&&x.st==='ok'?mPdf('i:'+x.iid):''}${x.type!=='maslaka'&&!tik&&(x.st==='missing'||x.st==='fix')?`<div class="up"><span data-us="i:${x.iid}" role="status">${upEnd(x.iid)}</span><label><input type="file" accept="image/*,application/pdf" multiple data-e="${x.iid}"><span class="b">צילום או קובץ</span></label></div>`:''}</li>`).join('')}</ul>`:''}
+  ${tik&&miss.some(x=>x.type!=='maslaka')?`<p class="mt2"><a class="b p" href="${tik}">להעלאת שאר המסמכים</a></p>`:''}<p class="lead mt2">שכחתם משהו או טעיתם בתשובה? <a href="${WA}" target="_blank" rel="noopener">כתבו לי בווצאפ</a>. איתן</p>`}
 const upEnd=i=>{const u=UP['i:'+i]||{};return (u.st?`<span class="st">${E(u.st)}</span>`:'')+(u.err?`<span class="er">${E(u.err)}</span>`:'')};
 async function checks(){
   const q=SRV.items.filter(x=>x.st==='received');if(!q.length||checking)return;checking=true;drawEnd();
@@ -510,7 +559,7 @@ async function endUp(iid,files){
     st('בודק את המסמך, עד חצי דקה...');const r=await api({a:'check',t:T,iid});st('');if(r.ok)sync(r);drawEnd();
   }catch(e){st('',e&&e.user?e.message:'ההעלאה לא הצליחה. נסו שוב.');if(!(e&&e.user))console.error(e)}
   pendingUp--}
-const drawEnd=()=>{$('st').textContent='השאלון הושלם';$('bar').style.width='100%';mark('');$('m').innerHTML=endV()};
+const drawEnd=()=>{$('st').textContent='השאלון הושלם';$('bar').style.width='100%';mark('');$('m').innerHTML=endV();pads()};
 async function send(){
   if(pendingUp){$('er').textContent='רגע, קובץ עוד נטען. נסו שוב בעוד כמה שניות.';return}
   const btn=document.querySelector('[data-next]');btn.disabled=true;btn.textContent='שולח...';sending=true;clearTimeout(saveT);
@@ -521,10 +570,12 @@ async function send(){
 function draw(focus){
   const a=act();step=Math.max(0,Math.min(step,a.length-1));const s=a[step];
   $('st').textContent=`${step+1} מתוך ${a.length}: ${s.t}`;$('bar').style.width=(step/a.length*100+4)+'%';
-  $('m').innerHTML=s.v()+`<p class="err" id="er" role="alert"></p><div class="qnav">${step?'<button class="b" type="button" data-back>חזרה</button>':'<span></span>'}<button class="b p" type="button" data-next>${step===a.length-1?'שליחה':'המשך'}</button></div>`;
+  $('m').innerHTML=s.v()+`<p class="err" id="er" role="alert"></p><div class="qnav">${step?'<button class="b" type="button" data-back>חזרה</button>':'<span></span>'}<button class="b p" type="button" data-next>${step===a.length-1?'שליחה':'המשך'}</button></div>`;pads();
   if(focus){scrollTo(0,0);$('m').focus({preventScroll:true})}}
 const redraw=()=>{const y=scrollY;draw();scrollTo(0,y)};
-document.addEventListener('input',e=>{const t=e.target,p=t.dataset?.p;if(!p||!A)return;if('n' in t.dataset){const v=t.value.replace(/[^\d]/g,'').slice(0,12);t.value=v?(+v).toLocaleString('en-US'):''}set(p,t.value);const m=p.match(/^(a|b|gs\.\d+)\.(exp|iss)$/);if(m)document.querySelector(`[data-idb="${m[1]}"]`).innerHTML=idBox(m[1]);later()});
+document.addEventListener('input',e=>{const t=e.target,p=t.dataset?.p;if(!p||!A)return;if('n' in t.dataset){const v=t.value.replace(/[^\d]/g,'').slice(0,12);t.value=v?(+v).toLocaleString('en-US'):''}set(p,t.value);if(p==='addr')document.querySelectorAll('#m [data-p="addr"]').forEach(x=>{if(x!==t)x.value=t.value});const m=p.match(/^(a|b|gs\.\d+)\.(exp|iss)$/);if(m)document.querySelector(`[data-idb="${m[1]}"]`).innerHTML=idBox(m[1]);later()});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset?.ms;if(k)(MS[k]??={})[t.dataset.q]=t.value});
+document.addEventListener('click',e=>{const d=e.target.closest?.('#q [data-pclr],#q [data-psgn],#q [data-pre]')?.dataset;if(!d||sending)return;if(d.pclr){if(!MS[d.pclr]?.busy){delete PAD[d.pclr];pads()}}else if(d.psgn)mSign(d.psgn);else{delete A[d.pre].msl;redraw();later(150)}});
 document.addEventListener('change',e=>{const t=e.target;if(!t.files||!t.files.length)return;const fs=[...t.files];t.value='';if(t.dataset.f)upload(t.dataset.f,fs);else if(t.dataset.e)endUp(t.dataset.e,fs)});
 document.addEventListener('click',e=>{const b=e.target.closest?.('#q [data-s],#q [data-add],#q [data-del],#q [data-next],#q [data-back]');if(!b||!A||SRV.sent||sending)return;const d=b.dataset;
 if(d.s){set(d.s,d.v);if(d.s==='ga'&&d.v==='כן'&&!A.gs.length)A.gs.push({gid:gid()});redraw();document.querySelector(`[data-s="${d.s}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true});later(150)}

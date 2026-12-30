@@ -411,6 +411,7 @@ function itemHtml(it){
     if(it.opt) h+='<input type="text" class="it-in" data-lbl="'+it.iid+'" maxlength="70" placeholder="מה המסמך? למשל: אישור על מתנה מההורים">';
     h+='<div class="it-act">';
     if(it.type==='hasmacha'){ if(it.st!=='ok') h+='<a class="btn" href="/hasmacha/?t='+encodeURIComponent(T)+'&i='+it.iid+'">מעבר לחתימה דיגיטלית</a>'; }
+    else if(it.type==='maslaka'){ if(it.st!=='ok'&&it.st!=='received') h+='<a class="btn" href="/sheelon/#'+encodeURIComponent(T)+'">מעבר לחתימה</a>'; }
     else {
       h+='<label class="btn'+(it.files.length?' ghost':'')+'">'+(it.files.length?'הוספת קובץ':'בחירת קבצים או צילום')+'<input type="file" multiple accept="application/pdf,image/*" hidden data-up="'+it.iid+'"></label>';
       if(it.files.length) h+='<button class="lnk" data-rep="'+it.iid+'">מחיקה והעלאה מחדש</button>';
