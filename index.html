@@ -1774,7 +1774,9 @@ textarea:focus-visible,
   </div>
 </section>
 <script>(function(){var f=document.querySelector('.mdg-top iframe');if(!f)return;var c=navigator.connection;if(c&&c.saveData)return;
-function go(){setTimeout(function(){f.addEventListener('load',function(){f.classList.add('on');});f.src=f.getAttribute('data-src');},200);}
+function show(){f.addEventListener('load',function(){f.classList.add('on');});f.src=f.getAttribute('data-src');}
+/* אם מידרג לא זמין או חסום אצל הגולש, נשאר הציון בטקסט ולא נפתח דף שגיאה */
+function go(){setTimeout(function(){fetch('https://www.midrag.co.il/robots.txt',{method:'HEAD',mode:'no-cors',credentials:'omit'}).then(show,function(){});},200);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go);})();</script>
 
 <!-- =========================================================
