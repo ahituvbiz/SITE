@@ -274,6 +274,18 @@ section.tight { padding: var(--s-2xl) 0; }
   margin-bottom: var(--s-sm);
   border: 1px solid #cfdcea;
 }
+.hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.hero-proof .hero-eyebrow { margin-bottom: 0; }
+.proof-pill {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  background: #fff; color: var(--text-2);
+  border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow-card);
+  padding: 6px 13px; font-size: 14px; line-height: 1.5; text-decoration: none;
+}
+.proof-pill:hover { border-color: var(--primary); text-decoration: none; }
+.proof-pill b { font-size: 16px; font-weight: 700; color: var(--text-1); }
+.proof-pill i { font-style: normal; font-weight: 400; font-size: 13px; color: var(--text-2); }
+.testimonials-rating { max-width: 720px; margin: 0 auto var(--s-md); font-size: 17px; line-height: 1.65; }
 .hero h1 {
   font-size: 48px;
   margin-bottom: var(--s-sm);
@@ -1433,7 +1445,7 @@ textarea:focus-visible,
   "telephone": "+972-52-7700599",
   "image": "https://pensya.info/eitan.jpg",
   "logo": "https://pensya.info/apple-touch-icon.png",
-  "sameAs": ["https://www.linkedin.com/in/eitan-ahituv/", "https://www.facebook.com/profile.php?id=100002497065818", "https://www.instagram.com/ahituv.pensya/"],
+  "sameAs": ["https://www.linkedin.com/in/eitan-ahituv/", "https://www.facebook.com/profile.php?id=100002497065818", "https://www.instagram.com/ahituv.pensya/", "https://www.midrag.co.il/SpCard/Sp/14152?sectorId=65&listId=1"],
   "founder": { "@type": "Person", "name": "איתן אחיטוב", "jobTitle": "יועץ פנסיוני" },
   "areaServed": { "@type": "Country", "name": "Israel" },
   "priceRange": "₪₪",
@@ -1687,10 +1699,14 @@ textarea:focus-visible,
 <section class="hero" id="main-content">
   <div class="container hero-grid">
     <div>
+      <div class="hero-proof">
       <span class="hero-eyebrow">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L10 5.5h6l-4.8 3.5 1.8 5.5L8 11l-5 3.5 1.8-5.5L0 5.5h6L8 0z"/></svg>
         רישיון משרד האוצר #L-00133091
       </span>
+      <a class="proof-pill" href="/about/testimonials/#google" data-proof="google" aria-label="דירוג 5.0 מתוך 5 בגוגל, לפי 16 ביקורות"><b>5.0<i>/5</i></b> בגוגל (16)</a>
+      <a class="proof-pill" href="https://www.midrag.co.il/SpCard/Sp/14152?sectorId=65&amp;listId=1" target="_blank" rel="noopener" data-proof="midrag" aria-label="ציון 9.84 מתוך 10 במידרג, לפי 19 חוות דעת. נפתח בלשונית חדשה"><b>9.84<i>/10</i></b> במידרג (19)</a>
+      </div>
       <h1>
         <a href="/financial-planning/">תכנון פיננסי</a> לשכירים ולעצמאים צעירים, <span class="accent">בלי קונפליקט אינטרסים.</span><br>
         כי הכסף שלך לא צריך לממן עמלות לאף אחד.
@@ -1750,9 +1766,9 @@ textarea:focus-visible,
     </div>
     <div class="stats-grid">
       <div class="stat-card flag-bad">
-        <div class="stat-num">12<sup>מיליארד ₪</sup></div>
-        <div class="stat-text">עמלות ששולמו לסוכני ביטוח מחברות הביטוח בשנת 2024</div>
-        <div class="stat-sub">הציבור משלם - בעקיפין, מתוך החיסכון.</div>
+        <div class="stat-num">13<sup>מיליארד ₪</sup></div>
+        <div class="stat-text">עמלות שגבו סוכני הביטוח בשנת 2025</div>
+        <div class="stat-sub">הציבור משלם - בעקיפין.</div>
       </div>
       <div class="stat-card flag-bad">
         <div class="stat-num">14,000</div>
@@ -2104,6 +2120,7 @@ textarea:focus-visible,
     </div>
 
     <div class="testimonials-more">
+      <p class="testimonials-rating"><strong>איתן אחיטוב, יועץ פנסיוני אובייקטיבי, מדורג במידרג 9.84 מתוך 10 לפי 19 חוות דעת</strong> (נכון ל-30.12.2026). מידרג חוזרים ללקוחות אחרי השירות ומפרסמים את מה שהם עונים. אני לא יכול למחוק שם חוות דעת. <a href="https://www.midrag.co.il/SpCard/Sp/14152?sectorId=65&amp;listId=1" target="_blank" rel="noopener" data-proof="midrag">לכל חוות הדעת במידרג ←</a></p>
       <a href="/about/testimonials/" class="testimonials-more-link">לקריאת המלצות נוספות מלקוחות ←</a>
       <p class="testimonials-note">הציטוטים כאן מקוצרים. הנוסח המלא של כל חוות דעת מופיע בעמוד ההמלצות.</p>
     </div>
