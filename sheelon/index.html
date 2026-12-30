@@ -442,7 +442,7 @@ const mKey=x=>[x.n,x.tz,x.ad].join('|'),mOk=k=>!!A[k]?.msl&&A[k].mslf===mKey(mCt
 const mBtn=k=>MS[k]?.busy?`<p class="st mt" role="status">${E(MS[k].busy)}</p>`:'';
 const padV=k=>`<div class="sg"><canvas data-pad="${k}" role="img" aria-label="מקום לחתימה עם האצבע או העכבר"></canvas><i></i><em>חותמים כאן</em></div><div class="hd mt"><button type="button" class="b t" data-pclr="${k}">ניקוי</button><button type="button" class="b" data-psgn="${k}" ${MS[k]?.busy?'disabled':''}>אישור החתימה</button></div>${mBtn(k)}<p class="err" data-per="${k}" role="alert">${E(MS[k]?.err||'')}</p>`;
 const mPdf=k=>MS[k]?.url?` <a href="${MS[k].url}" target="_blank" rel="noopener" style="display:block">לצפייה בטופס החתום</a>`:'';
-const mTxt=`<p class="lead">בחתימה אתם מאשרים לאיתן אחיטוב, יועץ פנסיוני, לקבל מהגופים המוסדיים מידע על כל החסכונות הפנסיוניים ותוכניות הביטוח שלכם, גם דרך המסלקה הפנסיונית. ההרשאה תקפה 3 חודשים מיום החתימה.</p><p class="lead"><a href="/hasmacha/forms/maslaka.pdf?v=3" target="_blank" rel="noopener">לקריאת הטופס המלא</a></p>`;
+const mTxt=`<p class="lead">בחתימה אתם מאשרים לאיתן אחיטוב, יועץ פנסיוני, לקבל מהגופים המוסדיים מידע על כל החסכונות הפנסיוניים ותוכניות הביטוח שלכם, גם דרך המסלקה הפנסיונית. ההרשאה תקפה 3 חודשים מיום החתימה.</p><p class="lead"><a href="/hasmacha/forms/maslaka.pdf?v=4" target="_blank" rel="noopener">לקריאת הטופס המלא</a></p>`;
 const mBox=k=>{const x=mCtx(k);return `<div class="box"><h2>${E(x.n||nm(k))}</h2>${mOk(k)?`<p class="ok mt">נחתם ב-${H(new Date(A[k].msl))}${mPdf(k)}</p><button type="button" class="b t" data-pre="${k}">חתימה מחדש</button>`:`${A[k]?.msl?'<p class="er mt">הפרטים השתנו מאז החתימה, ולכן צריך לחתום שוב.</p>':''}<div class="g">${inp(k+'.tz','מספר זהות')+inp('addr','כתובת',{ac:'street-address'})}</div>${padV(k)}`}</div>`};
 const mEnd=x=>{const k='i:'+x.iid,f=(q,t,a)=>`<label class="l">${t}<input data-ms="${k}" data-q="${q}" maxlength="120" ${a||''} value="${E(MS[k]?.[q])}"></label>`;return `<div class="box"><h2>${E(x.title)}</h2>${mTxt}<div class="g">${f('n','שם פרטי ושם משפחה')+f('tz','מספר זהות','inputmode="numeric"')+f('ad','כתובת')}</div>${padV(k)}</div>`};
 function pads(){document.querySelectorAll('canvas[data-pad]').forEach(c=>{const r=c.getBoundingClientRect(),d=Math.max(devicePixelRatio||1,2);c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);ink(g,PAD[c.dataset.pad]||[],r.width,r.height)})}
@@ -454,7 +454,7 @@ document.addEventListener('pointerdown',e=>{const c=e.target.closest?.('canvas[d
 addEventListener('resize',()=>{if(!penDown)pads()});
 let mLib=null;const script=u=>new Promise((y,n)=>{const s=document.createElement('script');s.src=u;s.onload=y;s.onerror=()=>n(new Error('load '+u));document.head.appendChild(s)});
 const bin=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer()};
-const mLoad=()=>mLib??=Promise.all([script('/hasmacha/lib/fontkit.umd.min.js'),script('/hasmacha/pama/pama-fill.js'),bin('/hasmacha/forms/maslaka.pdf?v=3'),bin('/hasmacha/heebo-pdf.ttf')]).catch(e=>{mLib=null;throw e});
+const mLoad=()=>mLib??=Promise.all([script('/hasmacha/lib/fontkit.umd.min.js'),script('/hasmacha/pama/pama-fill.js'),bin('/hasmacha/forms/maslaka.pdf?v=4'),bin('/hasmacha/heebo-pdf.ttf')]).catch(e=>{mLib=null;throw e});
 /* מידות בנקודות, מהפינה השמאלית התחתונה של הדף */
 async function mFill(x,strokes,now){
   const [,,tpl,ttf]=await mLoad(),L=PDFLib,doc=await L.PDFDocument.load(tpl);doc.registerFontkit(window.fontkit);
