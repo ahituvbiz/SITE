@@ -115,7 +115,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* טופס פרטים (גלובלנט) */
 .fm .fs { font-weight:700; color:var(--primary); margin:18px 0 6px; font-size:16px; }
 .fm label.fl { display:block; font-weight:500; font-size:15px; margin:10px 0 4px; }
-.fm input[type=text],.fm input[type=tel],.fm input[type=email],.fm input[type=date],.fm select { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-btn); font:inherit; font-size:16px; background:#fff; }
+.fm input[type=text],.fm input[type=tel],.fm input[type=email],.fm input[type=date],.fm input[type=month],.fm select { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-btn); font:inherit; font-size:16px; background:#fff; }
 .fm input:focus,.fm select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(0,125,168,.12); }
 .fm .ltr { direction:ltr; text-align:left; }
 .fm .ro { display:flex; flex-wrap:wrap; gap:8px; } .fm .ro label { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-size:15px; } .fm .ro label.on { border-color:var(--primary); background:var(--primary-soft); }
@@ -399,6 +399,7 @@ function itemHtml(it){
   var hm=HOWMAP[it.type], ho=!!howOpen[it.iid];
   h+='<p class="it-help">'+E(it.help)+(hm?' <button type="button" class="lnk how-t" data-how="'+it.iid+'" aria-expanded="'+ho+'">'+(hm.label||'איך משיגים את המסמך?')+' '+(ho?'▴':'▾')+'</button>':(it.link?' <a href="'+it.link+'" target="_blank">איך משיגים את המסמך?</a>':''))+'</p>';
   if(hm) h+='<div class="how" id="how-'+it.iid+'"'+(ho?'':' hidden')+'>'+(ho?howHtml(it):'')+'</div>';
+  if(it.ask){ h+=askHtml(it)+'<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>'; return h; }
   if(it.form){ h+=formHtml(it)+'<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>'; return h; }
   var needQ=!!it.q&&(!it.ans||qEdit[it.iid]);
   if(it.q&&!S.closed){
@@ -421,6 +422,37 @@ function itemHtml(it){
   h+='<div class="prog"><i></i></div><div class="it-stat"></div><div class="it-err"></div></div>';
   return h;
 }
+/* ---- הסבר על תנועות בחשבון: מה כל תנועה, ובהלוואה גם יתרה והחזר ---- */
+var AK={}, aEdit={};
+function isLoan(k){ return k==='החזר הלוואה'||k==='הלוואה שקיבלנו'; }
+function askHtml(it){
+  var id=it.iid, v=AK[id]||(AK[id]=JSON.parse(JSON.stringify(it.ask)));
+  if(S.closed||(it.st!=='missing'&&it.st!=='fix'&&!aEdit[id])) return '<p class="it-ans">ההסברים נשמרו. תודה!'+(S.closed?'':' <button class="lnk" data-ae="'+id+'">צפייה ותיקון</button>')+'</p>';
+  return (it.msg?'<div class="it-msg">'+E(it.msg)+'</div>':'')+'<div class="fm" data-ask="'+id+'">'+v.map(function(x,i){
+    var n=id+'-'+i, f=function(k,l,a){ return '<div><label class="fl" for="q-'+n+k+'">'+l+'</label><input id="q-'+n+k+'" data-n="'+i+'" data-q="'+k+'" '+a+' value="'+E(x[k])+'"></div>'; };
+    return '<div class="bn"><b id="q-'+n+'">'+E(x.d)+'</b><div class="ro" role="radiogroup" aria-labelledby="q-'+n+'" style="margin-top:8px">'+it.askK.map(function(o){ var on=x.k===o; return '<label class="'+(on?'on':'')+'"><input type="radio" name="q-'+n+'" data-n="'+i+'" data-q="k" value="'+E(o)+'"'+(on?' checked':'')+'> '+E(o)+'</label>'; }).join('')+'</div>'
+      +(isLoan(x.k)?'<div class="bg">'+f('v','כמה נשאר לשלם? (₪)','type="text" inputmode="numeric"')+f('m','החזר חודשי (₪)','type="text" inputmode="numeric"')+f('e','מתי מסתיימת? (אם ידוע)','type="month"')+'</div>':'')
+      +(x.k?f('t',x.k==='אחר'?'מה זה?':'משהו שכדאי להוסיף? (לא חובה)','type="text" maxlength="400"'):'')+'</div>';
+  }).join('')+'<div class="fa"><button class="btn" data-asave="'+id+'">שמירה</button></div></div>';
+}
+document.addEventListener('input',function(ev){
+  var x=ev.target, box=x.closest&&x.closest('[data-ask]'); if(!box||!x.getAttribute('data-q')) return;
+  var id=box.getAttribute('data-ask'); AK[id][+x.getAttribute('data-n')][x.getAttribute('data-q')]=x.value;
+  if(x.type==='radio'){ var nm=x.name, vl=x.value; reItem(id); [].forEach.call(document.getElementsByName(nm),function(r){ if(r.value===vl) r.focus({preventScroll:true}); }); }
+});
+document.addEventListener('click',async function(ev){
+  if(!ev.target.closest) return;
+  var e=ev.target.closest('[data-ae]'); if(e){ aEdit[e.getAttribute('data-ae')]=true; reItem(e.getAttribute('data-ae')); return; }
+  var b=ev.target.closest('[data-asave]'); if(!b) return;
+  var id=b.getAttribute('data-asave'), v=AK[id], u=ui(id), miss=v.filter(function(x){ return !x.k||(isLoan(x.k)?!(x.v&&x.m):x.k==='אחר'&&!String(x.t).trim()); });
+  u.err(''); u.busy(true); u.stat('שומר...');
+  try{
+    var r=await api({a:'explain',t:T,iid:id,v:v}); busy[id]=false;
+    if(!r.ok){ u.busy(false); u.stat(''); u.err('השמירה לא הצליחה, נסו שוב.'); return; }
+    S=r; delete AK[id]; aEdit[id]=false; render();
+    if(miss.length) ui(id).err('נשמר. חסר עוד: '+miss.map(function(x){ return x.d+(!x.k?'':isLoan(x.k)?' (יתרה והחזר חודשי)':' (מה זה)'); }).join('; '));
+  }catch(x){ busy[id]=false; u.busy(false); u.stat(''); u.err('השמירה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
+});
 /* ---- טופס פרטים: שדות לפי הסכמה שהשרת שולח, שמירה חלקית מותרת ---- */
 function fvals(it){ return FV[it.iid]||JSON.parse(JSON.stringify(it.form.v||{})); }
 function shown(f,v){ return !f.show||f.show[1].indexOf(v[f.show[0]]||'')>=0; }
